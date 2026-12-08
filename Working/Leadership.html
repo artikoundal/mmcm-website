@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css');
+@import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css');
+.ab{--b:#4479F5;--bl:#2F5FD0;--wash:#F3F6FC;--n:#0C1B2E;--m:rgba(12,27,46,.7);--k:rgba(12,27,46,.1);--r:16px;--ri:12px;font-family:'Inter',sans-serif;background:#fff;color:var(--n)}
+.ab .mono{font-family:'Source Code Pro',monospace}
+.ab .t-h1{font-size:84px;font-weight:600;letter-spacing:-.035em;line-height:1.03}
+.ab .t-h2{font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1.05;padding-bottom:6px}
+.ab .t-lead{font-size:24px;font-weight:500;line-height:1.35}
+.ab .t-body{font-size:18px;line-height:1.7}
+.ab .t-bio{font-size:17px;line-height:1.65}
+.ab .t-h3{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.12}
+.ab .t-h4{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.ab .t-sm{font-size:16px;line-height:1.55}
+.ab .t-cap{font-size:15px;line-height:1.5}
+.ab .gt{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ab .g-d{background-image:linear-gradient(100deg,#0C1B2E 6.17%,#1E3F8F 54.38%,#4479F5 93.83%)}
+.ab .g-l{background-image:linear-gradient(100deg,#FFFFFF 6.17%,#FFFFFF 45.62%,#A9C2FB 93.83%)}
+.ab .wrap{max-width:1440px;margin:0 auto;padding-left:160px;padding-right:64px}
+.ab .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 28px;border-radius:var(--r);font-size:17px;font-weight:600;white-space:nowrap;transition:background-color .2s,color .2s}
+.ab .btn i{transition:transform .2s}.ab .btn:hover i{transform:translateX(4px)}
+.ab .b-blue{background:var(--b);color:#fff;box-shadow:0 10px 24px -10px rgba(68,121,245,.7)}.ab .b-blue:hover{background:var(--bl)}
+.ab .b-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}.ab .b-line:hover{background:rgba(255,255,255,.1)}
+.ab a:focus-visible,.ab button:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.ab .bg-navy{background:#0C1B2E!important}.ab .bg-wash{background:#F3F6FC!important}
+/* name stone */
+.ab .ns{position:relative;flex:none;border-radius:999px 999px 16px 16px;background:#fff;box-shadow:0 0 0 1.5px rgba(12,27,46,.12),0 20px 32px -22px rgba(12,27,46,.4);overflow:hidden;display:flex;flex-direction:column;align-items:center;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.ab .ns .cap{width:100%;background:linear-gradient(180deg,#4479F5,#2F5FD0);display:flex;align-items:flex-end;justify-content:center}
+.ab .ns .ini{flex:1;display:flex;align-items:center;font-weight:700;letter-spacing:-.03em}
+.ab .ns .base{width:100%;background:var(--n)}
+.ab .ns.lg{width:220px;height:280px}.ab .ns.lg .cap{height:104px;padding-bottom:18px}.ab .ns.lg .cap img{width:100px;height:27px}.ab .ns.lg .ini{font-size:76px}.ab .ns.lg .base{height:12px}
+.ab .ns.sm{width:112px;height:140px}.ab .ns.sm .cap{height:52px;padding-bottom:10px}.ab .ns.sm .cap i{font-size:20px;color:#fff}.ab .ns.sm .ini{font-size:36px}.ab .ns.sm .base{height:7px}
+.ab .leader-profile-photo{flex:none;overflow:hidden;border-radius:var(--ri);background:#F3F6FC;box-shadow:0 0 0 1.5px rgba(12,27,46,.12)}
+.ab .leader-profile-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.ab .leader-profile-photo-lg{width:220px;height:280px}
+.ab .leader-profile-photo-sm{width:112px;height:140px}
+.ab .pf:hover .ns{transform:translateY(-6px)}
+/* facts */
+.ab .fx{display:flex;flex-wrap:wrap;border-top:1px solid var(--k);border-bottom:1px solid var(--k)}
+.ab .fx>div{padding:14px 24px 14px 0;margin-right:24px}
+.ab .fx>div+div{padding-left:24px;border-left:1px solid var(--k);margin-left:-24px}
+.ab .fx dt{font-size:13px;font-weight:600;color:var(--bl)}
+.ab .fx dd{font-size:16px;font-weight:600;margin-top:2px}
+.ab .fx .yr{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+/* cards */
+.ab .card{border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--k);transition:box-shadow .3s}
+.ab .card:hover{box-shadow:0 0 0 1px rgba(68,121,245,.35),0 16px 36px -20px rgba(12,27,46,.25)}
+.ab .role{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:var(--bl)}
+/* roster chips */
+.ab .chip{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 6px;border-radius:var(--ri);color:#fff;font-size:15px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:background-color .2s}
+.ab .chip:hover{background:rgba(255,255,255,.1)}
+.ab .chip b{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:var(--b);font-size:13px;font-weight:700}
+/* spine + rig */
+.ab .spine{position:absolute;left:20px;width:88px;z-index:30;pointer-events:none;border-radius:44px;background:rgba(214,226,253,.34);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 10px 30px -10px rgba(12,27,46,.18)}
+.ab .spine::after{content:"";position:absolute;left:43px;top:30px;bottom:30px;width:2.5px;background:repeating-linear-gradient(180deg,rgba(68,121,245,.8) 0 14px,transparent 14px 32px)}
+.ab .ms{position:absolute;left:116px;z-index:29;pointer-events:none}
+.ab .stone{position:relative;width:30px;height:40px;border-radius:15px 15px 4px 4px;background:#fff;box-shadow:0 0 0 1px rgba(12,27,46,.14),0 6px 10px -4px rgba(12,27,46,.3);overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.ab .stone .cap{width:100%;height:15px;background:var(--b)}
+.ab .stone .no{flex:1;display:flex;align-items:center;font-size:11px;font-weight:700;color:var(--n)}
+.ab-rig{position:absolute;left:6px;top:0;z-index:40;width:116px;height:155px;pointer-events:none;will-change:transform}
+.ab-rig .turn{width:116px;height:155px;scale:.73;transform-origin:58px 77px;transition:transform .5s cubic-bezier(.22,1,.36,1);position:relative}
+.ab-rig.up .turn{transform:rotate(180deg)}
+.ab-rig .car{position:relative;z-index:2;width:116px;height:155px;filter:drop-shadow(0 10px 12px rgba(12,27,46,.35))}
+.ab-rig .beam{position:absolute;z-index:1;top:128px;width:52px;height:120px;background:linear-gradient(180deg,rgba(255,250,225,.95),rgba(190,215,255,.35) 55%,rgba(190,215,255,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(2px);opacity:.85}
+.ab-rig .tl{position:absolute;z-index:3;top:16px;width:20px;height:12px;border-radius:50%;background:radial-gradient(#FF3B3B,rgba(255,59,59,0) 70%);opacity:.45;transition:opacity .3s}
+.ab-rig.park .beam{animation:abk 1.2s steps(1,end) 2 forwards}.ab-rig.park .tl{opacity:1}
+@keyframes abk{0%{opacity:1}25%{opacity:.1}50%{opacity:1}75%{opacity:.1}100%{opacity:.9}}
+.ab-rig .tag{position:absolute;z-index:4;left:96px;top:58px;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.ab-rig.park .tag{opacity:1;transform:none}
+</style>
+<div class="ab relative overflow-hidden" data-kid="1" data-name="page layout container">
+<!-- 01 HERO -->
+<section aria-labelledby="ld-h1" class="hero relative h-[820px] overflow-hidden bg-navy text-white" data-kid="1-1" data-name="hero section with workshop background">
+<img alt="Row of safety helmets hanging on a workshop wall at a vehicle recycling facility" class="hero-img absolute inset-0 h-[115%] w-full object-cover" data-kid="1-1-1" data-name="hero background photo of vehicle recycling facility" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/2410a4511ea044aeb9adb05640d0e264.jpg" style="object-position:center 50%"/>
+<div aria-hidden="true" class="absolute inset-0" data-kid="1-1-2" data-name="hero gradient overlay for text legibility" style="background:linear-gradient(90deg,rgba(12,27,46,.96) 0%,rgba(12,27,46,.8) 46%,rgba(12,27,46,.22) 100%)"></div>
+<header class="relative z-[45] border-b border-white/15" data-kid="1-1-3" data-name="site header bar">
+<div class="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-[160px] pr-16" data-kid="1-1-3-1" data-name="header content row">
+<a aria-label="MMCM home" data-kid="1-1-3-1-1" data-name="MMCM logo link to home" href="Homepage.html"><img alt="MMCM, Meta Materials Circular Markets" data-kid="1-1-3-1-1-1" data-name="MMCM brand logo image" decoding="async" loading="lazy" src="assets/leadership/mmcm-logo.svg" style="width:178px;height:48px"/></a>
+<div class="lead-nav-menu">
+<button class="lead-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="leadership-primary-menu" aria-expanded="false"><i class="ph-bold ph-list" aria-hidden="true"></i><span>Menu</span></button>
+<nav id="leadership-primary-menu" aria-label="Primary" class="flex items-center gap-9 text-[16px] font-medium text-white/85" data-kid="1-1-3-1-2" data-name="main navigation menu"><a class="mmcm-home-nav" href="Homepage.html">Home</a><details class="mmcm-page-group mmcm-about-group mmcm-current"><summary>About MMCM</summary><div class="mmcm-page-menu"><a href="About%20Us.html">About MMCM</a><a href="Our%20Story.html">Our Story</a><a href="Vision%20%26%20Purpose.html">Vision & Purpose</a><a href="Leadership.html" aria-current="page">Leadership</a><a href="Governance.html">Governance</a><a href="Why%20MMCM.html">Why MMCM</a></div></details><details class="mmcm-page-group mmcm-build-group"><summary>What We Build</summary><div class="mmcm-page-menu"><a href="What%20We%20Build.html">What We Build</a><details class="mmcm-subgroup"><summary>Market Infrastructure</summary><div class="mmcm-submenu"><a href="Market%20Infrastructure.html">Market Infrastructure overview</a><a href="DigiELV.html">DigiELV</a><span class="mmcm-link-pending">Mottoflip</span><span class="mmcm-link-pending">EPR Marketplace</span><span class="mmcm-link-pending">CAFÉ</span><span class="mmcm-link-pending">Components</span></div></details><details class="mmcm-subgroup"><summary>Standards & Methodologies</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">Carbon Methodology</span><span class="mmcm-link-pending">E-waste Methodology</span><span class="mmcm-link-pending">Component Reuse Standards</span></div></details><details class="mmcm-subgroup"><summary>Digital Trust Infrastructure</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">AutoLoop</span><span class="mmcm-link-pending">ERP</span><span class="mmcm-link-pending">DMRV & Components</span></div></details><span class="mmcm-link-pending">ELV Carbon Projects</span></div></details><span class="mmcm-nav-pending">Ecosystem</span><details class="mmcm-page-group mmcm-insights-group"><summary>Insights</summary><div class="mmcm-page-menu"><span class="mmcm-link-pending">Insights</span><span class="mmcm-link-pending">Blogs</span><span class="mmcm-link-pending">Media & Announcements</span></div></details><span class="mmcm-nav-pending">Careers</span><span class="mmcm-nav-pending">Contact</span><a class="mobile-partner-link" href="/partner">Partner with MMCM</a></nav>
+</div>
+<a class="btn b-blue desktop-partner-link" data-kid="1-1-3-1-3" data-name="primary partner call-to-action button" href="/partner" style="height:48px;padding:0 22px;font-size:16px">Partner with MMCM <i class="ph-bold ph-arrow-up-right" data-kid="1-1-3-1-3-1" data-name="arrow-up-right icon"></i></a>
+</div>
+</header>
+<div class="wrap relative flex h-[732px] flex-col justify-center pb-6" data-kid="1-1-4" data-name="hero content wrapper">
+<nav aria-label="Breadcrumb" class="hc t-cap flex items-center gap-2 text-white/70" data-kid="1-1-4-1" data-name="breadcrumb navigation"><a class="hover:text-white" data-kid="1-1-4-1-1" data-name="breadcrumb Home link" href="Homepage.html">Home</a><i class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-4-1-2" data-name="breadcrumb separator arrow"></i><a class="hover:text-white" data-kid="1-1-4-1-3" data-name="breadcrumb About Us link" href="About%20Us.html">About Us</a><i class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-4-1-4" data-name="breadcrumb separator arrow"></i><span class="text-white" data-kid="1-1-4-1-5" data-name="breadcrumb Leadership current-page label">Leadership</span></nav>
+<h1 class="hc t-h1 gt g-l mt-6 max-w-[860px] pb-2" data-kid="1-1-4-2" data-name="hero headline" id="ld-h1">Meet the People Behind MMCM</h1>
+<p class="hc t-lead mt-6 max-w-[660px] text-white" data-kid="1-1-4-3" data-name="hero lead subtitle">Different experiences. One shared ambition for circularity.</p>
+<p class="hc t-body mt-5 max-w-[640px] text-white/80" data-kid="1-1-4-4" data-name="hero descriptive body copy">MMCM brings together leaders from markets, technology, operations, sustainability and climate action, combining decades of experience with the curiosity to build something new.</p>
+<nav aria-label="Leadership team" class="hc mt-10 flex max-w-[820px] flex-wrap gap-3" data-kid="1-1-4-5" data-name="leadership team quick-jump chip navigation">
+<a class="chip" data-kid="1-1-4-5-1" data-name="leader jump-to chip for Nitin Chitkara" href="#p-nc"><b data-kid="1-1-4-5-1-1" data-name="leader initials badge NC">NC</b>Nitin Chitkara</a><a class="chip" data-kid="1-1-4-5-2" data-name="leader jump-to chip for Sriram Iyengar" href="#p-si"><b data-kid="1-1-4-5-2-1" data-name="leader initials badge SI">SI</b>Sriram Iyengar</a><a class="chip" data-kid="1-1-4-5-3" data-name="leader jump-to chip for Rishikesh Kumar" href="#p-rk"><b data-kid="1-1-4-5-3-1" data-name="leader initials badge RK">RK</b>Rishikesh Kumar</a><a class="chip" data-kid="1-1-4-5-4" data-name="leader jump-to chip for Samir Oza" href="#p-so"><b data-kid="1-1-4-5-4-1" data-name="leader initials badge SO">SO</b>Samir Oza</a><a class="chip" data-kid="1-1-4-5-5" data-name="leader jump-to chip for Sehaj Jaggi" href="#p-sj"><b data-kid="1-1-4-5-5-1" data-name="leader initials badge SJ">SJ</b>Sehaj Jaggi</a><a class="chip" data-kid="1-1-4-5-6" data-name="leader jump-to chip for Ankita Dargude" href="#p-ad"><b data-kid="1-1-4-5-6-1" data-name="leader initials badge AD">AD</b>Ankita Dargude</a><a class="chip" data-kid="1-1-4-5-7" data-name="leader jump-to chip for Poorvi Joshi Shenoy" href="#p-pj"><b data-kid="1-1-4-5-7-1" data-name="leader initials badge PJ">PJ</b>Poorvi Joshi Shenoy</a><a class="chip" data-kid="1-1-4-5-8" data-name="jump-to advisors chip" href="#ld-h3" style="padding-left:16px">Our Advisors <i class="ph-bold ph-arrow-down" data-kid="1-1-4-5-8-1" data-name="arrow-down icon"></i></a>
+</nav>
+</div>
+</section>
+<!-- 02 LEADERSHIP -->
+<section aria-labelledby="ld-h2" class="relative bg-white" data-kid="1-2" data-name="leadership team section">
+<div class="wrap py-[128px]" data-kid="1-2-1" data-name="leadership section content wrapper">
+<h2 class="rise t-h2 gt g-d" data-kid="1-2-1-1" data-name="leadership section heading" id="ld-h2">Leadership Team</h2>
+<div class="leader-tabs" role="tablist" aria-label="Leadership design options">
+<button id="tab-current" role="tab" type="button" aria-selected="true" aria-controls="panel-current" tabindex="0">Current design</button>
+<button id="tab-new" role="tab" type="button" aria-selected="false" aria-controls="panel-new" tabindex="-1">New design</button>
+</div>
+<div class="leader-panel" id="panel-current" role="tabpanel" aria-labelledby="tab-current" tabindex="0">
+<!-- CEO -->
+<article class="pf rise mt-16 grid grid-cols-[220px_1fr] gap-16" data-kid="1-2-1-2" data-name="CEO profile card with large name stone" id="p-nc">
+<div class="leader-profile-photo leader-profile-photo-lg" data-kid="1-2-1-2-1" data-name="portrait of Nitin Chitkara"><img alt="Portrait of Nitin Chitkara" decoding="async" loading="lazy" src="assets/leadership/nitin-chitkara.png"/></div>
+<div data-kid="1-2-1-2-2" data-name="CEO profile details container">
+<h3 class="text-[48px] font-semibold leading-[1.05] tracking-[-.035em]" data-kid="1-2-1-2-2-1" data-name="CEO name heading">Nitin Chitkara</h3>
+<p class="role mt-3 text-[18px]" data-kid="1-2-1-2-2-2" data-name="CEO role label"><i class="ph-bold ph-steering-wheel" data-kid="1-2-1-2-2-2-1" data-name="steering wheel role icon"></i>CEO</p>
+<dl class="fx mt-8" data-kid="1-2-1-2-2-3" data-name="CEO facts list">
+<div data-kid="1-2-1-2-2-3-1" data-name="facts item container for experience"><dt data-kid="1-2-1-2-2-3-1-1" data-name="facts label Experience">Experience</dt><dd class="yr" data-kid="1-2-1-2-2-3-1-2" data-name="facts value 20+ years">20+ years</dd></div>
+<div data-kid="1-2-1-2-2-3-2" data-name="facts item container for focus"><dt data-kid="1-2-1-2-2-3-2-1" data-name="facts label Focus">Focus</dt><dd data-kid="1-2-1-2-2-3-2-2" data-name="facts value E-marketplaces">E-marketplaces</dd></div>
+<div data-kid="1-2-1-2-2-3-3" data-name="facts item container for previously"><dt data-kid="1-2-1-2-2-3-3-1" data-name="facts label Previously">Previously</dt><dd data-kid="1-2-1-2-2-3-3-2" data-name="facts value EVP NCDEX e-Markets">EVP, NCDEX e-Markets</dd></div>
+</dl>
+<p class="t-body mt-8 max-w-[780px] text-[var(--m)]" data-kid="1-2-1-2-2-4" data-name="CEO biography paragraph">Nitin has spent more than two decades building and scaling e-marketplaces, including as a former EVP at NCDEX e-Markets. At MMCM, he brings that market-building experience to a very different challenge: creating the infrastructure that can make circularity work at scale. He is most at home where technology, markets and big systems need to come together.</p>
+</div>
+</article>
+<!-- TEAM -->
+<div class="mt-20 grid grid-cols-2 gap-6" data-kid="1-2-1-3" data-name="leadership team card grid">
+<article class="pf card rise p-8" data-kid="1-2-1-3-1" data-name="team member profile card Sriram Iyengar" id="p-si">
+<div class="flex items-end gap-6" data-kid="1-2-1-3-1-1" data-name="card header row with namestone"><div class="ns sm" data-kid="1-2-1-3-1-1-1" data-name="small namestone for Sriram"><div class="cap" data-kid="1-2-1-3-1-1-1-1" data-name="namestone cap with icon"><i class="ph-bold ph-gear-six" data-kid="1-2-1-3-1-1-1-1-1" data-name="gear icon"></i></div><span class="ini" data-kid="1-2-1-3-1-1-1-2" data-name="namestone initials SI">SI</span><span class="base" data-kid="1-2-1-3-1-1-1-3" data-name="namestone base bar"></span></div>
+<div class="pb-2" data-kid="1-2-1-3-1-1-2" data-name="name and role block"><h3 class="t-h3" data-kid="1-2-1-3-1-1-2-1" data-name="team member name heading">Sriram Iyengar</h3><p class="role mt-2" data-kid="1-2-1-3-1-1-2-2" data-name="team member role label">SVP – Operations</p></div></div>
+<dl class="fx mt-7" data-kid="1-2-1-3-1-2" data-name="team member facts list"><div data-kid="1-2-1-3-1-2-1" data-name="facts item for experience"><dt data-kid="1-2-1-3-1-2-1-1" data-name="facts label Experience">Experience</dt><dd class="yr" data-kid="1-2-1-3-1-2-1-2" data-name="facts value 30 years">30 years</dd></div><div data-kid="1-2-1-3-1-2-2" data-name="facts item for focus"><dt data-kid="1-2-1-3-1-2-2-1" data-name="facts label Focus">Focus</dt><dd data-kid="1-2-1-3-1-2-2-2" data-name="facts value Tangible markets">Tangible markets</dd></div></dl>
+<p class="t-bio mt-6 text-[var(--m)]" data-kid="1-2-1-3-1-3" data-name="team member biography">With 30 years of experience in tangible markets, Sriram knows that even the best idea means little if it cannot work on the ground. At MMCM, he brings the operational lens, turning ambitious plans into systems, processes and execution that can function in the real world.</p>
+</article>
+<article class="pf card rise p-8" data-kid="1-2-1-3-2" data-name="team member profile card Rishikesh Kumar" id="p-rk">
+<div class="flex items-end gap-6" data-kid="1-2-1-3-2-1" data-name="card header row with namestone"><div class="ns sm" data-kid="1-2-1-3-2-1-1" data-name="small namestone for Rishikesh"><div class="cap" data-kid="1-2-1-3-2-1-1-1" data-name="namestone cap with icon"><i class="ph-bold ph-handshake" data-kid="1-2-1-3-2-1-1-1-1" data-name="handshake icon"></i></div><span class="ini" data-kid="1-2-1-3-2-1-1-2" data-name="namestone initials RK">RK</span><span class="base" data-kid="1-2-1-3-2-1-1-3" data-name="namestone base bar"></span></div>
+<div class="pb-2" data-kid="1-2-1-3-2-1-2" data-name="name and role block"><h3 class="t-h3" data-kid="1-2-1-3-2-1-2-1" data-name="team member name heading">Rishikesh Kumar</h3><p class="role mt-2" data-kid="1-2-1-3-2-1-2-2" data-name="team member role label">Sales Head</p></div></div>
+<dl class="fx mt-7" data-kid="1-2-1-3-2-2" data-name="team member facts list"><div data-kid="1-2-1-3-2-2-1" data-name="facts item for experience"><dt data-kid="1-2-1-3-2-2-1-1" data-name="facts label Experience">Experience</dt><dd class="yr" data-kid="1-2-1-3-2-2-1-2" data-name="facts value 17 years">17 years</dd></div><div data-kid="1-2-1-3-2-2-2" data-name="facts item for sectors"><dt data-kid="1-2-1-3-2-2-2-1" data-name="facts label Sectors">Sectors</dt><dd data-kid="1-2-1-3-2-2-2-2" data-name="facts value renewable and agritech">Renewable energy, agritech</dd></div></dl>
+<p class="t-bio mt-6 text-[var(--m)]" data-kid="1-2-1-3-2-3" data-name="team member biography">Rishikesh brings 17 years of experience across sectors including renewable energy and agritech. That variety gives him a simple advantage: he knows that every market speaks a slightly different language. At MMCM, he focuses on building relationships, understanding what stakeholders really need and finding the right way to connect them with the opportunity.</p>
+</article>
+<article class="pf card rise p-8" data-kid="1-2-1-3-3" data-name="team member profile card Samir Oza" id="p-so">
+<div class="flex items-end gap-6" data-kid="1-2-1-3-3-1" data-name="card header row with namestone"><div class="ns sm" data-kid="1-2-1-3-3-1-1" data-name="small namestone for Samir"><div class="cap" data-kid="1-2-1-3-3-1-1-1" data-name="namestone cap with icon"><i class="ph-bold ph-cpu" data-kid="1-2-1-3-3-1-1-1-1" data-name="CPU icon"></i></div><span class="ini" data-kid="1-2-1-3-3-1-1-2" data-name="namestone initials SO">SO</span><span class="base" data-kid="1-2-1-3-3-1-1-3" data-name="namestone base bar"></span></div>
+<div class="pb-2" data-kid="1-2-1-3-3-1-2" data-name="name and role block"><h3 class="t-h3" data-kid="1-2-1-3-3-1-2-1" data-name="team member name heading">Samir Oza</h3><p class="role mt-2" data-kid="1-2-1-3-3-1-2-2" data-name="team member role label">VP – Technology</p></div></div>
+<dl class="fx mt-7" data-kid="1-2-1-3-3-2" data-name="team member facts list"><div data-kid="1-2-1-3-3-2-1" data-name="facts item for experience"><dt data-kid="1-2-1-3-3-2-1-1" data-name="facts label Experience">Experience</dt><dd class="yr" data-kid="1-2-1-3-3-2-1-2" data-name="facts value 22 years">22 years</dd></div><div data-kid="1-2-1-3-3-2-2" data-name="facts item for systems"><dt data-kid="1-2-1-3-3-2-2-1" data-name="facts label Systems">Systems</dt><dd data-kid="1-2-1-3-3-2-2-2" data-name="facts value IT/CRM/ERP/BFSI/PMS">IT, CRM, ERP, BFSI, PMS</dd></div></dl>
+<p class="t-bio mt-6 text-[var(--m)]" data-kid="1-2-1-3-3-3" data-name="team member biography">Samir has spent 22 years working across IT management, CRM, ERP, BFSI and PMS environments. In other words, he has seen plenty of complicated systems, and knows that good technology should make things simpler, not harder. At MMCM, he helps build the digital backbone that connects data, operations and circular-market infrastructure.</p>
+</article>
+<article class="pf card rise p-8" data-kid="1-2-1-3-4" data-name="team member profile card Sehaj Jaggi" id="p-sj">
+<div class="flex items-end gap-6" data-kid="1-2-1-3-4-1" data-name="card header row with namestone"><div class="ns sm" data-kid="1-2-1-3-4-1-1" data-name="small namestone for Sehaj"><div class="cap" data-kid="1-2-1-3-4-1-1-1" data-name="namestone cap with icon"><i class="ph-bold ph-kanban" data-kid="1-2-1-3-4-1-1-1-1" data-name="kanban icon"></i></div><span class="ini" data-kid="1-2-1-3-4-1-1-2" data-name="namestone initials SJ">SJ</span><span class="base" data-kid="1-2-1-3-4-1-1-3" data-name="namestone base bar"></span></div>
+<div class="pb-2" data-kid="1-2-1-3-4-1-2" data-name="name and role block"><h3 class="t-h3" data-kid="1-2-1-3-4-1-2-1" data-name="team member name heading">Sehaj Jaggi</h3><p class="role mt-2" data-kid="1-2-1-3-4-1-2-2" data-name="team member role label">Program Manager</p></div></div>
+<dl class="fx mt-7" data-kid="1-2-1-3-4-2" data-name="team member facts list"><div data-kid="1-2-1-3-4-2-1" data-name="facts item for experience"><dt data-kid="1-2-1-3-4-2-1-1" data-name="facts label Experience">Experience</dt><dd class="yr" data-kid="1-2-1-3-4-2-1-2" data-name="facts value 7 years">7 years</dd></div><div data-kid="1-2-1-3-4-2-2" data-name="facts item for focus"><dt data-kid="1-2-1-3-4-2-2-1" data-name="facts label Focus">Focus</dt><dd data-kid="1-2-1-3-4-2-2-2" data-name="facts value industry digital platforms">Industry digital platforms</dd></div></dl>
+<p class="t-bio mt-6 text-[var(--m)]" data-kid="1-2-1-3-4-3" data-name="team member biography">With seven years of experience building solutions and industry digital platforms, Sehaj works where ideas meet execution. At MMCM, that means bringing different moving pieces together, solving problems as they emerge and helping turn new circularity concepts into platforms that can actually be used.</p>
+</article>
+<article class="pf card rise p-8" data-kid="1-2-1-3-5" data-name="team member profile card Ankita Dargude" id="p-ad">
+<div class="flex items-end gap-6" data-kid="1-2-1-3-5-1" data-name="card header row with namestone"><div class="ns sm" data-kid="1-2-1-3-5-1-1" data-name="small namestone for Ankita"><div class="cap" data-kid="1-2-1-3-5-1-1-1" data-name="namestone cap with icon"><i class="ph-bold ph-flow-arrow" data-kid="1-2-1-3-5-1-1-1-1" data-name="flow arrow icon"></i></div><span class="ini" data-kid="1-2-1-3-5-1-1-2" data-name="namestone initials AD">AD</span><span class="base" data-kid="1-2-1-3-5-1-1-3" data-name="namestone base bar"></span></div>
+<div class="pb-2" data-kid="1-2-1-3-5-1-2" data-name="name and role block"><h3 class="t-h3" data-kid="1-2-1-3-5-1-2-1" data-name="team member name heading">Ankita Dargude</h3><p class="role mt-2" data-kid="1-2-1-3-5-1-2-2" data-name="team member role label">Program Manager</p></div></div>
+<dl class="fx mt-7" data-kid="1-2-1-3-5-2" data-name="team member facts list"><div data-kid="1-2-1-3-5-2-1" data-name="facts item for platforms"><dt data-kid="1-2-1-3-5-2-1-1" data-name="facts label Platforms">Platforms</dt><dd data-kid="1-2-1-3-5-2-1-2" data-name="facts value B2B and B2C">B2B and B2C</dd></div><div data-kid="1-2-1-3-5-2-2" data-name="facts item for focus"><dt data-kid="1-2-1-3-5-2-2-1" data-name="facts label Focus">Focus</dt><dd data-kid="1-2-1-3-5-2-2-2" data-name="facts value automated workflows">Automated workflows</dd></div></dl>
+<p class="t-bio mt-6 text-[var(--m)]" data-kid="1-2-1-3-5-3" data-name="team member biography">Ankita brings experience in building both B2B and B2C platforms, with a particular focus on automated workflows. She looks at processes with one recurring question: can this work better? At MMCM, she helps translate complex journeys into smoother, more connected digital experiences.</p>
+</article>
+<article class="pf card rise p-8" data-kid="1-2-1-3-6" data-name="team member profile card Poorvi Joshi Shenoy" id="p-pj">
+<div class="flex items-end gap-6" data-kid="1-2-1-3-6-1" data-name="card header row with namestone"><div class="leader-profile-photo leader-profile-photo-sm" data-kid="1-2-1-3-6-1-1" data-name="portrait of Poorvi Joshi Shenoy"><img alt="Portrait of Poorvi Joshi Shenoy" decoding="async" loading="lazy" src="assets/leadership/poorvi-joshi-shenoy.png"/></div>
+<div class="pb-2" data-kid="1-2-1-3-6-1-2" data-name="name and role block"><h3 class="t-h3" data-kid="1-2-1-3-6-1-2-1" data-name="team member name heading">Poorvi Joshi Shenoy</h3><p class="role mt-2" data-kid="1-2-1-3-6-1-2-2" data-name="team member role label">Carbon Markets &amp; Sustainability</p></div></div>
+<dl class="fx mt-7" data-kid="1-2-1-3-6-2" data-name="team member facts list"><div data-kid="1-2-1-3-6-2-1" data-name="facts item for experience"><dt data-kid="1-2-1-3-6-2-1-1" data-name="facts label Experience">Experience</dt><dd class="yr" data-kid="1-2-1-3-6-2-1-2" data-name="facts value 12+ years">12+ years</dd></div><div data-kid="1-2-1-3-6-2-2" data-name="facts item for focus"><dt data-kid="1-2-1-3-6-2-2-1" data-name="facts label Focus">Focus</dt><dd data-kid="1-2-1-3-6-2-2-2" data-name="facts value carbon markets and trading">Carbon markets, trading</dd></div></dl>
+<p class="t-bio mt-6 text-[var(--m)]" data-kid="1-2-1-3-6-3" data-name="team member biography">Poorvi brings more than 12 years of experience across carbon markets, trading and project development. She works at the intersection of climate impact and market reality. At MMCM, she helps connect circular activity with meaningful environmental outcomes.</p>
+</article>
+</div>
+</div>
+<div class="leader-panel" id="panel-new" role="tabpanel" aria-labelledby="tab-new" tabindex="0" hidden>
+<div class="leader-board-intro">
+<span class="leader-eyebrow">MMCM Leadership</span>
+<h3>Meet our leadership team</h3>
+<p>Experienced people bringing markets, technology, operations and climate action together.</p>
+</div>
+<div class="leader-portrait-grid">
+<article class="leader-portrait-card leader-portrait-card--photo"><div class="leader-portrait" aria-hidden="true"><img class="leader-portrait-image" alt="" decoding="async" loading="lazy" src="assets/leadership/nitin-chitkara.png"/><span class="leader-ribbon">Leadership</span></div><div class="leader-card-copy"><h4>Nitin Chitkara</h4><p>CEO</p></div><p class="leader-card-bio">Builds and scales e-marketplaces, bringing market infrastructure experience to circularity.</p></article>
+<article class="leader-portrait-card"><div class="leader-portrait" aria-hidden="true"><span class="leader-ribbon">Leadership</span><span class="leader-initials">SI</span></div><div class="leader-card-copy"><h4>Sriram Iyengar</h4><p>SVP – Operations</p></div><p class="leader-card-bio">Turns ambitious plans into practical systems, processes and on-the-ground execution.</p></article>
+<article class="leader-portrait-card"><div class="leader-portrait" aria-hidden="true"><span class="leader-ribbon">Leadership</span><span class="leader-initials">RK</span></div><div class="leader-card-copy"><h4>Rishikesh Kumar</h4><p>Sales Head</p></div><p class="leader-card-bio">Builds stakeholder relationships and connects sector needs with market opportunities.</p></article>
+<article class="leader-portrait-card"><div class="leader-portrait" aria-hidden="true"><span class="leader-ribbon">Leadership</span><span class="leader-initials">SO</span></div><div class="leader-card-copy"><h4>Samir Oza</h4><p>VP – Technology</p></div><p class="leader-card-bio">Develops the digital backbone connecting data, operations and circular-market infrastructure.</p></article>
+<article class="leader-portrait-card"><div class="leader-portrait" aria-hidden="true"><span class="leader-ribbon">Leadership</span><span class="leader-initials">SJ</span></div><div class="leader-card-copy"><h4>Sehaj Jaggi</h4><p>Program Manager</p></div><p class="leader-card-bio">Brings teams and workstreams together to turn circularity concepts into usable platforms.</p></article>
+<article class="leader-portrait-card"><div class="leader-portrait" aria-hidden="true"><span class="leader-ribbon">Leadership</span><span class="leader-initials">AD</span></div><div class="leader-card-copy"><h4>Ankita Dargude</h4><p>Program Manager</p></div><p class="leader-card-bio">Shapes smoother digital experiences through B2B, B2C and workflow automation.</p></article>
+<article class="leader-portrait-card leader-portrait-card--photo"><div class="leader-portrait" aria-hidden="true"><img class="leader-portrait-image" alt="" decoding="async" loading="lazy" src="assets/leadership/poorvi-joshi-shenoy.png"/><span class="leader-ribbon">Leadership</span></div><div class="leader-card-copy"><h4>Poorvi Joshi Shenoy</h4><p>Carbon Markets &amp; Sustainability</p></div><p class="leader-card-bio">Connects carbon markets and project development with meaningful environmental outcomes.</p></article>
+</div>
+</div>
+</div>
+</section>
+<!-- 03 ADVISORS -->
+<section aria-labelledby="ld-h3" class="relative bg-wash" data-kid="1-3" data-name="advisors section">
+<div class="wrap grid grid-cols-12 gap-10 py-[128px]" data-kid="1-3-1" data-name="advisors section content wrapper">
+<div class="col-span-4" data-kid="1-3-1-1" data-name="advisors section intro column">
+<h2 class="rise t-h2 gt g-d" data-kid="1-3-1-1-1" data-name="advisors section heading" id="ld-h3">Our Advisors</h2>
+<p class="t-lead mt-6" data-kid="1-3-1-1-2" data-name="advisors lead subtitle">Perspective that helps us see the bigger picture.</p>
+<p class="t-body mt-5 text-[var(--m)]" data-kid="1-3-1-1-3" data-name="advisors descriptive copy">MMCM’s advisors bring experience across strategy, circular economy and climate projects, adding external perspective to the work we are building.</p>
+</div>
+<div class="col-span-8 flex flex-col gap-6" data-kid="1-3-1-2" data-name="advisors card list wrapper">
+<article class="pf card rise grid grid-cols-[112px_1fr] gap-8 p-8" data-kid="1-3-1-2-1" data-name="advisor profile card Gairik Biswas" id="p-gb">
+<div class="ns sm" data-kid="1-3-1-2-1-1" data-name="small namestone for Gairik"><div class="cap" data-kid="1-3-1-2-1-1-1" data-name="namestone cap with icon"><i class="ph-bold ph-strategy" data-kid="1-3-1-2-1-1-1-1" data-name="strategy icon"></i></div><span class="ini" data-kid="1-3-1-2-1-1-2" data-name="namestone initials GB">GB</span><span class="base" data-kid="1-3-1-2-1-1-3" data-name="namestone base bar"></span></div>
+<div data-kid="1-3-1-2-1-2" data-name="advisor details container"><h3 class="t-h3" data-kid="1-3-1-2-1-2-1" data-name="advisor name heading">Gairik Biswas</h3><p class="role mt-2" data-kid="1-3-1-2-1-2-2" data-name="advisor role label">Advisor – Strategy</p>
+<dl class="fx mt-6" data-kid="1-3-1-2-1-2-3" data-name="advisor facts list"><div data-kid="1-3-1-2-1-2-3-1" data-name="facts item for education"><dt data-kid="1-3-1-2-1-2-3-1-1" data-name="facts label Education">Education</dt><dd data-kid="1-3-1-2-1-2-3-1-2" data-name="facts value IIT Kharagpur IIM Indore">IIT Kharagpur, IIM Indore</dd></div><div data-kid="1-3-1-2-1-2-3-2" data-name="facts item for circular economy"><dt data-kid="1-3-1-2-1-2-3-2-1" data-name="facts label Circular economy">Circular economy</dt><dd class="yr" data-kid="1-3-1-2-1-2-3-2-2" data-name="facts value 5+ years">5+ years</dd></div></dl>
+<p class="t-bio mt-6 text-[var(--m)]" data-kid="1-3-1-2-1-2-4" data-name="advisor biography paragraph">An alumnus of IIT Kharagpur and IIM Indore, Gairik brings more than five years of experience in the circular economy. His role is about stepping back from the day-to-day and asking the questions that matter for the long term: where the market is heading, where the opportunities lie and how MMCM can build for what comes next.</p></div>
+</article>
+<article class="pf card rise grid grid-cols-[112px_1fr] gap-8 p-8" data-kid="1-3-1-2-2" data-name="advisor profile card Rohit Garg" id="p-rg">
+<div class="ns sm" data-kid="1-3-1-2-2-1" data-name="small namestone for Rohit"><div class="cap" data-kid="1-3-1-2-2-1-1" data-name="namestone cap with icon"><i class="ph-bold ph-globe-hemisphere-east" data-kid="1-3-1-2-2-1-1-1" data-name="globe hemisphere icon"></i></div><span class="ini" data-kid="1-3-1-2-2-1-2" data-name="namestone initials RG">RG</span><span class="base" data-kid="1-3-1-2-2-1-3" data-name="namestone base bar"></span></div>
+<div data-kid="1-3-1-2-2-2" data-name="advisor details container"><h3 class="t-h3" data-kid="1-3-1-2-2-2-1" data-name="advisor name heading">Rohit Garg</h3><p class="role mt-2" data-kid="1-3-1-2-2-2-2" data-name="advisor role label">Advisor</p>
+<dl class="fx mt-6" data-kid="1-3-1-2-2-2-3" data-name="advisor facts list"><div data-kid="1-3-1-2-2-2-3-1" data-name="facts item for climate projects"><dt data-kid="1-3-1-2-2-2-3-1-1" data-name="facts label Climate projects">Climate projects</dt><dd class="yr" data-kid="1-3-1-2-2-2-3-1-2" data-name="facts value 12+ years">12+ years</dd></div><div data-kid="1-3-1-2-2-2-3-2" data-name="facts item for regions"><dt data-kid="1-3-1-2-2-2-3-2-1" data-name="facts label Regions">Regions</dt><dd data-kid="1-3-1-2-2-2-3-2-2" data-name="facts value LDCs and developing countries">LDCs and developing countries</dd></div></dl>
+<p class="t-bio mt-6 text-[var(--m)]" data-kid="1-3-1-2-2-2-4" data-name="advisor biography paragraph">Rohit brings more than 12 years of experience developing climate-change projects across LDCs and developing countries. His experience gives MMCM a wider climate perspective, helping connect what is being built in India with the realities, challenges and opportunities of environmental projects across different markets.</p></div>
+</article>
+</div>
+</div>
+</section>
+<!-- 04 CLOSING + FOOTER -->
+<section aria-labelledby="ld-h4" class="relative overflow-hidden bg-navy text-white" data-kid="1-4" data-name="closing section with footer">
+<div aria-hidden="true" class="absolute inset-x-0 top-0 h-[620px]" data-kid="1-4-1" data-name="decorative radial glow in closing section" style="background:radial-gradient(60% 70% at 30% 35%,rgba(68,121,245,.32),rgba(12,27,46,0) 70%)"></div>
+<div aria-hidden="true" class="absolute inset-x-0 top-0 h-[620px] opacity-60" data-kid="1-4-2" data-name="decorative grid pattern in closing section" style="background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 30%,transparent)"></div>
+<div class="wrap relative pt-[160px] pb-[120px]" data-kid="1-4-3" data-name="closing content wrapper">
+<h2 class="rise t-h1 gt g-l max-w-[960px] pb-2" data-kid="1-4-3-1" data-name="closing headline" id="ld-h4">Building What Comes Next</h2>
+<div class="mt-8 grid grid-cols-12 items-end gap-10" data-kid="1-4-3-2" data-name="closing layout grid">
+<div class="col-span-7" data-kid="1-4-3-2-1" data-name="closing text column"><p class="t-lead text-white" data-kid="1-4-3-2-1-1" data-name="closing lead paragraph">Good infrastructure starts with people willing to rethink how things work.</p><p class="t-body mt-6 text-white/80" data-kid="1-4-3-2-1-2" data-name="closing body paragraph">At MMCM, leadership is not just about managing what already exists. It is about bringing together different disciplines, challenging assumptions and building the systems that circular markets will need next.</p></div>
+<div class="col-span-5 flex justify-end" data-kid="1-4-3-2-2" data-name="closing button column"><a class="btn b-blue" data-kid="1-4-3-2-2-1" data-name="explore careers call-to-action button" href="/careers">Explore Careers <i class="ph-bold ph-arrow-right" data-kid="1-4-3-2-2-1-1" data-name="arrow-right icon"></i></a></div>
+</div>
+</div>
+<footer class="wrap relative w-full" data-kid="1-4-4" data-name="footer bar">
+<div class="grid grid-cols-12 gap-10 border-t pb-12 pt-12" data-kid="1-4-4-1" data-name="footer main grid" style="border-color:rgba(255,255,255,.12)">
+<div class="col-span-4" data-kid="1-4-4-1-1" data-name="footer brand column">
+<img alt="MMCM, Meta Materials Circular Markets" data-kid="1-4-4-1-1-1" data-name="footer MMCM logo image" decoding="async" loading="lazy" src="assets/leadership/mmcm-logo.svg" style="width:200px;height:54px"/>
+<div class="mt-8 flex gap-3" data-kid="1-4-4-1-1-2" data-name="footer social links row">
+<a aria-label="LinkedIn" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-4-4-1-1-2-1" data-name="LinkedIn social link button" href="https://www.linkedin.com/"><i class="ph-fill ph-linkedin-logo" data-kid="1-4-4-1-1-2-1-1" data-name="LinkedIn icon"></i></a>
+<a aria-label="Facebook" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-4-4-1-1-2-2" data-name="Facebook social link button" href="https://www.facebook.com/"><i class="ph-fill ph-facebook-logo" data-kid="1-4-4-1-1-2-2-1" data-name="Facebook icon"></i></a>
+<a aria-label="Instagram" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-4-4-1-1-2-3" data-name="Instagram social link button" href="https://www.instagram.com/"><i class="ph-fill ph-instagram-logo" data-kid="1-4-4-1-1-2-3-1" data-name="Instagram icon"></i></a>
+<a aria-label="YouTube" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-4-4-1-1-2-4" data-name="YouTube social link button" href="https://www.youtube.com/"><i class="ph-fill ph-youtube-logo" data-kid="1-4-4-1-1-2-4-1" data-name="YouTube icon"></i></a>
+</div>
+</div>
+<nav aria-label="Footer" class="col-span-3" data-kid="1-4-4-1-2" data-name="footer navigation column">
+<p class="t-cap font-semibold" data-kid="1-4-4-1-2-1" data-name="footer Navigation heading">Navigation</p>
+<div class="t-sm mt-4 grid grid-cols-2 gap-x-6 text-white/70" data-kid="1-4-4-1-2-2" data-name="footer nav links grid">
+<a class="flex h-9 items-center text-white" data-kid="1-4-4-1-2-2-1" data-name="footer link About Us" href="About%20Us.html">About Us</a><a class="flex h-9 items-center hover:text-white" data-kid="1-4-4-1-2-2-2" data-name="footer link What We Build" href="What%20We%20Build.html">What We Build</a><a class="flex h-9 items-center hover:text-white" data-kid="1-4-4-1-2-2-3" data-name="footer link Ecosystem" href="Why%20MMCM.html#ecosystem">Ecosystem</a><a class="flex h-9 items-center hover:text-white" data-kid="1-4-4-1-2-2-4" data-name="footer link Why MMCM" href="Why%20MMCM.html">Why MMCM</a><a class="flex h-9 items-center hover:text-white" data-kid="1-4-4-1-2-2-5" data-name="footer link Insights" href="/insights">Insights</a><a class="flex h-9 items-center hover:text-white" data-kid="1-4-4-1-2-2-6" data-name="footer link Careers" href="/careers">Careers</a><a class="flex h-9 items-center hover:text-white" data-kid="1-4-4-1-2-2-7" data-name="footer link Contact" href="/contact">Contact</a>
+</div>
+</nav>
+<div class="col-span-5" data-kid="1-4-4-1-3" data-name="footer contact and newsletter column">
+<p class="t-cap font-semibold" data-kid="1-4-4-1-3-1" data-name="footer Contact heading">Contact and newsletter</p>
+<a class="mt-3 inline-flex items-center gap-3 text-[28px] font-semibold tracking-[-.02em] hover:text-[var(--b)]" data-kid="1-4-4-1-3-2" data-name="footer email link" href="mailto:info@mmcm.in"><i class="ph-bold ph-envelope-simple text-[24px] text-[var(--b)]" data-kid="1-4-4-1-3-2-1" data-name="envelope icon"></i>info@mmcm.in</a>
+<form class="mt-5" data-kid="1-4-4-1-3-3" data-name="newsletter subscription form" onsubmit="return false">
+<label class="sr-only" data-kid="1-4-4-1-3-3-1" data-name="screen-reader label for email input" for="ld-news">Email address</label>
+<div class="flex h-[56px] items-center gap-2 rounded-[var(--r)] p-1.5 focus-within:ring-2 focus-within:ring-[var(--b)]" data-kid="1-4-4-1-3-3-2" data-name="newsletter form layout row" style="background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12)">
+<input class="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] text-white outline-none placeholder:text-white/55" data-kid="1-4-4-1-3-3-2-1" data-name="newsletter email input field" id="ld-news" placeholder="name@company.com" type="email"/>
+<button class="h-full rounded-[var(--ri)] bg-[var(--b)] px-6 text-[15px] font-semibold text-white hover:bg-[var(--bl)]" data-kid="1-4-4-1-3-3-2-2" data-name="newsletter subscribe button" type="submit">Subscribe</button>
+</div>
+</form>
+</div>
+</div>
+<div class="t-cap flex items-center justify-between border-t py-7 text-white/60" data-kid="1-4-4-2" data-name="footer bottom bar" style="border-color:rgba(255,255,255,.12)">
+<div class="flex items-center gap-8" data-kid="1-4-4-2-1" data-name="footer copyright and legal links"><p data-kid="1-4-4-2-1-1" data-name="footer copyright notice text">© 2026 Meta Materials Circular Markets</p><nav aria-label="Legal" class="flex gap-6" data-kid="1-4-4-2-1-2" data-name="footer legal links"><a class="hover:text-white" data-kid="1-4-4-2-1-2-1" data-name="footer link Privacy" href="/privacy">Privacy</a><a class="hover:text-white" data-kid="1-4-4-2-1-2-2" data-name="footer link Terms" href="/terms">Terms</a></nav></div>
+<div class="flex items-center gap-8" data-kid="1-4-4-2-2" data-name="footer powered-by and back-to-top"><p data-kid="1-4-4-2-2-1" data-name="powered by credit text">Powered by <a class="font-semibold text-white hover:text-[var(--b)]" data-kid="1-4-4-2-2-1-1" data-name="PulsePlay Digital link" href="https://pulseplaydigital.com/">PulsePlay Digital</a></p>
+<a class="inline-flex h-10 items-center gap-2 rounded-[var(--ri)] px-4 text-white hover:bg-white/10" data-kid="1-4-4-2-2-2" data-name="back to top link" href="#ld-h1" style="box-shadow:0 0 0 1px rgba(255,255,255,.25)">Back to top <i class="ph-bold ph-arrow-up" data-kid="1-4-4-2-2-2-1" data-name="arrow-up icon"></i></a></div>
+</div>
+</footer>
+</section>
+<div aria-hidden="true" class="spine" data-kid="1-5" data-name="scroll progress spine rail"></div>
+<div aria-hidden="true" class="ab-rig" data-kid="1-6" data-name="following car rig decoration">
+<div class="tag inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#0C1B2E] px-3 text-white" data-kid="1-6-1" data-name="rig section label badge" style="box-shadow:0 6px 16px rgba(12,27,46,.25)"><span class="rig-num mono text-[11px] font-semibold text-[#4479F5]" data-dynamic="true" data-kid="1-6-1-1" data-name="rig section number label" data-reason="text replaced by park() script to reflect current section">01</span><span class="rig-name text-[13px] font-semibold" data-dynamic="true" data-kid="1-6-1-2" data-name="rig section name label" data-reason="text replaced by park() script with section name array">Leadership</span></div>
+<div class="turn" data-kid="1-6-2" data-name="rig turn container">
+<span class="beam" data-kid="1-6-2-1" data-name="car headlight beam" style="left:4px"></span><span class="beam" data-kid="1-6-2-2" data-name="car headlight beam" style="left:60px"></span>
+<img alt="" class="car" data-kid="1-6-2-3" data-name="car 3D illustration" decoding="async" loading="lazy" src="assets/leadership/car-3d.png"/>
+<span class="tl" data-kid="1-6-2-4" data-name="car taillight glow" style="left:26px"></span><span class="tl" data-kid="1-6-2-5" data-name="car taillight glow" style="left:70px"></span>
+</div>
+</div>
+</div>
+<script>
+(() => {
+  const root = document.querySelector('.ab');
+  const secs = [...root.querySelectorAll(':scope > section')];
+  const spine = root.querySelector('.spine'), rig = root.querySelector('.ab-rig');
+  const num = rig.querySelector('.rig-num'), nm = rig.querySelector('.rig-name');
+  const names = ['Leadership','Leadership Team','Our Advisors','Building What Comes Next'];
+  const rel = el => el.getBoundingClientRect().top - root.getBoundingClientRect().top;
+  let top0, bot, ms = [];
+  const build = () => {
+    top0 = 120; bot = root.offsetHeight - 60;
+    spine.style.top = top0 + 'px'; spine.style.height = (bot - top0) + 'px';
+    ms.forEach(m => m.remove()); ms = [];
+    secs.forEach((s, i) => { if (i === 0) return; const m = document.createElement('div'); m.className = 'ms'; m.style.top = (rel(s) + 64) + 'px';
+      m.innerHTML = '<div class="stone"><span class="cap"></span><span class="no mono">' + String(i + 1).padStart(2, '0') + '</span></div>'; root.appendChild(m); ms.push(m); });
+  };
+  let y = 0;
+  const place = () => { const v = scrollY + innerHeight * .5 - (root.getBoundingClientRect().top + scrollY);
+    y = Math.min(bot - 160, Math.max(top0 + 10, v - 77)); rig.style.transform = `translate(0, ${y}px)`; };
+  const park = () => { const cy = y + 77; let i = secs.findIndex(s => cy >= rel(s) && cy < rel(s) + s.offsetHeight); if (i < 0) i = 0;
+    num.textContent = String(i + 1).padStart(2, '0'); nm.textContent = names[i]; rig.classList.add('park'); };
+  let last = scrollY, idle;
+  addEventListener('scroll', () => requestAnimationFrame(() => { place(); const d = scrollY - last; last = scrollY;
+    if (d) { rig.classList.remove('park'); rig.classList.toggle('up', d < 0); clearTimeout(idle); idle = setTimeout(park, 600); } }), { passive: true });
+  const init = () => { build(); place(); };
+  init(); addEventListener('load', init); addEventListener('resize', init); setTimeout(() => { init(); park(); }, 900);
+})();
+</script>
+<link data-kid="2" data-name="external Lenis smooth-scroll stylesheet link" href="https://unpkg.com/lenis@1/dist/lenis.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger);</script>
+<script type="module">
+import Lenis from "https://esm.sh/lenis@1";
+const lenis = new Lenis({ duration: 1.15 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+const root = document.querySelector('.ab'), ease = 'power3.out';
+gsap.from('.ab .hc', { y: 40, opacity: 0, duration: 1.1, ease, stagger: .1, delay: .2 });
+gsap.to('.ab .hero-img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.ab .hero', start: 'top top', end: 'bottom top', scrub: true } });
+root.querySelectorAll('.rise').forEach(h => gsap.from(h, { y: 50, opacity: 0, duration: 1.1, ease, scrollTrigger: { trigger: h, start: 'top 88%' } }));
+</script></div>
+<script>
+(() => {
+  const tablist = document.querySelector('.leader-tabs');
+  if (!tablist) return;
+
+  const root = document.querySelector('.ab');
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  const activate = tab => {
+    tabs.forEach(item => {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+    });
+    root.classList.toggle('new-design-active', tab.id === 'tab-new');
+  };
+
+  tabs.forEach(tab => tab.addEventListener('click', () => activate(tab)));
+  tablist.addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+    const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
+      : event.key === 'ArrowLeft' ? (index - 1 + tabs.length) % tabs.length
+      : event.key === 'Home' ? 0
+      : event.key === 'End' ? tabs.length - 1
+      : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    activate(tabs[next]);
+    tabs[next].focus();
+  });
+
+  document.querySelectorAll('.hero [aria-label="Leadership team"] a[href^="#p-"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      activate(tabs[0]);
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+    });
+  });
+})();
+</script>
+<style id="working-page-navigation">
+nav[aria-label="Primary"]{gap:clamp(12px,1.3vw,20px)!important}
+.mmcm-page-group{position:relative;display:block;flex:0 0 auto}
+.mmcm-page-group>summary,.mmcm-subgroup>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;white-space:nowrap;color:inherit}
+.mmcm-page-group>summary::-webkit-details-marker,.mmcm-subgroup>summary::-webkit-details-marker{display:none}
+.mmcm-page-group>summary::after,.mmcm-subgroup>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;flex:0 0 auto}
+.mmcm-page-group[open]>summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.mmcm-subgroup>summary::after{transform:rotate(-45deg)}
+.mmcm-subgroup[open]>summary::after{transform:rotate(45deg)}
+.mmcm-page-group.mmcm-current>summary{box-shadow:inset 0 -2px 0 #4479F5;padding-bottom:6px}
+.mmcm-page-menu,.mmcm-submenu{position:absolute;top:calc(100% + 10px);left:0;z-index:100;display:none;min-width:248px;max-height:min(70vh,560px);overflow-y:auto;padding:8px;border:1px solid rgba(12,27,46,.1);border-radius:12px;background:#fff;color:#0C1B2E;box-shadow:0 14px 36px rgba(12,27,46,.18)}
+.mmcm-build-group>.mmcm-page-menu{right:0;left:auto;min-width:280px}
+.mmcm-page-group[open]>.mmcm-page-menu,.mmcm-subgroup[open]>.mmcm-submenu{display:grid;gap:2px}
+.mmcm-page-menu a,.mmcm-submenu a{display:block;padding:10px 12px;border-radius:8px;color:#0C1B2E;text-decoration:none;white-space:nowrap;font-size:14px;line-height:1.35}
+.mmcm-page-menu a:hover,.mmcm-page-menu a:focus-visible,.mmcm-page-menu a[aria-current="page"],.mmcm-submenu a:hover,.mmcm-submenu a:focus-visible{background:#F3F6FC;color:#2F5FD0}
+.mmcm-subgroup{position:relative;display:block}
+.mmcm-subgroup>summary{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;color:#0C1B2E;font-size:14px;line-height:1.35}
+.mmcm-subgroup>summary:hover,.mmcm-subgroup[open]>summary{background:#F3F6FC;color:#2F5FD0}
+.mmcm-submenu{top:-8px;left:calc(100% + 6px);min-width:230px}
+.mmcm-link-pending{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;color:rgba(12,27,46,.6);font-size:14px;line-height:1.35}
+.mmcm-nav-pending{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.55);font:inherit;white-space:nowrap}
+.mmcm-home-nav{color:inherit;text-decoration:none;white-space:nowrap}
+.mmcm-page-group>summary:focus-visible,.mmcm-subgroup>summary:focus-visible,.mmcm-home-nav:focus-visible{outline:2px solid #4479F5;outline-offset:4px}
+.v6 .mobile-menu nav .mmcm-page-group{width:100%}
+.v6 .mobile-menu nav .mmcm-page-group>summary,.v6 .mobile-menu nav .mmcm-subgroup>summary{display:flex;min-height:2.75rem;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav .mmcm-page-menu,.v6 .mobile-menu nav .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 .4rem;padding:4px;border:0;border-radius:.5rem;box-shadow:none}
+.v6 .mobile-menu nav .mmcm-subgroup{width:100%}
+.v6 .mobile-menu nav .mmcm-link-pending{padding:.5rem .75rem}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group{width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group>summary,.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup>summary{display:flex;width:100%;padding:12px 0;color:#fff}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-menu,.ab [data-name="primary navigation menu"].is-open .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 8px;padding:4px;border:0;border-radius:8px;box-shadow:none}
+.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup{width:100%}
+.ab [data-name="primary navigation menu"].is-open .mmcm-link-pending{color:rgba(255,255,255,.68)}
+@media(max-width:900px){.mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 6px 12px;box-shadow:none}.mmcm-subgroup>summary{white-space:normal}.mmcm-page-menu,.mmcm-submenu{min-width:min(280px,calc(100vw - 32px))}}
+@media(max-width:600px){.mmcm-build-group>.mmcm-page-menu{right:auto;left:0;min-width:min(280px,calc(100vw - 140px))}.mmcm-page-menu a,.mmcm-submenu a,.mmcm-link-pending{white-space:normal}}
+
+@media(min-width:960px) and (max-width:1199px){
+.v6 header .desktop-nav,.v6 header .desktop-cta{display:none!important}
+.v6 .mobile-menu{position:relative;display:block}
+.v6 header>div>a:first-child img{width:8.75rem!important;height:auto!important}
+.v6 .mobile-menu summary{display:flex;width:2.75rem;height:2.75rem;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:var(--ri);color:#fff;cursor:pointer;list-style:none}
+.v6 .mobile-menu summary::-webkit-details-marker{display:none}
+.v6 .mobile-menu summary i{font-size:1.5rem}
+.v6 .mobile-menu nav{position:absolute;top:calc(100% + .5rem);right:0;z-index:55;display:flex;width:min(17rem,calc(100vw - 2rem));max-height:70vh;flex-direction:column;gap:.25rem;overflow-y:auto;padding:.75rem;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);background:#0C1B2E;box-shadow:0 1rem 2rem rgba(0,0,0,.28)}
+.v6 .mobile-menu nav a{display:flex;min-height:2.75rem;align-items:center;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.v6 .mobile-menu nav .mobile-partner-link{justify-content:center;margin-top:.25rem;background:var(--b);color:#fff;font-weight:600}
+}
+
+html,body{max-width:100%;font-family:'Inter',sans-serif}
+.ab,.ab *{box-sizing:border-box}
+.ab .wrap{width:100%;padding-left:clamp(24px,11.11vw,160px);padding-right:clamp(24px,4.44vw,64px)}
+.ab .t-h1{font-size:clamp(48px,5.84vw,84px)}
+.ab .t-h2{font-size:clamp(40px,4.45vw,64px)}
+.lead-tabs{display:flex}
+.leader-tabs{display:flex;width:max-content;max-width:100%;gap:6px;margin-top:32px;padding:6px;border:1px solid rgba(12,27,46,.1);border-radius:14px;background:#F3F6FC}
+.leader-tabs button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:transparent;color:rgba(12,27,46,.72);font:600 15px/1 'Inter',sans-serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.leader-tabs button[aria-selected="true"]{background:#fff;color:#0C1B2E;box-shadow:0 2px 8px rgba(12,27,46,.12)}
+.leader-tabs button:focus-visible{outline:2px solid #4479F5;outline-offset:3px}
+.leader-panel[hidden]{display:none!important}
+.leader-board-intro{max-width:760px;margin:64px auto 44px;text-align:center}
+.leader-eyebrow{display:inline-block;margin-bottom:12px;color:#2F5FD0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.leader-board-intro h3{margin:0;color:#0C1B2E;font-size:clamp(34px,4vw,54px);font-weight:700;letter-spacing:-.04em;line-height:1.08}
+.leader-board-intro p{margin:16px 0 0;color:rgba(12,27,46,.68);font-size:17px;line-height:1.6}
+.leader-portrait-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.leader-portrait-card{min-width:0}
+.leader-portrait{position:relative;display:flex;min-height:360px;align-items:center;justify-content:center;overflow:hidden;border-radius:30px 8px 8px 8px;background:linear-gradient(145deg,#DCE7FF 0%,#F3F6FC 58%,#C9D9FF 100%)}
+.leader-portrait::before{position:absolute;inset:0 auto 0 0;z-index:1;width:38%;background:linear-gradient(180deg,#4479F5,#2F5FD0);content:""}
+.leader-portrait::after{position:absolute;inset:48% 0 0;z-index:1;background:linear-gradient(180deg,transparent,rgba(12,27,46,.68));content:""}
+.leader-portrait-image{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.leader-ribbon{position:absolute;top:24px;left:15px;z-index:1;color:rgba(255,255,255,.62);font-size:21px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}
+.leader-initials{position:relative;z-index:2;display:grid;width:154px;aspect-ratio:1;border:8px solid rgba(255,255,255,.72);border-radius:50%;place-items:center;background:linear-gradient(145deg,#fff,#D9E4FB);box-shadow:0 16px 36px rgba(12,27,46,.2);color:#1E3F8F;font-size:52px;font-weight:700;letter-spacing:-.06em}
+.leader-card-copy{position:relative;z-index:2;margin:-76px 14px 0;padding:16px 16px 14px;border-radius:10px 10px 4px 4px;background:linear-gradient(110deg,#0C1B2E,#1E3F8F);color:#fff}
+.leader-portrait-card--photo .leader-portrait{min-height:400px}
+.leader-portrait-card--photo .leader-card-copy{margin-top:-48px}
+.leader-portrait-card--photo .leader-portrait::before{display:none}
+.leader-portrait-card--photo .leader-ribbon{color: #132b57}
+.leader-card-copy h4{margin:0;font-size:20px;font-weight:700;line-height:1.2}
+.leader-card-copy p{margin:5px 0 0;color:rgba(255,255,255,.78);font-size:13px;line-height:1.4}
+.leader-card-bio{margin:16px 14px 0;color:rgba(12,27,46,.72);font-size:14px;line-height:1.6}
+.leader-portrait-card:nth-child(4n + 2) .leader-portrait::before{background:linear-gradient(180deg,#6A91F5,#4479F5)}
+.leader-portrait-card:nth-child(4n + 3) .leader-portrait::before{background:linear-gradient(180deg,#1E3F8F,#0C1B2E)}
+.leader-portrait-card:nth-child(4n) .leader-portrait::before{background:linear-gradient(180deg,#91AEF7,#4479F5)}
+.lead-nav-menu{position:relative;display:block;flex:0 0 auto}
+.lead-nav-toggle{display:none}
+.lead-nav-menu>nav{display:flex}
+.mobile-partner-link{display:none}
+.ab .hero{height:auto!important;min-height:820px}
+.ab .hero>.wrap{height:auto;min-height:732px}
+.ab .spine,.ab .ms,.ab .ab-rig{pointer-events:none}
+.ab.new-design-active .spine,.ab.new-design-active .ms,.ab.new-design-active .ab-rig{display:none}
+
+@media(max-width:1279px){
+  .ab header>div{gap:20px;padding-right:clamp(24px,5vw,56px)!important;padding-left:clamp(24px,5vw,56px)!important}
+  .ab header>div>a:first-child img{width:150px!important;height:auto!important}
+  .lead-nav-toggle{display:flex;min-height:44px;align-items:center;gap:8px;padding:0 14px;border:1px solid rgba(255,255,255,.38);border-radius:12px;background:transparent;color:#fff;font:600 15px/1 'Inter',sans-serif;cursor:pointer}
+  .lead-nav-toggle i{font-size:20px}
+  .lead-nav-menu>nav{display:none!important}
+  .lead-nav-menu.is-open>nav{position:absolute;top:calc(100% + 10px);right:0;z-index:100;display:flex!important;width:min(360px,calc(100vw - 48px));max-height:75vh;flex-direction:column;align-items:stretch;gap:4px;overflow:auto;padding:14px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#0C1B2E;box-shadow:0 18px 40px rgba(0,0,0,.3);color:#fff}
+  .lead-nav-menu.is-open>nav .mmcm-page-group{width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+  .lead-nav-menu.is-open>nav .mmcm-page-group>summary,.lead-nav-menu.is-open>nav .mmcm-subgroup>summary{display:flex;width:100%;min-height:42px;padding:10px 8px;color:#fff}
+  .lead-nav-menu.is-open>nav .mmcm-page-menu,.lead-nav-menu.is-open>nav .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 8px;padding:4px;border:0;border-radius:8px;background:transparent;box-shadow:none}
+  .lead-nav-menu.is-open>nav .mmcm-page-menu a,.lead-nav-menu.is-open>nav .mmcm-submenu a,.lead-nav-menu.is-open>nav .mmcm-link-pending{color:rgba(255,255,255,.78);white-space:normal}
+  .lead-nav-menu.is-open>nav .mmcm-page-menu a:hover,.lead-nav-menu.is-open>nav .mmcm-submenu a:hover{background:rgba(255,255,255,.1);color:#fff}
+  .lead-nav-menu.is-open>nav .mobile-partner-link{display:flex;min-height:44px;align-items:center;justify-content:center;margin-top:8px;border-radius:10px;background:#4479F5;color:#fff;font-weight:600;text-decoration:none}
+  .ab .desktop-partner-link{display:none}
+}
+@media(min-width:960px) and (max-width:1279px){
+  .leader-portrait-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .ab .wrap{padding-right:32px;padding-left:32px}
+  .ab .hero{min-height:760px}
+  .ab .hero>.wrap{min-height:672px}
+  .ab .t-h1{font-size:clamp(46px,8vw,68px)}
+  .ab .t-h2{font-size:clamp(38px,6vw,52px)}
+  .leader-portrait-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ab section[aria-labelledby="ld-h3"]>.wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .ab section[aria-labelledby="ld-h3"] .col-span-4,.ab section[aria-labelledby="ld-h3"] .col-span-8{grid-column:1/-1}
+  .ab .spine,.ab .ms,.ab .ab-rig{display:none}
+}
+@media(max-width:700px){
+  .ab .wrap{padding-right:24px;padding-left:24px}
+  .ab header>div{min-height:76px;height:auto!important;padding-right:24px!important;padding-left:24px!important}
+  .ab header>div>a:first-child img{width:136px!important}
+  .ab .hero{min-height:0}
+  .ab .hero>.wrap{min-height:calc(100vh - 76px);padding-top:74px;padding-bottom:58px}
+  .ab .t-h1{font-size:clamp(42px,11vw,58px)}
+  .ab .t-h2{font-size:clamp(36px,9vw,46px)}
+  .ab .t-lead{font-size:21px}
+  .ab .t-body{font-size:16px}
+  .ab section[aria-labelledby="ld-h2"]>.wrap,.ab section[aria-labelledby="ld-h3"]>.wrap,.ab section[aria-labelledby="ld-h4"]>.wrap{padding-top:76px;padding-bottom:76px}
+  .ab [data-name="CEO profile card with large name stone"]{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:48px}
+  .ab [data-name="CEO profile details container"] h3{font-size:clamp(34px,9vw,44px)}
+  .ab [data-name="leadership team card grid"]{grid-template-columns:minmax(0,1fr);margin-top:52px}
+  .ab [data-name="leadership team card grid"] .card{padding:24px}
+  .ab [data-name="name and role block"] h3,.ab .t-h3{font-size:24px}
+  .ab .leader-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+  .ab .leader-portrait{min-height:290px}
+  .ab .leader-portrait-card--photo .leader-portrait{min-height:400px}
+  .ab .leader-initials{width:120px;font-size:42px}
+  .ab .leader-card-copy{margin-right:8px;margin-left:8px;padding:14px 12px}
+  .ab .leader-card-copy h4{font-size:17px}
+  .ab .leader-card-bio{margin-right:8px;margin-left:8px;font-size:13px}
+  .ab [data-name="advisors card list wrapper"] article{grid-template-columns:minmax(0,1fr);gap:22px;padding:24px}
+  .ab section[aria-labelledby="ld-h4"] .grid-cols-12{grid-template-columns:minmax(0,1fr)}
+  .ab section[aria-labelledby="ld-h4"] .col-span-7,.ab section[aria-labelledby="ld-h4"] .col-span-5{grid-column:1/-1}
+  .ab section[aria-labelledby="ld-h4"] .col-span-5{justify-content:flex-start}
+  .ab footer .grid-cols-12{grid-template-columns:minmax(0,1fr);gap:30px}
+  .ab footer .col-span-4,.ab footer .col-span-3,.ab footer .col-span-2{grid-column:1/-1}
+  .ab [data-name="footer bottom bar"]{align-items:flex-start;gap:20px}
+  .ab [data-name="footer bottom bar"]>div{flex-wrap:wrap;gap:16px}
+  .ab [data-name="footer copyright and legal links"]{align-items:flex-start}
+}
+@media(max-width:420px){
+  .leader-tabs{width:100%}
+  .leader-tabs button{flex:1;padding:0 10px;font-size:14px}
+  .ab .leader-portrait-grid{grid-template-columns:minmax(0,1fr)}
+  .ab .leader-portrait{min-height:340px}
+  .ab .leader-portrait-card--photo .leader-portrait{min-height:400px}
+  .ab .leader-initials{width:144px;font-size:48px}
+  .ab .chip{height:auto;min-height:44px;padding-right:12px;font-size:14px}
+  .ab .fx>div{padding-right:12px;margin-right:12px}
+  .ab .fx>div+div{padding-left:12px;margin-left:-12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .leader-tabs button{transition:none}
+}
+</style>
+<link rel="stylesheet" href="navigation.css">
+<script src="navigation.js" defer></script>
+</body></html>

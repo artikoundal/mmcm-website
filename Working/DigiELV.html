@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css');
+@import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css');
+.lv{--b:#4479F5;--bl:#2F5FD0;--wash:#F3F6FC;--n:#0C1B2E;--m:rgba(12,27,46,.76);--k:rgba(12,27,46,.12);--wk:rgba(255,255,255,.14);--r:16px;--ri:12px;--ease:cubic-bezier(.22,1,.36,1);font-family:'Inter',sans-serif;background:#fff;color:var(--n)}
+.lv .t-h1{font-size:84px;font-weight:600;letter-spacing:-.035em;line-height:1.03}
+.lv .t-h2{font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.lv .t-lead{font-size:24px;font-weight:500;line-height:1.35}
+.lv .t-body{font-size:18px;line-height:30px}
+.lv .t-cap{font-size:15px;line-height:1.5}
+.lv .tab{font-variant-numeric:tabular-nums}
+.lv .wrap{max-width:1440px;margin:0 auto;padding-left:160px;padding-right:64px}
+.lv .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 28px;border-radius:var(--r);font-size:17px;font-weight:600;white-space:nowrap;transition:background-color .2s}
+.lv .btn i{transition:transform .2s}.lv .btn:hover i{transform:translateX(4px)}
+.lv .b-blue{background:var(--b);color:#fff}.lv .b-blue:hover{background:var(--bl)}
+.lv .b-navy{background:var(--n);color:#fff}.lv .b-navy:hover{background:#1A2E4A}
+.lv a:focus-visible,.lv button:focus-visible,.lv input:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.lv .mini{object-fit:contain;flex:none}
+.lv .photo{overflow:hidden;border-radius:var(--r);background:var(--wash)}
+.lv .photo img{width:100%;height:100%;object-fit:cover;display:block}
+/* S2 certificate diagram */
+.lv .cd-end{display:flex;flex-direction:column;align-items:center;text-align:center}
+.lv .cd-link{position:relative;flex:1;height:2px;background:rgba(12,27,46,.2);margin-top:-64px}
+.lv .cd-link .fill{position:absolute;inset:0;background:var(--b);transform-origin:left;transform:scaleX(0)}
+.lv .cd-link .lbl{position:absolute;left:50%;top:-40px;transform:translateX(-50%);white-space:nowrap;font-size:15px;font-weight:600;color:var(--bl);background:var(--wash);padding:4px 12px;border-radius:999px}
+.lv .cd-link::after{content:"";position:absolute;right:-2px;top:-5px;border:6px solid transparent;border-left:9px solid var(--b);border-right:0}
+.lv .chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:var(--ri);background:#fff;box-shadow:inset 0 0 0 1px var(--k);font-size:15px;font-weight:600}
+.lv .chip i{color:var(--b);font-size:18px}
+/* S3 role selector */
+.lv .role{display:flex;align-items:center;gap:14px;width:100%;height:64px;padding:0 20px;border-radius:var(--ri);background:#fff;font-size:18px;font-weight:600;text-align:left;box-shadow:inset 0 0 0 1px var(--k);transition:background-color .22s,color .22s,box-shadow .22s}
+.lv .role i{font-size:22px;color:var(--b);transition:color .22s}
+.lv .role:hover{box-shadow:inset 0 0 0 1px var(--b)}
+.lv .role[aria-selected=true]{background:var(--b);color:#fff;box-shadow:none}
+.lv .role[aria-selected=true] i{color:#fff}
+.lv .rmap .nd{position:absolute;display:flex;align-items:center;gap:12px;padding:0 18px;height:60px;border-radius:var(--ri);background:#fff;box-shadow:inset 0 0 0 1px var(--k);font-size:17px;font-weight:600;transition:box-shadow .22s,background-color .22s,color .22s}
+.lv .rmap .nd i{font-size:22px;color:var(--b);transition:color .22s}
+.lv .rmap .p{fill:none;stroke:rgba(12,27,46,.22);stroke-width:2;transition:stroke .22s,stroke-width .22s}
+.lv .rmap .pl{position:absolute;font-size:14px;font-weight:600;color:rgba(12,27,46,.55);transition:color .22s;white-space:nowrap}
+.lv .rmap[data-r=own] .n-own,.lv .rmap[data-r=buy] .n-buy,.lv .rmap[data-r=deal] .n-deal{background:var(--n);color:#fff;box-shadow:none}
+.lv .rmap[data-r=own] .n-own i,.lv .rmap[data-r=buy] .n-buy i,.lv .rmap[data-r=deal] .n-deal i{color:#9DBBFF}
+.lv .rmap[data-r=own] .p-own,.lv .rmap[data-r=buy] .p-buy,.lv .rmap[data-r=deal] .p-deal{stroke:var(--b);stroke-width:3}
+.lv .rmap[data-r=own] .l-own,.lv .rmap[data-r=buy] .l-buy,.lv .rmap[data-r=deal] .l-deal{color:var(--bl)}
+.lv .rpanel{transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.lv .rpanel[hidden]{display:none}
+/* S4 stepper */
+.lv .st{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;cursor:pointer}
+.lv .rmap .nd .pl{font-size:13px;margin-top:2px}
+.lv .rmap[data-r=own] .n-own .pl,.lv .rmap[data-r=buy] .n-buy .pl,.lv .rmap[data-r=deal] .n-deal .pl{color:#9DBBFF}
+.lv .st .num{position:relative;z-index:2;display:flex;width:56px;height:56px;align-items:center;justify-content:center;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px rgba(12,27,46,.2);font-size:18px;font-weight:700;color:rgba(12,27,46,.6);transition:background-color .22s,color .22s,box-shadow .22s}
+.lv .st:hover .num{box-shadow:inset 0 0 0 2px var(--b);color:var(--b)}
+.lv .st.done .num{background:var(--n);color:#fff;box-shadow:none}
+.lv .st[aria-selected=true] .num{background:var(--b);color:#fff;box-shadow:0 0 0 6px rgba(68,121,245,.18)}
+.lv .st .nm{transition:color .22s}
+.lv .st[aria-selected=true] .nm{color:var(--b)}
+.lv .trk-fill{transition:width .4s var(--ease)}
+/* S5 benefits */
+.lv .bf{border-radius:var(--ri);background:#fff;box-shadow:inset 0 0 0 1px var(--k);transition:background-color .22s,box-shadow .22s;overflow:hidden}
+.lv .bf>button{display:flex;align-items:center;gap:14px;width:100%;height:64px;padding:0 20px;font-size:18px;font-weight:600;text-align:left}
+.lv .bf>button i.lead{font-size:22px;color:var(--b)}
+.lv .bf>button .car{margin-left:auto;font-size:18px;transition:transform .22s}
+.lv .bf .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s var(--ease)}
+.lv .bf .bd>div{overflow:hidden}
+.lv .bf.on{background:var(--b);color:#fff;box-shadow:none}
+.lv .bf.on>button i.lead{color:#fff}
+.lv .bf.on>button .car{transform:rotate(180deg)}
+.lv .bf.on .bd{grid-template-rows:1fr}
+/* S6 timeline */
+.lv .tl-dot{position:relative;z-index:2;width:20px;height:20px;border-radius:999px;background:#0C1B2E;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.lv .tl-dot.lit{background:var(--b);box-shadow:0 0 0 6px rgba(68,121,245,.22)}
+/* S7 product map */
+.lv .pm{border-radius:var(--r);background:#fff;padding:32px;transition:box-shadow .22s,transform .22s}
+.lv .pm:hover{box-shadow:inset 0 0 0 2px var(--b)}
+.lv .pm.main{background:var(--n);color:#fff}
+.lv .pm.main:hover{box-shadow:inset 0 0 0 2px var(--b)}
+/* S8 value link */
+.lv .vl-path{fill:none;stroke:var(--b);stroke-width:2.5}
+.lv .vl-base{fill:none;stroke:rgba(12,27,46,.14);stroke-width:2.5}
+/* road + car */
+.lv .spine{position:absolute;left:20px;width:88px;z-index:30;pointer-events:none;border-radius:44px;background:rgba(214,226,253,.30);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 10px 30px -10px rgba(12,27,46,.18)}
+.lv .spine::after{content:"";position:absolute;left:43px;top:30px;bottom:30px;width:2.5px;background:repeating-linear-gradient(180deg,rgba(68,121,245,.85) 0 14px,transparent 14px 32px)}
+.lv-rig{position:absolute;left:6px;top:0;z-index:40;width:116px;height:155px;pointer-events:none;will-change:transform}
+.lv-rig .turn{width:116px;height:155px;scale:.73;transform-origin:58px 77px;transition:transform .5s cubic-bezier(.22,1,.36,1);position:relative}
+.lv-rig.up .turn{transform:rotate(180deg)}
+.lv-rig .car{position:relative;z-index:2;width:116px;height:155px;filter:drop-shadow(0 10px 12px rgba(12,27,46,.35))}
+.lv-rig .beam{position:absolute;z-index:1;top:128px;width:52px;height:120px;background:linear-gradient(180deg,rgba(255,250,225,.95),rgba(190,215,255,.35) 55%,rgba(190,215,255,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(2px);opacity:.8}
+.lv,.lv button,.lv input{font-family:'Inter',sans-serif}
+.lv img{max-width:100%}
+@media(max-width:1100px){
+  .lv .wrap{padding-left:48px;padding-right:48px}
+  .lv [data-name="header content row"]{padding-left:48px;padding-right:48px}
+  .lv .t-h2{font-size:clamp(42px,6vw,64px)}
+  .lv [data-name="hero headline text"]{font-size:clamp(64px,9vw,100px)}
+  .lv [data-name="hero lead tagline"]{font-size:clamp(26px,3.3vw,36px);line-height:1.25}
+  .lv [data-name="role selector and map layout"]{grid-template-columns:minmax(0,1fr)!important;gap:20px}
+  .lv [data-name="participant role tab list"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .lv .role{height:auto;min-height:56px;padding:10px;justify-content:center;gap:8px;font-size:14px}
+  .lv [data-name="role map and panel container"]{padding:16px}
+  .lv .rmap{height:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible}
+  .lv .rmap>svg{display:none}
+  .lv .rmap .nd,
+  .lv .rmap>[data-name="DigiELV marketplace center node"]{position:static!important;width:auto!important;height:auto!important;min-height:68px;padding:10px;transform:none!important}
+  .lv .rmap>[data-name="DigiELV marketplace center node"]{grid-column:1/-1;order:-1;min-height:128px}
+  .lv .rmap .nd{font-size:14px}
+  .lv .cdx{padding:40px 28px}
+  .lv [data-name="CD diagram flow row"]{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.2fr) 32px minmax(0,1fr);gap:10px}
+  .lv [data-name="CD diagram flow row"]>.cd-end,
+  .lv [data-name="CD end card"]{width:auto!important;min-width:0}
+  .lv [data-name="CD end card"]{padding:24px 12px}
+  .lv [data-name="CD end card"] .mini{width:100px!important;height:100px!important}
+  .lv [data-name="product map row containing connectors"]{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.15fr)!important}
+  .lv .pm{padding:24px}
+  .lv .vl{padding:24px}
+  .lv [data-name="value link diagram area"]{height:auto!important;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+  .lv [data-name="value link SVG background and drawn path"]{display:none}
+  .lv [data-name="vehicle retirement endpoint"],
+  .lv [data-name="CD center node in value link"],
+  .lv [data-name="new-vehicle purchase endpoint"],
+  .lv [data-name="journey phase chips row"]{position:static!important;width:auto!important;transform:none!important}
+  .lv [data-name="CD center node in value link"]{order:0}
+  .lv [data-name="vehicle retirement endpoint"]{order:1}
+  .lv [data-name="new-vehicle purchase endpoint"]{order:2}
+  .lv [data-name="journey phase chips row"]{order:3;flex-wrap:wrap}
+  .lv-rig,.lv .spine{display:none}
+}
+@media(max-width:1000px){
+  .lv [data-name="header content row"]{height:auto;min-height:76px;padding-top:14px;padding-bottom:14px;gap:14px;flex-wrap:wrap}
+  .lv [data-name="main navigation link group"]{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:8px 0 2px;font-size:14px}
+}
+@media(max-width:760px){
+  .lv .wrap{padding-left:24px;padding-right:24px}
+  .lv [data-name="header content row"]{height:auto;min-height:76px;padding:14px 24px;gap:14px;flex-wrap:wrap}
+  .lv [data-name="header content row"]>a:first-child img{width:140px!important;height:auto!important}
+  .lv [data-name="main navigation link group"]{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:8px 0 2px;font-size:14px}
+  .lv [data-name="header content row"]>.btn{height:42px!important;padding:0 14px!important;font-size:14px!important}
+  .lv .t-h2{font-size:clamp(36px,8vw,52px);line-height:1.08}
+  .lv .t-lead{font-size:20px;line-height:1.4}
+  .lv .t-body{font-size:16px;line-height:1.7}
+  .lv [data-name="hero content container"]{padding-top:32px;padding-bottom:64px}
+  .lv [data-name="hero headline text"]{margin-top:32px;font-size:clamp(58px,15vw,88px)}
+  .lv [data-name="hero lead tagline"]{font-size:clamp(24px,6vw,32px);line-height:1.28}
+  .lv [data-name="hero two-column intro layout"]{grid-template-columns:minmax(0,1fr);gap:28px}
+  .lv [data-name="hero descriptive body paragraph"],
+  .lv [data-name="hero right side action panel"]{grid-column:1/-1}
+  .lv [data-name="hero breadcrumb navigation"]{height:auto;flex-wrap:wrap}
+  .lv .py-28{padding-top:64px;padding-bottom:64px}
+  .lv [class*="grid-cols-12"]{grid-template-columns:minmax(0,1fr)!important}
+  .lv [class*="grid-cols-12"]>[class*="col-span-"],
+  .lv [class*="grid-cols-12"]>[class*="col-start-"]{grid-column:1/-1!important}
+  .lv [data-name="role selector and map layout"]{grid-template-columns:minmax(0,1fr)!important;gap:20px}
+  .lv [data-name="participant role tab list"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .lv .role{height:auto;min-height:56px;padding:10px;justify-content:center;gap:8px;font-size:14px}
+  .lv [data-name="role map and panel container"]{padding:16px}
+  .lv .rmap{height:auto!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible}
+  .lv .rmap>svg{display:none}
+  .lv .rmap .nd,
+  .lv .rmap>[data-name="DigiELV marketplace center node"]{position:static!important;width:auto!important;height:auto!important;min-height:68px;padding:10px;transform:none!important}
+  .lv .rmap>[data-name="DigiELV marketplace center node"]{grid-column:1/-1;order:-1;min-height:128px}
+  .lv .rmap .nd{font-size:14px}
+  .lv [data-name="stepper tab list"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .lv [data-name="stepper background track line"],
+  .lv [data-name="stepper animated fill track"],
+  .lv [data-name="timeline background track line"],
+  .lv [data-name="timeline animated fill track"]{display:none}
+  .lv .st .nm{font-size:20px}
+  .lv [data-name="selected step detail panel"]{height:auto!important;min-height:120px;padding:20px;gap:16px;align-items:flex-start}
+  .lv [data-name="selected step icon badge"]{width:52px;height:52px;font-size:26px}
+  .lv [data-name="dealer photo frame"]{height:280px}
+  .lv [data-name="at-scale timeline"] ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
+  .lv [data-name="trade and user stats card"],
+  .lv [data-name="MoRTH authorisation card"]{padding:24px}
+  .lv [data-name="stats two-column figure grid"]{gap:24px}
+  .lv [data-name="trade count column"],
+  .lv [data-name="registered users column"]{padding:0}
+  .lv [data-name="registered users column"]{border:0;padding-top:20px;border-top:1px solid rgba(255,255,255,.15)}
+  .lv [data-name="trade count large number"],
+  .lv [data-name="registered users large number"]{font-size:clamp(42px,11vw,68px)}
+  .lv [data-name="product map row containing connectors"]{grid-template-columns:minmax(0,1fr)!important}
+  .lv [data-name="map connector arrow"] i,
+  .lv [data-name="map connector arrow 2"] i{transform:rotate(90deg)}
+  .lv .vl{padding:20px}
+  .lv [data-name="value link diagram area"]{height:auto!important;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;transform:none;margin:0}
+  .lv [data-name="value link SVG background and drawn path"]{display:none}
+  .lv [data-name="vehicle retirement endpoint"],
+  .lv [data-name="CD center node in value link"],
+  .lv [data-name="new-vehicle purchase endpoint"],
+  .lv [data-name="journey phase chips row"]{position:static!important;width:auto!important;transform:none!important}
+  .lv [data-name="CD center node in value link"]{order:0}
+  .lv [data-name="vehicle retirement endpoint"]{order:1}
+  .lv [data-name="new-vehicle purchase endpoint"]{order:2}
+  .lv [data-name="journey phase chips row"]{order:3;flex-wrap:wrap}
+  .lv [data-name="CTA buttons stack"]{align-items:flex-start}
+  .lv [data-name="footer main grid"]{gap:32px}
+  .lv [data-name="footer legal row"]{align-items:flex-start;flex-direction:column;gap:20px}
+  .lv [data-name="copyright side"],
+  .lv [data-name="credit and back-to-top side"]{flex-wrap:wrap;gap:16px}
+}
+@media(max-width:480px){
+  .lv .wrap{padding-left:18px;padding-right:18px}
+  .lv [data-name="header content row"]{padding-left:18px;padding-right:18px}
+  .lv [data-name="header content row"]>a:first-child img{width:118px!important}
+  .lv [data-name="header content row"]>.btn{font-size:13px!important;padding:0 10px!important}
+  .lv [data-name="main navigation link group"]{gap:8px 14px;font-size:13px}
+  .lv .py-28{padding-top:48px;padding-bottom:48px}
+  .lv [data-name="hero two-column intro layout"]{margin-top:36px}
+  .lv .cdx{padding:24px 16px}
+  .lv [data-name="CD diagram flow row"]{grid-template-columns:minmax(0,1fr);gap:16px}
+  .lv [data-name="CD diagram flow row"]>.cd-end,
+  .lv [data-name="CD end card"]{width:100%!important}
+  .lv [data-name="CD end card"]{padding:20px}
+  .lv .cd-link{width:80%;height:2px;min-height:2px;margin:12px auto 28px}
+  .lv .cd-link .lbl{top:-34px;font-size:12px}
+  .lv [data-name="diagram footnote row"]{align-items:flex-start;flex-direction:column}
+  .lv [data-name="participant role tab list"]{grid-template-columns:minmax(0,1fr)}
+  .lv .role{justify-content:flex-start;padding:12px 16px}
+  .lv [data-name="stepper tab list"],
+  .lv [data-name="at-scale timeline"] ol{grid-template-columns:minmax(0,1fr)}
+  .lv [data-name="selected step detail panel"]{flex-direction:column}
+  .lv [data-name="footer main grid"]{padding-top:40px;padding-bottom:36px}
+  .lv [data-name="email address contact link"]{font-size:22px}
+  .lv [data-name="input container"]{height:auto;min-height:56px;flex-wrap:wrap}
+  .lv [data-name="subscribe submit button"]{height:42px;padding:0 14px}
+  .lv [data-name="copyright side"],
+  .lv [data-name="credit and back-to-top side"]{align-items:flex-start;flex-direction:column}
+}
+.lv [data-name="breadcrumb navigation"]{width:fit-content;max-width:100%;min-width:0;height:auto;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.lv [data-name="breadcrumb navigation"]::-webkit-scrollbar,
+.lv [data-name="main navigation link group"]::-webkit-scrollbar{display:none}
+.lv [data-name="breadcrumb navigation"] a{flex:none}
+.lv [data-name="breadcrumb navigation"]>span{flex:none;padding:5px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.08);color:#fff}
+.lv [data-name="breadcrumb navigation"]>i{flex:none;color:rgba(255,255,255,.45)}
+.lv [data-name="hero content container"]{padding-top:36px;padding-bottom:88px}
+.lv [data-name="hero headline text"]{margin-top:32px;font-size:clamp(72px,8vw,112px);letter-spacing:-.055em}
+.lv [data-name="hero lead tagline"]{max-width:820px;line-height:1.2}
+.lv [data-name="hero two-column intro layout"]{margin-top:44px}
+.lv [data-name="stepper progress area"]{margin-top:48px}
+.lv [data-name="stepper background track line"],
+.lv [data-name="stepper animated fill track"]{display:none}
+.lv .st{min-height:220px;padding:24px;border:1px solid var(--k);border-radius:var(--r);background:#fff;transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s}
+.lv .st:hover{border-color:rgba(68,121,245,.5);transform:translateY(-2px)}
+.lv .st[aria-selected=true]{border-color:var(--b);background:var(--wash);box-shadow:0 12px 30px -22px rgba(12,27,46,.35)}
+.lv .st .num{width:48px;height:48px;font-size:16px}
+.lv .st .nm{margin-top:18px;font-size:21px}
+.lv .st>p:last-child{max-width:230px}
+.lv [data-name="selected step detail panel"]{height:auto!important;min-height:132px;margin-top:28px;padding:24px 28px;border:1px solid rgba(12,27,46,.08);box-shadow:0 16px 36px -30px rgba(12,27,46,.3)}
+.lv [data-name="selected step icon badge"]{width:56px;height:56px;font-size:26px}
+.lv [data-name="at-scale timeline"]{margin-top:48px}
+.lv [data-name="timeline background track line"],
+.lv [data-name="timeline animated fill track"]{display:none}
+.lv [data-name="timeline milestone list"]{gap:16px}
+.lv [data-name="timeline milestone list"]>li{min-width:0;min-height:228px;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:var(--r);background:rgba(255,255,255,.045)}
+.lv [data-name="timeline milestone list"] .tl-dot{width:16px;height:16px}
+.lv [data-name="timeline milestone list"]>li>p:first-of-type{display:table;margin-top:18px;padding:5px 9px;border-radius:999px;background:rgba(157,187,255,.12);font-size:13px}
+.lv [data-name="timeline milestone list"]>li>p:nth-of-type(2){font-size:24px}
+.lv [data-name="at-scale stats row"]{margin-top:48px;align-items:stretch}
+.lv [data-name="trade and user stats card"]{display:flex;flex-direction:column;justify-content:center;padding:32px!important}
+.lv [data-name="stats date range label false"]{width:fit-content;max-width:100%;flex-wrap:wrap;padding:9px 13px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.06);font-size:14px}
+.lv [data-name="stats two-column figure grid"]{align-items:start;gap:24px}
+.lv [data-name="trade count column"]{min-width:0;padding-right:24px}
+.lv [data-name="registered users column"]{min-width:0;padding-left:24px}
+.lv [data-name="trade count large number"],
+.lv [data-name="registered users large number"]{font-size:clamp(44px,5vw,64px);letter-spacing:-.055em}
+.lv [data-name="trade count label"],
+.lv [data-name="registered users label"]{font-size:17px}
+.lv [data-name="MoRTH authorisation card"]{min-height:100%;padding:32px!important;background:linear-gradient(145deg,#4479F5 0%,#315FC8 100%)}
+.lv [data-name="authorisation text block"]{margin-top:24px}
+.lv [data-name="authorisation heading"]{font-size:clamp(24px,2.4vw,30px)}
+@media(max-width:1100px){
+  .lv [data-name="hero content container"]{padding-bottom:72px}
+  .lv [data-name="hero headline text"]{font-size:clamp(64px,9vw,96px)}
+  .lv [data-name="trade count large number"],
+  .lv [data-name="registered users large number"]{font-size:clamp(40px,5vw,54px)}
+}
+@media(max-width:900px){
+  .lv [data-name="stepper tab list"],
+  .lv [data-name="timeline milestone list"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .lv [data-name="breadcrumb navigation"]{width:100%;flex-wrap:nowrap}
+  .lv [data-name="main navigation link group"]{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .lv [data-name="main navigation link group"] a{flex:none;white-space:nowrap}
+  .lv [data-name="hero content container"]{padding-top:28px;padding-bottom:56px}
+  .lv [data-name="hero headline text"]{margin-top:28px;font-size:clamp(58px,15vw,84px)}
+  .lv [data-name="hero two-column intro layout"]{margin-top:32px}
+  .lv [data-name="stepper tab list"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .lv .st{min-height:190px;padding:18px}
+  .lv [data-name="selected step detail panel"]{padding:20px;align-items:flex-start}
+  .lv [data-name="timeline milestone list"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .lv [data-name="timeline milestone list"]>li{min-height:210px;padding:18px}
+  .lv [data-name="trade and user stats card"]{padding:24px!important}
+  .lv [data-name="stats two-column figure grid"]{grid-template-columns:minmax(0,1fr);gap:18px}
+  .lv [data-name="trade count column"]{padding:0 0 18px}
+  .lv [data-name="registered users column"]{padding:18px 0 0;border:0;border-top:1px solid rgba(255,255,255,.15)}
+  .lv [data-name="trade count large number"],
+  .lv [data-name="registered users large number"]{font-size:clamp(44px,11vw,64px)}
+}
+@media(max-width:480px){
+  .lv [data-name="hero headline text"]{font-size:clamp(56px,16vw,76px)}
+  .lv [data-name="stepper tab list"],
+  .lv [data-name="timeline milestone list"]{grid-template-columns:minmax(0,1fr)}
+  .lv .st{min-height:0}
+  .lv [data-name="timeline milestone list"]>li{min-height:0}
+}
+</style>
+<div class="lv relative overflow-hidden" data-kid="1" data-name="page root layout container">
+<!-- 1 HERO -->
+<section aria-labelledby="dg-h1" class="relative bg-[#0C1B2E] text-white" data-kid="1-1" data-name="hero section with background image">
+<div class="absolute inset-0" data-kid="1-1-1" data-name="hero background media layer">
+<img alt="New SUVs outside a Hyundai dealership in India. Photo by Akshay Shende on Pexels" class="h-full w-full object-cover" data-kid="1-1-1-1" data-name="hero background SUV photo" decoding="async" fetchpriority="high" loading="eager" src="https://images.pexels.com/photos/17183439/pexels-photo-17183439.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800&amp;q=80" style="object-position:center 58%"/>
+<div class="absolute inset-0" data-kid="1-1-1-2" data-name="hero side dark gradient overlay" style="background:linear-gradient(90deg,rgba(12,27,46,.97) 0%,rgba(12,27,46,.9) 44%,rgba(12,27,46,.6) 74%,rgba(12,27,46,.45) 100%)"></div>
+<div class="absolute inset-x-0 bottom-0 h-40" data-kid="1-1-1-3" data-name="hero bottom fade overlay" style="background:linear-gradient(0deg,rgba(12,27,46,.9),rgba(12,27,46,0))"></div>
+</div>
+<header class="relative z-[45] border-b border-white/10" data-kid="1-1-2" data-name="site header bar">
+<div class="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-[160px] pr-16" data-kid="1-1-2-1" data-name="header content row">
+<a aria-label="MMCM home" data-kid="1-1-2-1-1" data-name="MMCM logo home link" href="Homepage.html"><img alt="MMCM, Meta Materials Circular Markets" data-kid="1-1-2-1-1-1" data-name="MMCM logo image" decoding="async" loading="lazy" src="assets/digielv/mmcm-logo.svg" style="width:178px;height:48px"/></a>
+<nav aria-label="Primary" class="flex items-center gap-9 text-[16px] font-medium text-white/80" data-kid="1-1-2-1-2" data-name="main navigation link group"><a class="mmcm-home-nav" href="Homepage.html">Home</a><details class="mmcm-page-group mmcm-about-group"><summary>About MMCM</summary><div class="mmcm-page-menu"><a href="About%20Us.html">About MMCM</a><a href="Our%20Story.html">Our Story</a><a href="Vision%20%26%20Purpose.html">Vision & Purpose</a><a href="Leadership.html">Leadership</a><a href="Governance.html">Governance</a><a href="Why%20MMCM.html">Why MMCM</a></div></details><details class="mmcm-page-group mmcm-build-group mmcm-current"><summary>What We Build</summary><div class="mmcm-page-menu"><a href="What%20We%20Build.html">What We Build</a><details class="mmcm-subgroup"><summary>Market Infrastructure</summary><div class="mmcm-submenu"><a href="Market%20Infrastructure.html">Market Infrastructure overview</a><a href="DigiELV.html" aria-current="page">DigiELV</a><span class="mmcm-link-pending">Mottoflip</span><span class="mmcm-link-pending">EPR Marketplace</span><span class="mmcm-link-pending">CAFÉ</span><span class="mmcm-link-pending">Components</span></div></details><details class="mmcm-subgroup"><summary>Standards & Methodologies</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">Carbon Methodology</span><span class="mmcm-link-pending">E-waste Methodology</span><span class="mmcm-link-pending">Component Reuse Standards</span></div></details><details class="mmcm-subgroup"><summary>Digital Trust Infrastructure</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">AutoLoop</span><span class="mmcm-link-pending">ERP</span><span class="mmcm-link-pending">DMRV & Components</span></div></details><span class="mmcm-link-pending">ELV Carbon Projects</span></div></details><span class="mmcm-nav-pending">Ecosystem</span><details class="mmcm-page-group mmcm-insights-group"><summary>Insights</summary><div class="mmcm-page-menu"><span class="mmcm-link-pending">Insights</span><span class="mmcm-link-pending">Blogs</span><span class="mmcm-link-pending">Media & Announcements</span></div></details><span class="mmcm-nav-pending">Careers</span><span class="mmcm-nav-pending">Contact</span></nav>
+<a class="btn b-blue" data-kid="1-1-2-1-3" data-name="partner call-to-action button link" href="/partner" style="height:48px;padding:0 22px;font-size:16px">Partner with MMCM <i class="ph-bold ph-arrow-up-right" data-kid="1-1-2-1-3-1" data-name="arrow up-right icon in CTA"></i></a>
+</div>
+</header>
+<div class="wrap relative pt-10 pb-24" data-kid="1-1-3" data-name="hero content container">
+<nav aria-label="Breadcrumb" class="hc t-cap flex h-6 items-center gap-2 text-white/70" data-kid="1-1-3-1" data-name="breadcrumb navigation"><a class="hover:text-white" data-kid="1-1-3-1-1" data-name="Home breadcrumb link" href="Homepage.html">Home</a><i class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-3-1-2" data-name="caretright breadcrumb separator icon"></i><a class="hover:text-white" data-kid="1-1-3-1-3" data-name="What We Build breadcrumb link" href="What%20We%20Build.html">What We Build</a><i class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-3-1-4" data-name="caretright breadcrumb separator icon"></i><a class="hover:text-white" data-kid="1-1-3-1-5" data-name="Market Infrastructure breadcrumb link" href="Market%20Infrastructure.html">Market Infrastructure</a><i class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-3-1-6" data-name="caretright breadcrumb separator icon"></i><span class="font-semibold text-white" data-kid="1-1-3-1-7" data-name="current DigiELV breadcrumb item">DigiELV</span></nav>
+<h1 class="hc mt-10 text-[112px] font-semibold leading-none tracking-[-.045em]" data-kid="1-1-3-2" data-name="hero headline text" id="dg-h1">DigiELV</h1>
+<p class="hc mt-6 max-w-[900px] text-[36px] font-medium leading-[44px] tracking-[-.02em]" data-kid="1-1-3-3" data-name="hero lead tagline">India's premier digital marketplace for Certificates of Deposit</p>
+<div class="mt-14 grid grid-cols-12 items-start gap-10" data-kid="1-1-3-4" data-name="hero two-column intro layout">
+<p class="hc t-body col-span-7 text-white/85" data-kid="1-1-3-4-1" data-name="hero descriptive body paragraph">Authorised by the Ministry of Road Transport and Highways (MoRTH), DigiELV connects Certificate of Deposit owners with buyers, dealers and other participants across the automotive ecosystem. By making CD trading and utilisation accessible, the platform helps distribute the economic value created through formal vehicle scrappage.</p>
+<div class="hc col-span-4 col-start-9" data-kid="1-1-3-4-2" data-name="hero right side action panel">
+<a class="btn b-blue" data-kid="1-1-3-4-2-1" data-name="know more anchor button" href="#dg-cd">Know more <i class="ph-bold ph-arrow-down" data-kid="1-1-3-4-2-1-1" data-name="down arrow icon in button"></i></a>
+<nav aria-label="On this page" class="mt-8 flex flex-col border-t border-white/15" data-kid="1-1-3-4-2-2" data-name="on-page table of contents nav">
+<a class="flex h-12 items-center justify-between border-b border-white/15 text-[16px] font-medium text-white/85 hover:text-white" data-kid="1-1-3-4-2-2-1" data-name="What is a CD table-of-contents link" href="#dg-cd">What is a Certificate of Deposit? <i class="ph-bold ph-arrow-right text-[var(--b)]" data-kid="1-1-3-4-2-2-1-1" data-name="small right arrow icon"></i></a>
+<a class="flex h-12 items-center justify-between border-b border-white/15 text-[16px] font-medium text-white/85 hover:text-white" data-kid="1-1-3-4-2-2-2" data-name="How DigiELV Works table-of-contents link" href="#dg-how">How DigiELV Works <i class="ph-bold ph-arrow-right text-[var(--b)]" data-kid="1-1-3-4-2-2-2-1" data-name="small right arrow icon"></i></a>
+<a class="flex h-12 items-center justify-between border-b border-white/15 text-[16px] font-medium text-white/85 hover:text-white" data-kid="1-1-3-4-2-2-3" data-name="Dealer Membership table-of-contents link" href="#dg-dealer">Dealer Membership <i class="ph-bold ph-arrow-right text-[var(--b)]" data-kid="1-1-3-4-2-2-3-1" data-name="small right arrow icon"></i></a>
+</nav>
+</div>
+</div>
+</div>
+</section>
+<!-- 2 WHAT IS A CD -->
+<section aria-labelledby="dg-cd" class="bg-white" data-kid="1-2" data-name="definition section for Certificate of Deposit">
+<div class="wrap py-28" data-kid="1-2-1" data-name="section content wrapper">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-2-1-1" data-name="section heading block">
+<h2 class="t-h2 col-span-7" data-kid="1-2-1-1-1" data-name="section heading title" id="dg-cd">What is a Certificate of Deposit?</h2>
+<p class="t-lead col-span-5" data-kid="1-2-1-1-2" data-name="section lead summary">A digital certificate issued when an eligible vehicle is scrapped through an authorised facility.</p>
+</div>
+<p class="t-body mt-8 max-w-[880px] text-[var(--m)]" data-kid="1-2-1-2" data-name="section explanatory paragraph">A Certificate of Deposit (CD) is issued following authorised vehicle scrappage and can be transferred before it expires. Depending on applicable government and OEM rules, a valid CD may provide benefits when purchasing a new vehicle, including eligible registration-fee, motor-vehicle-tax or manufacturer incentives.</p>
+<div class="cdx mt-14 rounded-[var(--r)] bg-[var(--wash)] px-12 pb-12 pt-14" data-kid="1-2-1-3" data-name="CD lifecycle diagram card">
+<div class="flex items-center gap-6" data-kid="1-2-1-3-1" data-name="CD diagram flow row">
+<div class="cd-end w-[240px]" data-kid="1-2-1-3-1-1" data-name="scrappage step end point">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-2-1-3-1-1-1" data-name="retirement illustration icon" decoding="async" loading="lazy" src="assets/digielv/mi/retire.png" style="width:128px;height:128px"/>
+<p class="mt-4 text-[19px] font-semibold" data-kid="1-2-1-3-1-1-2" data-name="scrappage step title">Authorised vehicle scrappage</p>
+<p class="mt-1 text-[15px] text-[var(--m)]" data-kid="1-2-1-3-1-1-3" data-name="scrappage step subtitle">At an RVSF</p>
+</div>
+<div class="cd-link" data-kid="1-2-1-3-1-2" data-name="animated flow connector line"><span class="fill" data-dynamic="true" data-kid="1-2-1-3-1-2-1" data-name="connector fill bar that grows into view" data-reason="scaleX driven from 0 by GSAP scrollTrigger animation"></span><span class="lbl" data-kid="1-2-1-3-1-2-2" data-name="connector label pill">Issued following scrappage</span></div>
+<div class="flex w-[300px] flex-col items-center rounded-[var(--r)] bg-[#0C1B2E] px-6 py-8 text-center text-white" data-kid="1-2-1-3-1-3" data-name="CD end card">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-2-1-3-1-3-1" data-name="CD illustration icon" decoding="async" loading="lazy" src="assets/digielv/mi/cd.png" style="width:136px;height:136px"/>
+<p class="mt-3 text-[24px] font-semibold tracking-[-.01em]" data-kid="1-2-1-3-1-3-2" data-name="CD card title">Certificate of Deposit</p>
+<p class="mt-2 inline-flex items-center gap-2 text-[15px] font-medium text-white/80" data-kid="1-2-1-3-1-3-3" data-name="transferable note with icon"><i class="ph-bold ph-arrows-left-right text-[#9DBBFF]" data-kid="1-2-1-3-1-3-3-1" data-name="arrows left-right icon"></i>Transferable before expiry</p>
+</div>
+<div class="cd-link" data-kid="1-2-1-3-1-4" data-name="animated flow connector line 2"><span class="fill" data-dynamic="true" data-kid="1-2-1-3-1-4-1" data-name="connector fill bar that grows into view" data-reason="scaleX driven from 0 by GSAP scrollTrigger animation"></span><span class="lbl" data-kid="1-2-1-3-1-4-2" data-name="connector label pill">Applicable purchase benefits</span></div>
+<div class="cd-end w-[240px]" data-kid="1-2-1-3-1-5" data-name="new-vehicle purchase end point">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-2-1-3-1-5-1" data-name="customer illustration icon" decoding="async" loading="lazy" src="assets/digielv/v6/customers.png" style="width:128px;height:128px"/>
+<p class="mt-4 text-[19px] font-semibold" data-kid="1-2-1-3-1-5-2" data-name="purchase end point title">New-vehicle purchase</p>
+<p class="mt-1 text-[15px] text-[var(--m)]" data-kid="1-2-1-3-1-5-3" data-name="purchase end point subtitle">By a valid CD holder</p>
+</div>
+</div>
+<div class="mt-10 flex items-center justify-between gap-6 border-t border-[var(--k)] pt-8" data-kid="1-2-1-3-2" data-name="diagram footnote row">
+<p class="text-[15px] font-medium text-[var(--m)]" data-kid="1-2-1-3-2-1" data-name="footnote disclaimer text">Subject to applicable government and OEM rules</p>
+<div class="flex flex-wrap gap-3" data-kid="1-2-1-3-2-2" data-name="purchase benefit chips row">
+<span class="chip" data-kid="1-2-1-3-2-2-1" data-name="registration fee chip"><i class="ph-bold ph-identification-card" data-kid="1-2-1-3-2-2-1-1" data-name="identification card icon"></i>Registration fee</span>
+<span class="chip" data-kid="1-2-1-3-2-2-2" data-name="motor-vehicle tax chip"><i class="ph-bold ph-receipt" data-kid="1-2-1-3-2-2-2-1" data-name="receipt icon"></i>Motor-vehicle tax</span>
+<span class="chip" data-kid="1-2-1-3-2-2-3" data-name="manufacturer incentives chip"><i class="ph-bold ph-tag" data-kid="1-2-1-3-2-2-3-1" data-name="tag icon"></i>Manufacturer incentives</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3 CONNECTING CD OWNERS WITH DEMAND -->
+<section aria-labelledby="dg-conn" class="bg-[var(--wash)]" data-kid="1-3" data-name="connecting CD owners section">
+<div class="wrap py-28" data-kid="1-3-1" data-name="section content wrapper">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-3-1-1" data-name="section heading block">
+<h2 class="t-h2 col-span-7" data-kid="1-3-1-1-1" data-name="section heading title" id="dg-conn">Connecting CD Owners with Demand</h2>
+<p class="t-lead col-span-5" data-kid="1-3-1-1-2" data-name="section lead summary">A digital market that helps Certificates of Deposit move to where they can be used.</p>
+</div>
+<p class="t-body mt-8 max-w-[880px] text-[var(--m)]" data-kid="1-3-1-2" data-name="section explanatory paragraph">DigiELV provides a structured marketplace through which eligible CD owners can connect with buyers. This helps make the value associated with formal vehicle retirement more visible and accessible while creating a simpler route for participants to buy, sell and utilise Certificates of Deposit.</p>
+<div class="mt-14 grid gap-10" data-kid="1-3-1-3" data-name="role selector and map layout" style="grid-template-columns:288px 1fr">
+<div aria-label="Participant" aria-orientation="vertical" class="flex flex-col gap-3" data-kid="1-3-1-3-1" data-name="participant role tab list" role="tablist">
+<button aria-controls="rp-own" aria-selected="true" class="role" data-kid="1-3-1-3-1-1" data-name="CD Owners role tab" data-r="own" role="tab"><i class="ph-bold ph-user" data-kid="1-3-1-3-1-1-1" data-name="user icon"></i>For CD Owners</button>
+<button aria-controls="rp-buy" aria-selected="false" class="role" data-kid="1-3-1-3-1-2" data-name="Buyers role tab" data-r="buy" role="tab"><i class="ph-bold ph-handshake" data-kid="1-3-1-3-1-2-1" data-name="handshake icon"></i>For Buyers</button>
+<button aria-controls="rp-deal" aria-selected="false" class="role" data-kid="1-3-1-3-1-3" data-name="Dealers role tab" data-r="deal" role="tab"><i class="ph-bold ph-storefront" data-kid="1-3-1-3-1-3-1" data-name="storefront icon"></i>For Dealers</button>
+</div>
+<div class="rounded-[var(--r)] bg-white p-8" data-kid="1-3-1-3-2" data-name="role map and panel container">
+<div class="rmap relative" data-kid="1-3-1-3-2-1" data-name="role flow map canvas" data-r="own" style="height:240px">
+<svg aria-hidden="true" class="absolute inset-0" data-kid="1-3-1-3-2-1-1" data-name="SVG connector paths" height="240" viewbox="0 0 824 240" width="824">
+<path class="p p-own" d="M200 120 H300"></path>
+<path class="p p-buy" d="M524 120 H574 V50 H624"></path>
+<path class="p p-deal" d="M524 120 H574 V190 H624"></path>
+</svg>
+<div class="nd n-own" data-kid="1-3-1-3-2-1-2" data-name="CD owners node card" style="left:0;top:86px;width:200px;height:68px"><i class="ph-bold ph-user" data-kid="1-3-1-3-2-1-2-1" data-name="user icon"></i><span class="leading-tight" data-kid="1-3-1-3-2-1-2-2" data-name="CD owners node labels">CD owners<span class="pl l-own block" data-kid="1-3-1-3-2-1-2-2-1" data-name="Offer CDs node sublabel" style="position:static">Offer CDs</span></span></div>
+<div class="absolute flex flex-col items-center justify-center rounded-[var(--r)] bg-[var(--wash)] text-center" data-kid="1-3-1-3-2-1-3" data-name="DigiELV marketplace center node" style="left:300px;top:40px;width:224px;height:160px">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-3-1-3-2-1-3-1" data-name="CD illustration icon" decoding="async" loading="lazy" src="assets/digielv/mi/cd.png" style="width:72px;height:72px"/>
+<p class="mt-2 text-[18px] font-semibold" data-kid="1-3-1-3-2-1-3-2" data-name="marketplace center node title">DigiELV marketplace</p>
+<p class="text-[14px] text-[var(--m)]" data-kid="1-3-1-3-2-1-3-3" data-name="marketplace center node subtitle">Certificates of Deposit</p>
+</div>
+<div class="nd n-buy" data-kid="1-3-1-3-2-1-4" data-name="Buyers node card" style="left:624px;top:16px;width:200px;height:68px"><i class="ph-bold ph-handshake" data-kid="1-3-1-3-2-1-4-1" data-name="handshake icon"></i><span class="leading-tight" data-kid="1-3-1-3-2-1-4-2" data-name="Buyers node labels">Buyers<span class="pl l-buy block" data-kid="1-3-1-3-2-1-4-2-1" data-name="Acquire CDs node sublabel" style="position:static">Acquire CDs</span></span></div>
+<div class="nd n-deal" data-kid="1-3-1-3-2-1-5" data-name="Dealers node card" style="left:624px;top:156px;width:200px;height:68px"><i class="ph-bold ph-storefront" data-kid="1-3-1-3-2-1-5-1" data-name="storefront icon"></i><span class="leading-tight" data-kid="1-3-1-3-2-1-5-2" data-name="Dealers node labels">Dealers<span class="pl l-deal block" data-kid="1-3-1-3-2-1-5-2-1" data-name="Procure for customers sublabel" style="position:static">Procure for customers</span></span></div>
+</div>
+<div class="mt-8 border-t border-[var(--k)] pt-8" data-kid="1-3-1-3-2-2" data-name="role detail panels container" style="min-height:132px">
+<div class="rpanel" data-kid="1-3-1-3-2-2-1" data-name="CD owners detail panel" id="rp-own" role="tabpanel"><p class="t-lead" data-kid="1-3-1-3-2-2-1-1" data-name="CD owners panel heading">Access a wider market for your Certificate of Deposit.</p><p class="t-body mt-3 text-[var(--m)]" data-kid="1-3-1-3-2-2-1-2" data-name="CD owners panel body">Eligible CD holders can participate in the marketplace and connect with buyers before the certificate expires.</p></div>
+<div class="rpanel" data-kid="1-3-1-3-2-2-2" data-name="Buyers detail panel" hidden="" id="rp-buy" role="tabpanel"><p class="t-lead" data-kid="1-3-1-3-2-2-2-1" data-name="Buyers panel heading">Access Certificates of Deposit through a digital platform.</p><p class="t-body mt-3 text-[var(--m)]" data-kid="1-3-1-3-2-2-2-2" data-name="Buyers panel body">Buyers can participate in the DigiELV ecosystem to acquire CDs that can be utilised in accordance with applicable vehicle-scrappage rules and benefits.</p></div>
+<div class="rpanel" data-kid="1-3-1-3-2-2-3" data-name="Dealers detail panel" hidden="" id="rp-deal" role="tabpanel"><p class="t-lead" data-kid="1-3-1-3-2-2-3-1" data-name="Dealers panel heading">Bring CD benefits closer to the new-vehicle purchase journey.</p><p class="t-body mt-3 text-[var(--m)]" data-kid="1-3-1-3-2-2-3-2" data-name="Dealers panel body">Dealers can use DigiELV to support eligible customers in accessing Certificates of Deposit and associated benefits as part of the new-vehicle purchase process.</p></div>
+</div>
+</div>
+</div>
+<a class="btn b-blue mt-12" data-kid="1-3-1-4" data-name="Explore DigiELV CTA button" href="https://digielv.com/">Explore DigiELV <i class="ph-bold ph-arrow-right" data-kid="1-3-1-4-1" data-name="right arrow icon"></i></a>
+</div>
+</section>
+<!-- 4 HOW DIGIELV WORKS -->
+<section aria-labelledby="dg-how" class="bg-white" data-kid="1-4" data-name="how DigiELV works section">
+<div class="wrap py-28" data-kid="1-4-1" data-name="section content wrapper">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-4-1-1" data-name="section heading block">
+<h2 class="t-h2 col-span-7" data-kid="1-4-1-1-1" data-name="section heading title" id="dg-how">How DigiELV Works</h2>
+<p class="t-lead col-span-5" data-kid="1-4-1-1-2" data-name="section lead summary">A simpler digital journey from market participation to utilisation.</p>
+</div>
+<p class="t-body mt-8 max-w-[880px] text-[var(--m)]" data-kid="1-4-1-2" data-name="section explanatory paragraph">DigiELV brings different parts of the Certificate of Deposit journey onto one platform, helping participants discover, transact and manage CDs through a structured digital process.</p>
+<div class="relative mt-16" data-kid="1-4-1-3" data-name="stepper progress area">
+<div class="absolute h-[2px] bg-[rgba(12,27,46,.14)]" data-kid="1-4-1-3-1" data-name="stepper background track line" style="left:28px;right:calc(25% - 28px);top:27px"></div>
+<div class="trk-fill absolute h-[2px] bg-[var(--n)]" data-dynamic="true" data-kid="1-4-1-3-2" data-name="stepper animated fill track" data-reason="width set to calc() by click/keyboard script pickStep on every selection" style="left:28px;top:27px;width:0"></div>
+<div aria-label="DigiELV steps" class="relative grid grid-cols-4 gap-8" data-kid="1-4-1-3-3" data-name="stepper tab list" role="tablist">
+<button aria-selected="true" class="st" data-i="0" data-kid="1-4-1-3-3-1" data-name="Step 1 Participate tab" role="tab"><span class="num" data-kid="1-4-1-3-3-1-1" data-name="step number bubble 1">1</span><p class="nm mt-6 text-[24px] font-semibold tracking-[-.01em]" data-kid="1-4-1-3-3-1-2" data-name="step title Participate">Participate</p><p class="mt-2 text-[16px] leading-[24px] text-[var(--m)]" data-kid="1-4-1-3-3-1-3" data-name="step summary text">Join the DigiELV ecosystem.</p></button>
+<button aria-selected="false" class="st" data-i="1" data-kid="1-4-1-3-3-2" data-name="Step 2 Discover tab" role="tab"><span class="num" data-kid="1-4-1-3-3-2-1" data-name="step number bubble 2">2</span><p class="nm mt-6 text-[24px] font-semibold tracking-[-.01em]" data-kid="1-4-1-3-3-2-2" data-name="step title Discover">Discover</p><p class="mt-2 text-[16px] leading-[24px] text-[var(--m)]" data-kid="1-4-1-3-3-2-3" data-name="step summary text">Connect available CDs with demand.</p></button>
+<button aria-selected="false" class="st" data-i="2" data-kid="1-4-1-3-3-3" data-name="Step 3 Transact tab" role="tab"><span class="num" data-kid="1-4-1-3-3-3-1" data-name="step number bubble 3">3</span><p class="nm mt-6 text-[24px] font-semibold tracking-[-.01em]" data-kid="1-4-1-3-3-3-2" data-name="step title Transact">Transact</p><p class="mt-2 text-[16px] leading-[24px] text-[var(--m)]" data-kid="1-4-1-3-3-3-3" data-name="step summary text">Complete the CD transfer digitally.</p></button>
+<button aria-selected="false" class="st" data-i="3" data-kid="1-4-1-3-3-4" data-name="Step 4 Utilise tab" role="tab"><span class="num" data-kid="1-4-1-3-3-4-1" data-name="step number bubble 4">4</span><p class="nm mt-6 text-[24px] font-semibold tracking-[-.01em]" data-kid="1-4-1-3-3-4-2" data-name="step title Utilise">Utilise</p><p class="mt-2 text-[16px] leading-[24px] text-[var(--m)]" data-kid="1-4-1-3-3-4-3" data-name="step summary text">Use the CD for applicable vehicle-purchase benefits.</p></button>
+</div>
+</div>
+<div class="mt-12 flex items-center gap-8 rounded-[var(--r)] bg-[var(--wash)] px-10" data-kid="1-4-1-4" data-name="selected step detail panel" style="height:152px">
+<span class="sd-ic flex size-[72px] flex-none items-center justify-center rounded-[var(--r)] bg-[var(--b)] text-[34px] text-white" data-kid="1-4-1-4-1" data-name="selected step icon badge"><i class="ph-bold ph-users-three" data-dynamic="true" data-kid="1-4-1-4-1-1" data-name="step icon that changes per selection" data-reason="class/phrase icon replaced from a scripted data array on every click"></i></span>
+<div class="sd" data-kid="1-4-1-4-2" data-name="selected step text block">
+<p class="sd-t text-[22px] font-semibold" data-dynamic="true" data-kid="1-4-1-4-2-1" data-name="selected step title" data-reason="textContent replaced from a scripted data array on every selection">1. Participate</p>
+<p class="sd-b t-body mt-2 text-[var(--m)]" data-dynamic="true" data-kid="1-4-1-4-2-2" data-name="selected step body text" data-reason="textContent replaced from a scripted data array on every selection">Eligible CD owners, buyers and dealers access the platform according to their role.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5 DEALER MEMBERSHIP -->
+<section aria-labelledby="dg-dealer" class="bg-[var(--wash)]" data-kid="1-5" data-name="dealer membership section">
+<div class="wrap py-28" data-kid="1-5-1" data-name="section content wrapper">
+<h2 class="t-h2 max-w-[1000px]" data-kid="1-5-1-1" data-name="section heading title" id="dg-dealer">DigiELV Dealer Membership Program</h2>
+<p class="t-lead mt-6 max-w-[760px]" data-kid="1-5-1-2" data-name="section lead summary">Helping dealerships bring Certificate of Deposit benefits into the customer journey.</p>
+<div class="mt-14 grid grid-cols-12 gap-12" data-kid="1-5-1-3" data-name="dealer membership two-column layout">
+<div class="photo col-span-5" data-kid="1-5-1-3-1" data-name="dealer photo frame">
+<img alt="Dealership sales executive reviewing vehicle purchase paperwork with a customer" data-kid="1-5-1-3-1-1" data-name="dealer desk photo" decoding="async" loading="lazy" src="assets/digielv/dg/dealer-desk.jpg" style="object-position:center 30%"/>
+</div>
+<div class="col-span-7 flex flex-col" data-kid="1-5-1-3-2" data-name="dealer membership text and accordion column">
+<p class="t-body text-[var(--m)]" data-kid="1-5-1-3-2-1" data-name="dealer program description paragraph">Developed in partnership with FADA, the Dealer Membership Program enables participating dealers to procure Certificates of Deposit for eligible new-vehicle customers and pass applicable benefits to them at the time of purchase.</p>
+<div class="mt-8 flex flex-col gap-3" data-kid="1-5-1-3-2-2" data-name="benefit accordion list">
+<div class="bf on" data-kid="1-5-1-3-2-2-1" data-name="benefit card: Dealer-Led Participation (default open)">
+<button aria-expanded="true" data-kid="1-5-1-3-2-2-1-1" data-name="benefit card header button"><i class="lead ph-bold ph-storefront" data-kid="1-5-1-3-2-2-1-1-1" data-name="storefront icon"></i>Dealer-Led Participation<i class="car ph-bold ph-caret-down" data-kid="1-5-1-3-2-2-1-1-2" data-name="collapse caret icon"></i></button>
+<div class="bd" data-kid="1-5-1-3-2-2-1-2" data-name="benefit card collapsible body"><div data-kid="1-5-1-3-2-2-1-2-1" data-name="collapsible body inner"><div class="px-5 pb-6 pl-[56px]" data-kid="1-5-1-3-2-2-1-2-1-1" data-name="collapsible content text wrapper"><p class="text-[18px] font-semibold" data-kid="1-5-1-3-2-2-1-2-1-1-1" data-name="benefit sub-heading">Bring the CD journey closer to the point of sale.</p><p class="mt-2 text-[16px] leading-[26px] opacity-90" data-kid="1-5-1-3-2-2-1-2-1-1-2" data-name="benefit body copy">Dealers can place offers and participate directly rather than requiring customers to manage the entire CD purchase journey independently.</p></div></div></div>
+</div>
+<div class="bf" data-kid="1-5-1-3-2-2-2" data-name="benefit card: Faster Transactions (collapsed)">
+<button aria-expanded="false" data-kid="1-5-1-3-2-2-2-1" data-name="benefit card header button"><i class="lead ph-bold ph-lightning" data-kid="1-5-1-3-2-2-2-1-1" data-name="lightning icon"></i>Faster Transactions<i class="car ph-bold ph-caret-down" data-kid="1-5-1-3-2-2-2-1-2" data-name="collapse caret icon"></i></button>
+<div class="bd" data-kid="1-5-1-3-2-2-2-2" data-name="benefit card collapsible body"><div data-kid="1-5-1-3-2-2-2-2-1" data-name="collapsible body inner"><div class="px-5 pb-6 pl-[56px]" data-kid="1-5-1-3-2-2-2-2-1-1" data-name="collapsible content text wrapper"><p class="text-[18px] font-semibold" data-kid="1-5-1-3-2-2-2-2-1-1-1" data-name="benefit sub-heading">A simpler route to CD procurement.</p><p class="mt-2 text-[16px] leading-[26px] opacity-90" data-kid="1-5-1-3-2-2-2-2-1-1-2" data-name="benefit body copy">A simplified dealer process to reduce negotiation and improve transaction turnaround.</p></div></div></div>
+</div>
+<div class="bf" data-kid="1-5-1-3-2-2-3" data-name="benefit card: Multiple Customer Requirements (collapsed)">
+<button aria-expanded="false" data-kid="1-5-1-3-2-2-3-1" data-name="benefit card header button"><i class="lead ph-bold ph-users-three" data-kid="1-5-1-3-2-2-3-1-1" data-name="three users icon"></i>Multiple Customer Requirements<i class="car ph-bold ph-caret-down" data-kid="1-5-1-3-2-2-3-1-2" data-name="collapse caret icon"></i></button>
+<div class="bd" data-kid="1-5-1-3-2-2-3-2" data-name="benefit card collapsible body"><div data-kid="1-5-1-3-2-2-3-2-1" data-name="collapsible body inner"><div class="px-5 pb-6 pl-[56px]" data-kid="1-5-1-3-2-2-3-2-1-1" data-name="collapsible content text wrapper"><p class="text-[18px] font-semibold" data-kid="1-5-1-3-2-2-3-2-1-1-1" data-name="benefit sub-heading">Support more than one new-vehicle buyer through the same dealer workflow.</p><p class="mt-2 text-[16px] leading-[26px] opacity-90" data-kid="1-5-1-3-2-2-3-2-1-1-2" data-name="benefit body copy">Participating dealers can procure multiple CDs for eligible customers, helping integrate Certificate of Deposit benefits into dealership operations.</p></div></div></div>
+</div>
+</div>
+<div class="mt-auto pt-10" data-kid="1-5-1-3-2-3" data-name="dealer CTA container"><a class="btn b-navy" data-kid="1-5-1-3-2-3-1" data-name="Explore Dealer Membership button" href="/digielv/dealer-membership">Explore Dealer Membership <i class="ph-bold ph-arrow-right" data-kid="1-5-1-3-2-3-1-1" data-name="right arrow icon"></i></a></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6 DIGIELV AT SCALE -->
+<section aria-labelledby="dg-scale" class="bg-[#0C1B2E] text-white" data-kid="1-6" data-name="DigiELV at scale section">
+<div class="wrap py-28" data-kid="1-6-1" data-name="section content wrapper">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-6-1-1" data-name="section heading block">
+<h2 class="t-h2 col-span-7" data-kid="1-6-1-1-1" data-name="section heading title" id="dg-scale">DigiELV at Scale</h2>
+<p class="t-lead col-span-5" data-kid="1-6-1-1-2" data-name="section lead summary">Growing participation in India’s Certificate of Deposit market.</p>
+</div>
+<div class="tl relative mt-16" data-kid="1-6-1-2" data-name="at-scale timeline">
+<div class="absolute h-[2px] bg-white/15" data-kid="1-6-1-2-1" data-name="timeline background track line" style="left:10px;right:calc(25% - 10px);top:9px"></div>
+<div class="tl-fill absolute h-[2px] bg-[var(--b)]" data-dynamic="true" data-kid="1-6-1-2-2" data-name="timeline animated fill track" data-reason="width driven from 0 by GSAP timeline on scroll into view" style="left:10px;top:9px;width:0"></div>
+<ol class="relative grid grid-cols-4 gap-8" data-kid="1-6-1-2-3" data-name="timeline milestone list">
+<li data-kid="1-6-1-2-3-1" data-name="milestone item 1 Launch"><span class="tl-dot block" data-dynamic="true" data-kid="1-6-1-2-3-1-1" data-name="milestone dot lighting on scroll into view" data-reason="classList 'lit' toggled by GSAP timeline call on each dot"></span><p class="mt-6 text-[15px] font-semibold text-[#9DBBFF]" data-kid="1-6-1-2-3-1-2" data-name="milestone date label">December 2023</p><p class="mt-2 text-[26px] font-semibold leading-tight tracking-[-.01em]" data-kid="1-6-1-2-3-1-3" data-name="milestone value title">Launched</p><p class="mt-2 text-[16px] leading-[24px] text-white/80" data-kid="1-6-1-2-3-1-4" data-name="milestone description">By Union Minister for Road Transport &amp; Highways, Shri Nitin Gadkari</p></li>
+<li data-kid="1-6-1-2-3-2" data-name="milestone item 2 1000 trades"><span class="tl-dot block" data-dynamic="true" data-kid="1-6-1-2-3-2-1" data-name="milestone dot lighting on scroll into view" data-reason="classList 'lit' toggled by GSAP timeline call on each dot"></span><p class="mt-6 text-[15px] font-semibold text-[#9DBBFF]" data-kid="1-6-1-2-3-2-2" data-name="milestone date label">April 2024</p><p class="tab mt-2 text-[26px] font-semibold leading-tight tracking-[-.01em]" data-kid="1-6-1-2-3-2-3" data-name="milestone value number">1,000</p><p class="mt-2 text-[16px] leading-[24px] text-white/80" data-kid="1-6-1-2-3-2-4" data-name="milestone description">Cumulative trades</p></li>
+<li data-kid="1-6-1-2-3-3" data-name="milestone item 3 10000 trades"><span class="tl-dot block" data-dynamic="true" data-kid="1-6-1-2-3-3-1" data-name="milestone dot lighting on scroll into view" data-reason="classList 'lit' toggled by GSAP timeline call on each dot"></span><p class="mt-6 text-[15px] font-semibold text-[#9DBBFF]" data-kid="1-6-1-2-3-3-2" data-name="milestone date label">December 2024</p><p class="tab mt-2 text-[26px] font-semibold leading-tight tracking-[-.01em]" data-kid="1-6-1-2-3-3-3" data-name="milestone value number">10,000</p><p class="mt-2 text-[16px] leading-[24px] text-white/80" data-kid="1-6-1-2-3-3-4" data-name="milestone description">Cumulative trades</p></li>
+<li data-kid="1-6-1-2-3-4" data-name="milestone item 4 20000 trades"><span class="tl-dot block" data-dynamic="true" data-kid="1-6-1-2-3-4-1" data-name="milestone dot lighting on scroll into view" data-reason="classList 'lit' toggled by GSAP timeline call on each dot"></span><p class="mt-6 text-[15px] font-semibold text-[#9DBBFF]" data-kid="1-6-1-2-3-4-2" data-name="milestone date label">February 2025</p><p class="tab mt-2 text-[26px] font-semibold leading-tight tracking-[-.01em]" data-kid="1-6-1-2-3-4-3" data-name="milestone value number">20,000</p><p class="mt-2 text-[16px] leading-[24px] text-white/80" data-kid="1-6-1-2-3-4-4" data-name="milestone description">Cumulative trades</p></li>
+</ol>
+</div>
+<div class="mt-20 grid grid-cols-12 gap-6" data-kid="1-6-1-3" data-name="at-scale stats row">
+<div class="col-span-8 rounded-[var(--r)] bg-white/[.06] p-10" data-kid="1-6-1-3-1" data-name="trade and user stats card" style="box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
+<p class="inline-flex items-center gap-2 text-[16px] font-semibold text-white/85" data-kid="1-6-1-3-1-1" data-name="stats date range label false"><i class="ph-bold ph-calendar-blank text-[var(--b)]" data-kid="1-6-1-3-1-1-1" data-name="calendar icon"></i>March 2025 – August 2026</p>
+<div class="mt-8 grid grid-cols-2" data-kid="1-6-1-3-1-2" data-name="stats two-column figure grid">
+<div class="pr-10" data-kid="1-6-1-3-1-2-1" data-name="trade count column"><p class="tab text-[68px] font-semibold leading-none tracking-[-.045em]" data-kid="1-6-1-3-1-2-1-1" data-name="trade count large number">320,000<span class="text-[var(--b)]" data-kid="1-6-1-3-1-2-1-1-1" data-name="plus suffix styling">+</span></p><p class="mt-4 text-[20px] font-semibold" data-kid="1-6-1-3-1-2-1-2" data-name="trade count label">Certificate of Deposit trades</p></div>
+<div class="border-l border-white/15 pl-10" data-kid="1-6-1-3-1-2-2" data-name="registered users column"><p class="tab text-[68px] font-semibold leading-none tracking-[-.045em]" data-kid="1-6-1-3-1-2-2-1" data-name="registered users large number">445,000<span class="text-[var(--b)]" data-kid="1-6-1-3-1-2-2-1-1" data-name="plus suffix styling">+</span></p><p class="mt-4 text-[20px] font-semibold" data-kid="1-6-1-3-1-2-2-2" data-name="registered users label">Registered users</p></div>
+</div>
+</div>
+<div class="col-span-4 flex flex-col justify-between rounded-[var(--r)] bg-[var(--b)] p-10" data-kid="1-6-1-3-2" data-name="MoRTH authorisation card">
+<span class="flex size-14 items-center justify-center rounded-[var(--ri)] bg-white/15 text-[30px]" data-kid="1-6-1-3-2-1" data-name="authorisation seal icon badge"><i class="ph-bold ph-seal-check" data-kid="1-6-1-3-2-1-1" data-name="seal check icon"></i></span>
+<div class="mt-8" data-kid="1-6-1-3-2-2" data-name="authorisation text block">
+<p class="text-[30px] font-semibold leading-tight tracking-[-.02em]" data-kid="1-6-1-3-2-2-1" data-name="authorisation heading">MoRTH-Authorised</p>
+<p class="mt-2 text-[17px] font-semibold" data-kid="1-6-1-3-2-2-2" data-name="authorisation subheading">Digital marketplace for Certificates of Deposit</p>
+<p class="mt-3 text-[16px] leading-[25px] text-white/90" data-kid="1-6-1-3-2-2-3" data-name="authorisation description">DigiELV operates as authorised market infrastructure within India’s vehicle-scrappage ecosystem.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 7 MORE THAN A MARKETPLACE -->
+<section aria-labelledby="dg-more" class="bg-[var(--wash)]" data-kid="1-7" data-name="more than marketplace section">
+<div class="wrap py-28" data-kid="1-7-1" data-name="section content wrapper">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-7-1-1" data-name="section heading block">
+<h2 class="t-h2 col-span-7" data-kid="1-7-1-1-1" data-name="section heading title" id="dg-more">More Than a Marketplace</h2>
+<p class="t-lead col-span-5" data-kid="1-7-1-1-2" data-name="section lead summary">Connecting vehicle retirement with the wider automotive circular economy.</p>
+</div>
+<p class="t-body mt-8 max-w-[880px] text-[var(--m)]" data-kid="1-7-1-2" data-name="section explanatory paragraph">DigiELV forms part of MMCM’s broader circularity infrastructure. MottoFlip helps bring vehicles into the authorised retirement ecosystem, AutoLoop supports RVSF operations, and DigiELV provides the market layer through which Certificate of Deposit value can move between participants.</p>
+<div class="mt-14 grid items-stretch gap-4" data-kid="1-7-1-3" data-name="product map row containing connectors" style="grid-template-columns:1fr 48px 1fr 48px 1.15fr">
+<a class="pm block" data-kid="1-7-1-3-1" data-name="MottoFlip product card link" href="/mottoflip">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-7-1-3-1-1" data-name="MottoFlip illustration icon" decoding="async" loading="lazy" src="assets/digielv/mi/retire.png" style="width:88px;height:88px"/>
+<p class="mt-6 text-[28px] font-semibold tracking-[-.02em]" data-kid="1-7-1-3-1-2" data-name="MottoFlip product title">MottoFlip</p>
+<p class="mt-2 text-[17px] leading-[26px] text-[var(--m)]" data-kid="1-7-1-3-1-3" data-name="MottoFlip description">Brings vehicles into the authorised retirement ecosystem</p>
+<p class="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--bl)]" data-kid="1-7-1-3-1-4" data-name="MottoFlip audience tag"><i class="ph-bold ph-car" data-kid="1-7-1-3-1-4-1" data-name="car icon"></i>Vehicle owners</p>
+</a>
+<div class="flex items-center justify-center text-[24px] text-[var(--b)]" data-kid="1-7-1-3-2" data-name="map connector arrow"><i class="ph-bold ph-arrow-right" data-kid="1-7-1-3-2-1" data-name="right arrow icon"></i></div>
+<div class="pm" data-kid="1-7-1-3-3" data-name="AutoLoop product card">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-7-1-3-3-1" data-name="AutoLoop illustration icon" decoding="async" loading="lazy" src="assets/digielv/v6/rvsfs.png" style="width:88px;height:88px"/>
+<p class="mt-6 text-[28px] font-semibold tracking-[-.02em]" data-kid="1-7-1-3-3-2" data-name="AutoLoop product title">AutoLoop</p>
+<p class="mt-2 text-[17px] leading-[26px] text-[var(--m)]" data-kid="1-7-1-3-3-3" data-name="AutoLoop description">Supports RVSF operations</p>
+<p class="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--bl)]" data-kid="1-7-1-3-3-4" data-name="AutoLoop audience tag"><i class="ph-bold ph-warehouse" data-kid="1-7-1-3-3-4-1" data-name="warehouse icon"></i>RVSFs</p>
+</div>
+<div class="flex items-center justify-center text-[24px] text-[var(--b)]" data-kid="1-7-1-3-4" data-name="map connector arrow 2"><i class="ph-bold ph-arrow-right" data-kid="1-7-1-3-4-1" data-name="right arrow icon"></i></div>
+<div class="pm main" data-kid="1-7-1-3-5" data-name="DigiELV main product card">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-7-1-3-5-1" data-name="DigiELV illustration icon" decoding="async" loading="lazy" src="assets/digielv/mi/cd.png" style="width:88px;height:88px"/>
+<p class="mt-6 text-[28px] font-semibold tracking-[-.02em]" data-kid="1-7-1-3-5-2" data-name="DigiELV product title">DigiELV</p>
+<p class="mt-2 text-[17px] leading-[26px] text-white/85" data-kid="1-7-1-3-5-3" data-name="DigiELV description">The market layer through which Certificate of Deposit value moves between participants</p>
+<p class="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[#9DBBFF]" data-kid="1-7-1-3-5-4" data-name="DigiELV audience tag"><i class="ph-bold ph-users-three" data-kid="1-7-1-3-5-4-1" data-name="three users icon"></i>CD owners, buyers and dealers</p>
+</div>
+</div>
+<a class="btn b-blue mt-12" data-kid="1-7-1-4" data-name="Explore MMCM Ecosystem CTA button" href="Why%20MMCM.html#ecosystem">Explore the MMCM Ecosystem <i class="ph-bold ph-arrow-right" data-kid="1-7-1-4-1" data-name="right arrow icon"></i></a>
+</div>
+</section>
+<!-- 8 WHY DIGIELV MATTERS -->
+<section aria-labelledby="dg-why" class="bg-white" data-kid="1-8" data-name="why DigiELV matters section">
+<div class="wrap py-28" data-kid="1-8-1" data-name="section content wrapper">
+<div class="grid grid-cols-12 items-center gap-12" data-kid="1-8-1-1" data-name="section two-column layout">
+<div class="col-span-5" data-kid="1-8-1-1-1" data-name="section text column">
+<h2 class="t-h2" data-kid="1-8-1-1-1-1" data-name="section heading title" id="dg-why">Why DigiELV Matters</h2>
+<p class="t-lead mt-6" data-kid="1-8-1-1-1-2" data-name="section lead summary">Helping formal vehicle retirement create value beyond the scrapyard.</p>
+<p class="t-body mt-5 text-[var(--m)]" data-kid="1-8-1-1-1-3" data-name="section explanatory paragraph">Certificates of Deposit create an economic link between the retirement of an old vehicle and the purchase of a newer one. By creating a digital market around these certificates, DigiELV helps make that value easier to discover, transfer and utilise across the automotive ecosystem.</p>
+</div>
+<div class="vl col-span-7 rounded-[var(--r)] bg-[var(--wash)] p-10" data-kid="1-8-1-1-2" data-name="value link diagram card">
+<div class="relative" data-kid="1-8-1-1-2-1" data-name="value link diagram area" style="height:400px">
+<svg aria-hidden="true" class="absolute inset-0" data-kid="1-8-1-1-2-1-1" data-name="value link SVG background and drawn path" height="340" preserveaspectratio="none" viewbox="0 0 600 340" width="100%">
+<path class="vl-base" d="M90 150 C 160 30, 240 30, 300 30 S 440 30, 510 150"></path>
+<path class="vl-path vdraw" d="M90 150 C 160 30, 240 30, 300 30 S 440 30, 510 150" pathlength="1"></path>
+</svg>
+<div class="absolute flex flex-col items-center text-center" data-kid="1-8-1-1-2-1-2" data-name="vehicle retirement endpoint" style="left:0;top:120px;width:180px">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-8-1-1-2-1-2-1" data-name="retire illustration icon" decoding="async" loading="lazy" src="assets/digielv/mi/retire.png" style="width:120px;height:120px"/>
+<p class="mt-3 text-[18px] font-semibold" data-kid="1-8-1-1-2-1-2-2" data-name="vehicle retirement title">Vehicle retirement</p>
+<p class="text-[15px] text-[var(--m)]" data-kid="1-8-1-1-2-1-2-3" data-name="vehicle retirement subtitle">Old vehicle</p>
+</div>
+<div class="absolute flex flex-col items-center rounded-[var(--r)] bg-[#0C1B2E] px-5 py-4 text-center text-white" data-kid="1-8-1-1-2-1-3" data-name="CD center node in value link" style="left:50%;top:0;transform:translateX(-50%);width:220px">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-8-1-1-2-1-3-1" data-name="CD illustration icon" decoding="async" loading="lazy" src="assets/digielv/mi/cd.png" style="width:64px;height:64px"/>
+<p class="mt-1 text-[17px] font-semibold" data-kid="1-8-1-1-2-1-3-2" data-name="CD center node title">Certificate of Deposit</p>
+</div>
+<div class="absolute flex flex-col items-center text-center" data-kid="1-8-1-1-2-1-4" data-name="new-vehicle purchase endpoint" style="right:0;top:120px;width:180px">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-8-1-1-2-1-4-1" data-name="customer illustration icon" decoding="async" loading="lazy" src="assets/digielv/v6/customers.png" style="width:120px;height:120px"/>
+<p class="mt-3 text-[18px] font-semibold" data-kid="1-8-1-1-2-1-4-2" data-name="new-vehicle purchase title">New-vehicle purchase</p>
+<p class="text-[15px] text-[var(--m)]" data-kid="1-8-1-1-2-1-4-3" data-name="new-vehicle purchase subtitle">Newer vehicle</p>
+</div>
+<div class="absolute inset-x-0 bottom-0 flex justify-center gap-3" data-kid="1-8-1-1-2-1-5" data-name="journey phase chips row">
+<span class="chip" data-kid="1-8-1-1-2-1-5-1" data-name="Discover phase chip"><i class="ph-bold ph-magnifying-glass" data-kid="1-8-1-1-2-1-5-1-1" data-name="magnifying glass icon"></i>Discover</span>
+<span class="chip" data-kid="1-8-1-1-2-1-5-2" data-name="Transfer phase chip"><i class="ph-bold ph-arrows-left-right" data-kid="1-8-1-1-2-1-5-2-1" data-name="arrows left-right icon"></i>Transfer</span>
+<span class="chip" data-kid="1-8-1-1-2-1-5-3" data-name="Utilise phase chip"><i class="ph-bold ph-check-circle" data-kid="1-8-1-1-2-1-5-3-1" data-name="check circle icon"></i>Utilise</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9 CTA -->
+<section aria-labelledby="dg-cta" class="bg-[#0C1B2E] text-white" data-kid="1-9" data-name="call to action section">
+<div class="wrap pt-28 pb-20" data-kid="1-9-1" data-name="section content wrapper">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-9-1-1" data-name="CTA grid layout">
+<div class="col-span-8" data-kid="1-9-1-1-1" data-name="CTA text block">
+<h2 class="t-h2" data-kid="1-9-1-1-1-1" data-name="CTA heading" id="dg-cta">Participate in the DigiELV Ecosystem</h2>
+<p class="t-lead mt-6 max-w-[780px] text-white/90" data-kid="1-9-1-1-1-2" data-name="CTA lead summary">Whether you own a Certificate of Deposit, represent a dealership or want to access the market, DigiELV provides a digital route to participate.</p>
+</div>
+<div class="col-span-4 flex flex-col items-end gap-4 pb-1" data-kid="1-9-1-1-2" data-name="CTA buttons stack">
+<a class="btn b-blue" data-kid="1-9-1-1-2-1" data-name="primary Visit DigiELV CTA button" href="https://digielv.com/">Visit DigiELV <i class="ph-bold ph-arrow-up-right" data-kid="1-9-1-1-2-1-1" data-name="arrow up-right icon"></i></a>
+<a class="inline-flex h-11 items-center gap-2 text-[17px] font-semibold text-white hover:underline" data-kid="1-9-1-1-2-2" data-name="Get in Touch secondary CTA link" href="/contact">Get in Touch <i class="ph-bold ph-arrow-right" data-kid="1-9-1-1-2-2-1" data-name="right arrow icon"></i></a>
+</div>
+</div>
+</div>
+</section>
+<footer class="relative bg-[#0C1B2E] text-white" data-kid="1-10" data-name="site footer">
+<div class="wrap" data-kid="1-10-1" data-name="footer content wrapper">
+<div class="grid grid-cols-12 gap-10 border-t border-white/10 pb-12 pt-16" data-kid="1-10-1-1" data-name="footer main grid">
+<div class="col-span-4" data-kid="1-10-1-1-1" data-name="footer brand column">
+<img alt="MMCM, Meta Materials Circular Markets" data-kid="1-10-1-1-1-1" data-name="footer MMCM logo" decoding="async" loading="lazy" src="assets/digielv/mmcm-logo.svg" style="width:200px;height:54px"/>
+<div class="mt-8 flex gap-3" data-kid="1-10-1-1-1-2" data-name="social media icon row">
+<a aria-label="LinkedIn" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-10-1-1-1-2-1" data-name="LinkedIn social link" href="https://www.linkedin.com/"><i class="ph-fill ph-linkedin-logo" data-kid="1-10-1-1-1-2-1-1" data-name="linkedin fill icon"></i></a>
+<a aria-label="Facebook" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-10-1-1-1-2-2" data-name="Facebook social link" href="https://www.facebook.com/"><i class="ph-fill ph-facebook-logo" data-kid="1-10-1-1-1-2-2-1" data-name="facebook fill icon"></i></a>
+<a aria-label="Instagram" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-10-1-1-1-2-3" data-name="Instagram social link" href="https://www.instagram.com/"><i class="ph-fill ph-instagram-logo" data-kid="1-10-1-1-1-2-3-1" data-name="instagram fill icon"></i></a>
+<a aria-label="YouTube" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-10-1-1-1-2-4" data-name="YouTube social link" href="https://www.youtube.com/"><i class="ph-fill ph-youtube-logo" data-kid="1-10-1-1-1-2-4-1" data-name="youtube fill icon"></i></a>
+</div>
+</div>
+<nav aria-label="Footer" class="col-span-3" data-kid="1-10-1-1-2" data-name="footer navigation column">
+<p class="t-cap font-semibold" data-kid="1-10-1-1-2-1" data-name="footer nav label">Navigation</p>
+<div class="mt-4 grid grid-cols-2 gap-x-6 text-[16px] text-white/75" data-kid="1-10-1-1-2-2" data-name="footer nav link grid">
+<a class="flex h-11 items-center hover:text-white" data-kid="1-10-1-1-2-2-1" data-name="About Us footer link" href="About%20Us.html">About Us</a><a class="flex h-11 items-center text-white" data-kid="1-10-1-1-2-2-2" data-name="What We Build footer link" href="What%20We%20Build.html">What We Build</a><a class="flex h-11 items-center hover:text-white" data-kid="1-10-1-1-2-2-3" data-name="Ecosystem footer link" href="Why%20MMCM.html#ecosystem">Ecosystem</a><a class="flex h-11 items-center hover:text-white" data-kid="1-10-1-1-2-2-4" data-name="Why MMCM footer link" href="Why%20MMCM.html">Why MMCM</a><a class="flex h-11 items-center hover:text-white" data-kid="1-10-1-1-2-2-5" data-name="Insights footer link" href="/insights">Insights</a><a class="flex h-11 items-center hover:text-white" data-kid="1-10-1-1-2-2-6" data-name="Careers footer link" href="/careers">Careers</a><a class="flex h-11 items-center hover:text-white" data-kid="1-10-1-1-2-2-7" data-name="Contact footer link" href="/contact">Contact</a>
+</div>
+</nav>
+<div class="col-span-5" data-kid="1-10-1-1-3" data-name="contact and newsletter column">
+<p class="t-cap font-semibold" data-kid="1-10-1-1-3-1" data-name="contact label heading">Contact and newsletter</p>
+<a class="mt-3 inline-flex items-center gap-3 text-[28px] font-semibold tracking-[-.02em] hover:text-[var(--b)]" data-kid="1-10-1-1-3-2" data-name="email address contact link" href="mailto:info@mmcm.in"><i class="ph-bold ph-envelope-simple text-[24px] text-[var(--b)]" data-kid="1-10-1-1-3-2-1" data-name="envelope icon"></i>info@mmcm.in</a>
+<form class="mt-5" data-kid="1-10-1-1-3-3" data-name="newsletter subscribe form" onsubmit="return false">
+<label class="sr-only" data-kid="1-10-1-1-3-3-1" data-name="screen-reader only form label" for="dg-news">Email address</label>
+<div class="flex h-[56px] items-center gap-2 rounded-[var(--r)] p-1.5 focus-within:ring-2 focus-within:ring-[var(--b)]" data-kid="1-10-1-1-3-3-2" data-name="input container" style="background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.14)">
+<input class="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] text-white outline-none placeholder:text-white/60" data-kid="1-10-1-1-3-3-2-1" data-name="email input field" id="dg-news" placeholder="name@company.com" type="email"/>
+<button class="h-full rounded-[var(--ri)] bg-[var(--b)] px-6 text-[15px] font-semibold text-white hover:bg-[var(--bl)]" data-kid="1-10-1-1-3-3-2-2" data-name="subscribe submit button" type="submit">Subscribe</button>
+</div>
+</form>
+</div>
+</div>
+<div class="t-cap flex items-center justify-between border-t border-white/10 py-7 text-white/70" data-kid="1-10-1-2" data-name="footer legal row">
+<div class="flex items-center gap-8" data-kid="1-10-1-2-1" data-name="copyright side"><p data-kid="1-10-1-2-1-1" data-name="footer copyright notice">© 2026 Meta Materials Circular Markets</p><nav aria-label="Legal" class="flex gap-6" data-kid="1-10-1-2-1-2" data-name="legal links nav"><a class="hover:text-white" data-kid="1-10-1-2-1-2-1" data-name="Privacy legal link" href="/privacy">Privacy</a><a class="hover:text-white" data-kid="1-10-1-2-1-2-2" data-name="Terms legal link" href="/terms">Terms</a></nav></div>
+<div class="flex items-center gap-8" data-kid="1-10-1-2-2" data-name="credit and back-to-top side"><p data-kid="1-10-1-2-2-1" data-name="credit line with agency link">Powered by <a class="font-semibold text-white hover:text-[var(--b)]" data-kid="1-10-1-2-2-1-1" data-name="PulsePlay Digital agency link" href="https://pulseplaydigital.com/">PulsePlay Digital</a></p>
+<a class="inline-flex h-11 items-center gap-2 rounded-[var(--ri)] px-4 text-white hover:bg-white/10" data-kid="1-10-1-2-2-2" data-name="back to top button link" href="#dg-h1" style="box-shadow:0 0 0 1px rgba(255,255,255,.25)">Back to top <i class="ph-bold ph-arrow-up" data-kid="1-10-1-2-2-2-1" data-name="up arrow icon"></i></a></div>
+</div>
+</div>
+</footer>
+<div aria-hidden="true" class="spine" data-dynamic="true" data-kid="1-11" data-name="sticky road spine scrollbar decoration" data-reason="top and height re-initialized every scroll/resize/load/build by measuring the page"></div>
+<div aria-hidden="true" class="lv-rig" data-dynamic="true" data-kid="1-12" data-name="sticky car rig that tracks scroll" data-reason="transform translated along a path computed from scroll each scroll/resize/build"><div class="turn" data-kid="1-12-1" data-name="car rig turnable wrapper"><span class="beam" data-kid="1-12-1-1" data-name="left headlight beam" style="left:4px"></span><span class="beam" data-kid="1-12-1-2" data-name="right headlight beam" style="left:60px"></span><img alt="" class="car" data-kid="1-12-1-3" data-name="car 3D image" decoding="async" loading="lazy" src="assets/digielv/car-3d.png"/></div></div>
+</div>
+<script>
+(() => {
+  const root = document.querySelector('.lv');
+  const spine = root.querySelector('.spine'), rig = root.querySelector('.lv-rig');
+  let top0, bot;
+  const build = () => { top0 = 112; bot = root.offsetHeight - 40; spine.style.top = top0 + 'px'; spine.style.height = (bot - top0) + 'px'; };
+  const place = () => { const v = scrollY + innerHeight * .5 - (root.getBoundingClientRect().top + scrollY);
+    const y = Math.min(bot - 160, Math.max(top0 + 10, v - 77)); rig.style.transform = `translate(0, ${y}px)`; };
+  let last = scrollY;
+  addEventListener('scroll', () => requestAnimationFrame(() => { place(); const d = scrollY - last; last = scrollY; if (d) rig.classList.toggle('up', d < 0); }), { passive: true });
+  const init = () => { build(); place(); };
+  init(); addEventListener('load', init); addEventListener('resize', init); setTimeout(init, 900);
+
+  // S3 role selector
+  const roles = [...root.querySelectorAll('.role')], rmap = root.querySelector('.rmap');
+  const pickRole = (b) => { roles.forEach(x => x.setAttribute('aria-selected', x === b)); rmap.dataset.r = b.dataset.r;
+    root.querySelectorAll('.rpanel').forEach(p => p.hidden = p.id !== 'rp-' + b.dataset.r); };
+  roles.forEach((b, i) => { b.addEventListener('click', () => pickRole(b));
+    b.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = roles[(i + (e.key === 'ArrowDown' ? 1 : 2)) % 3]; n.focus(); pickRole(n); } }); });
+
+  // S4 stepper
+  const steps = [...root.querySelectorAll('.st')];
+  const data = [
+    ['ph-users-three', '1. Participate', 'Eligible CD owners, buyers and dealers access the platform according to their role.'],
+    ['ph-magnifying-glass', '2. Discover', 'Helps participants identify opportunities to buy or sell Certificates of Deposit.'],
+    ['ph-arrows-left-right', '3. Transact', 'Once aligned, the Certificate of Deposit can move to the new owner through the platform process.'],
+    ['ph-car-profile', '4. Utilise', 'The eligible CD holder can utilise the certificate in line with applicable government and OEM rules when purchasing a new vehicle.']];
+  const fill = root.querySelector('.trk-fill'), ic = root.querySelector('.sd-ic i'), sd = root.querySelector('.sd');
+  const pickStep = (i) => { steps.forEach((s, j) => { s.setAttribute('aria-selected', j === i); s.classList.toggle('done', j < i); });
+    fill.style.width = `calc(${i * 25}% + ${i ? 0 : 0}px)`;
+    sd.style.opacity = 0; setTimeout(() => { ic.className = 'ph-bold ' + data[i][0]; sd.querySelector('.sd-t').textContent = data[i][1]; sd.querySelector('.sd-b').textContent = data[i][2]; sd.style.opacity = 1; }, 160); };
+  sd.style.transition = 'opacity .2s';
+  steps.forEach((s, i) => { s.addEventListener('click', () => pickStep(i));
+    s.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + (e.key === 'ArrowRight' ? 1 : 3)) % 4; steps[n].focus(); pickStep(n); } }); });
+
+  // S5 benefits accordion (one open)
+  const bfs = [...root.querySelectorAll('.bf')];
+  bfs.forEach(bf => bf.querySelector('button').addEventListener('click', () => bfs.forEach(x => { const on = x === bf; x.classList.toggle('on', on); x.querySelector('button').setAttribute('aria-expanded', on); })));
+})();
+</script>
+<link data-kid="2" data-name="lenis smooth scroll stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger);</script>
+<script type="module">
+import Lenis from "https://esm.sh/lenis@1";
+const lenis = new Lenis({ duration: 1.1 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+gsap.from('.lv .hc', { y: 28, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .1 });
+gsap.to('.lv .cd-link .fill', { scaleX: 1, duration: .9, ease: 'power2.inOut', stagger: .35, scrollTrigger: { trigger: '.lv .cdx', start: 'top 75%', once: true } });
+const dots = gsap.utils.toArray('.lv .tl-dot');
+const tl = gsap.timeline({ scrollTrigger: { trigger: '.lv .tl', start: 'top 80%', once: true } });
+tl.to('.lv .tl-fill', { width: 'calc(75% - 0px)', duration: 1.8, ease: 'none' }, 0);
+dots.forEach((d, i) => tl.call(() => d.classList.add('lit'), null, i * 0.6));
+gsap.set('.lv .vdraw', { strokeDasharray: 1, strokeDashoffset: 1 });
+gsap.to('.lv .vdraw', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', scrollTrigger: { trigger: '.lv .vl', start: 'top 75%', once: true } });
+</script></div>
+<style id="working-page-navigation">
+nav[aria-label="Primary"]{gap:clamp(12px,1.3vw,20px)!important}
+.mmcm-page-group{position:relative;display:block;flex:0 0 auto}
+.mmcm-page-group>summary,.mmcm-subgroup>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;white-space:nowrap;color:inherit}
+.mmcm-page-group>summary::-webkit-details-marker,.mmcm-subgroup>summary::-webkit-details-marker{display:none}
+.mmcm-page-group>summary::after,.mmcm-subgroup>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;flex:0 0 auto}
+.mmcm-page-group[open]>summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.mmcm-subgroup>summary::after{transform:rotate(-45deg)}
+.mmcm-subgroup[open]>summary::after{transform:rotate(45deg)}
+.mmcm-page-group.mmcm-current>summary{box-shadow:inset 0 -2px 0 #4479F5;padding-bottom:6px}
+.mmcm-page-menu,.mmcm-submenu{position:absolute;top:calc(100% + 10px);left:0;z-index:100;display:none;min-width:248px;max-height:min(70vh,560px);overflow-y:auto;padding:8px;border:1px solid rgba(12,27,46,.1);border-radius:12px;background:#fff;color:#0C1B2E;box-shadow:0 14px 36px rgba(12,27,46,.18)}
+.mmcm-build-group>.mmcm-page-menu{right:0;left:auto;min-width:280px}
+.mmcm-page-group[open]>.mmcm-page-menu,.mmcm-subgroup[open]>.mmcm-submenu{display:grid;gap:2px}
+.mmcm-page-menu a,.mmcm-submenu a{display:block;padding:10px 12px;border-radius:8px;color:#0C1B2E;text-decoration:none;white-space:nowrap;font-size:14px;line-height:1.35}
+.mmcm-page-menu a:hover,.mmcm-page-menu a:focus-visible,.mmcm-page-menu a[aria-current="page"],.mmcm-submenu a:hover,.mmcm-submenu a:focus-visible{background:#F3F6FC;color:#2F5FD0}
+.mmcm-subgroup{position:relative;display:block}
+.mmcm-subgroup>summary{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;color:#0C1B2E;font-size:14px;line-height:1.35}
+.mmcm-subgroup>summary:hover,.mmcm-subgroup[open]>summary{background:#F3F6FC;color:#2F5FD0}
+.mmcm-submenu{top:-8px;left:calc(100% + 6px);min-width:230px}
+.mmcm-link-pending{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;color:rgba(12,27,46,.6);font-size:14px;line-height:1.35}
+.mmcm-nav-pending{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.55);font:inherit;white-space:nowrap}
+.mmcm-home-nav{color:inherit;text-decoration:none;white-space:nowrap}
+.mmcm-page-group>summary:focus-visible,.mmcm-subgroup>summary:focus-visible,.mmcm-home-nav:focus-visible{outline:2px solid #4479F5;outline-offset:4px}
+.v6 .mobile-menu nav .mmcm-page-group{width:100%}
+.v6 .mobile-menu nav .mmcm-page-group>summary,.v6 .mobile-menu nav .mmcm-subgroup>summary{display:flex;min-height:2.75rem;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav .mmcm-page-menu,.v6 .mobile-menu nav .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 .4rem;padding:4px;border:0;border-radius:.5rem;box-shadow:none}
+.v6 .mobile-menu nav .mmcm-subgroup{width:100%}
+.v6 .mobile-menu nav .mmcm-link-pending{padding:.5rem .75rem}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group{width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group>summary,.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup>summary{display:flex;width:100%;padding:12px 0;color:#fff}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-menu,.ab [data-name="primary navigation menu"].is-open .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 8px;padding:4px;border:0;border-radius:8px;box-shadow:none}
+.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup{width:100%}
+.ab [data-name="primary navigation menu"].is-open .mmcm-link-pending{color:rgba(255,255,255,.68)}
+@media(max-width:900px){.mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 6px 12px;box-shadow:none}.mmcm-subgroup>summary{white-space:normal}.mmcm-page-menu,.mmcm-submenu{min-width:min(280px,calc(100vw - 32px))}}
+@media(max-width:600px){.mmcm-build-group>.mmcm-page-menu{right:auto;left:0;min-width:min(280px,calc(100vw - 140px))}.mmcm-page-menu a,.mmcm-submenu a,.mmcm-link-pending{white-space:normal}}
+
+@media(min-width:960px) and (max-width:1199px){
+.v6 header .desktop-nav,.v6 header .desktop-cta{display:none!important}
+.v6 .mobile-menu{position:relative;display:block}
+.v6 header>div>a:first-child img{width:8.75rem!important;height:auto!important}
+.v6 .mobile-menu summary{display:flex;width:2.75rem;height:2.75rem;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:var(--ri);color:#fff;cursor:pointer;list-style:none}
+.v6 .mobile-menu summary::-webkit-details-marker{display:none}
+.v6 .mobile-menu summary i{font-size:1.5rem}
+.v6 .mobile-menu nav{position:absolute;top:calc(100% + .5rem);right:0;z-index:55;display:flex;width:min(17rem,calc(100vw - 2rem));max-height:70vh;flex-direction:column;gap:.25rem;overflow-y:auto;padding:.75rem;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);background:#0C1B2E;box-shadow:0 1rem 2rem rgba(0,0,0,.28)}
+.v6 .mobile-menu nav a{display:flex;min-height:2.75rem;align-items:center;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.v6 .mobile-menu nav .mobile-partner-link{justify-content:center;margin-top:.25rem;background:var(--b);color:#fff;font-weight:600}
+}
+</style>
+<link rel="stylesheet" href="navigation.css">
+<script src="navigation.js" defer></script>
+</body></html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <style>html, body { margin: 0; padding: 0; font-family: Inter, sans-serif; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css');
+@import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css');
+.ab{--b:#4479F5;--bl:#2F5FD0;--wash:#F3F6FC;--n:#0C1B2E;--m:rgba(12,27,46,.66);--k:rgba(12,27,46,.09);--r:16px;--ri:12px;font-family:Inter,sans-serif;background:#fff;color:var(--n)}
+.ab .mono{font-family:'Source Code Pro',monospace}
+.ab .t-h1{font-size:84px;font-weight:600;letter-spacing:-.035em;line-height:1.03}
+.ab .t-h2{font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1.05;padding-bottom:6px}
+.ab .t-lead{font-size:24px;font-weight:500;line-height:1.35}
+.ab .t-body{font-size:18px;line-height:1.7}
+.ab .t-h3{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.12}
+.ab .t-h4{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.ab .t-sm{font-size:16px;line-height:1.55}
+.ab .t-cap{font-size:15px;line-height:1.5}
+.ab .gt{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ab .g-d{background-image:linear-gradient(100deg,#0C1B2E 0%,#1E3F8F 55%,#4479F5 100%)}
+.ab .g-l{background-image:linear-gradient(100deg,#FFFFFF 0%,#FFFFFF 45%,#A9C2FB 100%)}
+.ab .wrap{max-width:1440px;margin:0 auto;padding-left:160px;padding-right:64px}
+.ab .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 28px;border-radius:var(--r);font-size:17px;font-weight:600;white-space:nowrap;transition:background-color .2s,color .2s}
+.ab .btn i,.ab .lnk i{transition:transform .2s}.ab .btn:hover i,.ab .lnk:hover i{transform:translateX(4px)}
+.ab .b-blue{background:var(--b);color:#fff;box-shadow:0 10px 24px -10px rgba(68,121,245,.7)}.ab .b-blue:hover{background:var(--bl)}
+.ab .b-white{background:#fff;color:var(--n)}.ab .b-white:hover{background:#E6EDFE}
+.ab .b-line{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}.ab .b-line:hover{background:rgba(255,255,255,.1)}
+.ab .b-soft{height:48px;padding:0 20px;font-size:16px;color:var(--bl);box-shadow:inset 0 0 0 1.5px rgba(68,121,245,.4)}.ab .b-soft:hover{background:var(--b);color:#fff}
+.ab .lnk{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--bl)}
+.ab a:focus-visible,.ab button:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.ab .grid-w{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:64px 64px}
+.ab .bg-navy{background:#0C1B2E!important}.ab .bg-wash{background:#F3F6FC!important}
+.ab .ic{object-fit:contain;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+/* approach cross */
+.ab .cross{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.ab .cross .q{padding:56px 64px 56px 0;display:grid;grid-template-columns:128px 1fr;gap:32px;align-items:start}
+.ab .cross .q:nth-child(even){padding:56px 0 56px 64px}
+.ab .cross .q img{width:128px;height:128px}
+.ab .cross .q:hover img{transform:translateY(-8px) rotate(-4deg)}
+.ab .cross .vl{position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:linear-gradient(180deg,transparent,rgba(68,121,245,.45) 15%,rgba(68,121,245,.45) 85%,transparent);transform-origin:top}
+.ab .cross .hl{position:absolute;top:50%;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,rgba(68,121,245,.45) 10%,rgba(68,121,245,.45) 90%,transparent);transform-origin:left}
+.ab .num .u{display:block;margin-top:12px;font-size:24px;letter-spacing:-.02em;min-height:30px}
+.ab .cross .hub{position:absolute;left:50%;top:50%;width:196px;height:72px;margin:-36px 0 0 -98px;border-radius:var(--r);background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px rgba(68,121,245,.45),0 0 0 12px #fff,0 0 0 13.5px rgba(68,121,245,.15)}
+/* stats */
+.ab .stats{display:grid;grid-template-columns:repeat(5,1fr)}
+.ab .st{position:relative;padding:0 24px}
+.ab .st+.st{box-shadow:inset 1px 0 0 rgba(12,27,46,.1)}
+.ab .st:first-child{padding-left:0}
+.ab .st img{width:88px;height:88px}
+.ab .st:hover img{transform:translateY(-6px) rotate(-4deg)}
+.ab .num{font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ab .base{position:relative;height:1.5px;background:rgba(12,27,46,.14)}
+.ab .base span{position:absolute;inset:0;background:var(--b);transform-origin:left;transform:scaleX(0)}
+.ab .tick{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--b)}
+/* credentials */
+.ab .cert{position:relative;overflow:hidden;display:grid;grid-template-columns:220px 260px 1fr;gap:48px;align-items:center;padding:48px 56px;border-radius:var(--r)}
+.ab .guil{position:absolute;inset:0;pointer-events:none;background-image:repeating-radial-gradient(circle at 92% 50%,rgba(68,121,245,.09) 0 1px,transparent 1px 14px),repeating-radial-gradient(circle at 8% 120%,rgba(68,121,245,.06) 0 1px,transparent 1px 18px)}
+.ab .cert .seal{position:relative;width:200px;height:200px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ab .cert .seal::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(68,121,245,.5);animation:spin 40s linear infinite}
+.ab .cert .seal img{width:150px;height:150px}
+.ab .cert:hover .seal img{transform:scale(1.06) rotate(-4deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ab .fld dt{font-size:14px;font-weight:500;opacity:.7}
+.ab .fld dd{font-size:18px;font-weight:600;margin-top:4px;line-height:1.35}
+.ab .fld div+div{margin-top:24px}
+.ab .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 35%)}
+/* outcomes */
+.ab .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.ab .oc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:20px;height:264px;padding:28px;border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--k);transition:box-shadow .3s}
+.ab .oc:hover{box-shadow:0 0 0 1.5px var(--b)}
+.ab .oc img{width:104px;height:104px}
+.ab .oc:hover img{transform:translateY(-6px) rotate(-4deg)}
+.ab .oc .arr{position:absolute;right:-16px;top:50%;width:16px;height:2px;background:var(--b)}
+.ab .drop{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;height:48px}
+.ab .drop span{justify-self:center;width:2px;height:100%;background:var(--b);transform-origin:top}
+.ab .tbar{position:relative;display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 32px;border-radius:var(--r);background:var(--b);color:#fff;overflow:hidden;transform-origin:left}
+.ab .tbar .pat{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,transparent 2px 22px);opacity:.6}
+/* products */
+.ab .spec{border-top:1px solid var(--k)}
+.ab .spec .hd,.ab .spec .row{display:grid;grid-template-columns:300px 1fr 1.25fr 220px;gap:40px;align-items:center}
+.ab .spec .hd{height:56px;border-bottom:1px solid var(--k);font-size:14px;font-weight:600;color:var(--m)}
+.ab .spec .row{min-height:176px;padding:24px 0;border-bottom:1px solid var(--k);transition:background-color .3s}
+.ab .spec .row:hover{background:linear-gradient(90deg,rgba(243,246,252,0),#F3F6FC 20%,#F3F6FC 80%,rgba(243,246,252,0))}
+.ab .spec .row img{width:96px;height:96px}
+.ab .spec .row:hover img{transform:translateY(-6px) rotate(-4deg)}
+/* roster */
+.ab .ros a{display:grid;grid-template-columns:88px 1fr 48px;align-items:center;gap:24px;height:112px;padding:0 24px 0 16px;border-radius:var(--r);background:#fff;box-shadow:0 0 0 1px var(--k);transition:box-shadow .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.ab .ros a+a{margin-top:12px}
+.ab .ros a:hover{box-shadow:0 0 0 1.5px var(--b);transform:translateX(8px)}
+.ab .ros img{width:80px;height:80px}
+.ab .ros a:hover img{transform:rotate(-4deg) scale(1.05)}
+.ab .ros .go{width:48px;height:48px;border-radius:var(--ri);display:flex;align-items:center;justify-content:center;background:var(--wash);color:var(--bl);font-size:18px;transition:background-color .2s,color .2s}
+.ab .ros a:hover .go{background:var(--b);color:#fff}
+/* spine + rig */
+.ab .spine{position:absolute;left:20px;width:88px;z-index:30;pointer-events:none;border-radius:44px;background:rgba(214,226,253,.34);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 10px 30px -10px rgba(12,27,46,.18)}
+.ab .spine::after{content:"";position:absolute;left:43px;top:30px;bottom:30px;width:2.5px;background:repeating-linear-gradient(180deg,rgba(68,121,245,.8) 0 14px,transparent 14px 32px)}
+.ab .ms{position:absolute;left:116px;z-index:29;pointer-events:none}
+.ab .stone{position:relative;width:30px;height:40px;border-radius:15px 15px 4px 4px;background:#fff;box-shadow:0 0 0 1px rgba(12,27,46,.14),0 6px 10px -4px rgba(12,27,46,.3);overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.ab .stone .cap{width:100%;height:15px;background:var(--b)}
+.ab .stone .no{flex:1;display:flex;align-items:center;font-size:11px;font-weight:700;color:var(--n)}
+.ab-rig{position:absolute;left:6px;top:0;z-index:40;width:116px;height:155px;pointer-events:none;will-change:transform}
+.ab-rig .turn{width:116px;height:155px;scale:.73;transform-origin:58px 77px;transition:transform .5s cubic-bezier(.22,1,.36,1);position:relative}
+.ab-rig.up .turn{transform:rotate(180deg)}
+.ab-rig .car{position:relative;z-index:2;width:116px;height:155px;filter:drop-shadow(0 10px 12px rgba(12,27,46,.35))}
+.ab-rig .beam{position:absolute;z-index:1;top:128px;width:52px;height:120px;background:linear-gradient(180deg,rgba(255,250,225,.95),rgba(190,215,255,.35) 55%,rgba(190,215,255,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(2px);opacity:.85}
+.ab-rig .tl{position:absolute;z-index:3;top:16px;width:20px;height:12px;border-radius:50%;background:radial-gradient(#FF3B3B,rgba(255,59,59,0) 70%);opacity:.45;transition:opacity .3s}
+.ab-rig.park .beam{animation:abk 1.2s steps(1,end) 2 forwards}.ab-rig.park .tl{opacity:1}
+@keyframes abk{0%{opacity:1}25%{opacity:.1}50%{opacity:1}75%{opacity:.1}100%{opacity:.9}}
+.ab-rig .tag{position:absolute;z-index:4;left:96px;top:58px;opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.ab-rig.park .tag{opacity:1;transform:none}
+@media(max-width:1199px){
+.ab .wrap{padding-left:44px;padding-right:44px}
+.ab header>div{display:grid;grid-template-areas:"logo cta" "nav nav";grid-template-columns:minmax(0,1fr) auto;height:auto;gap:12px 24px;padding:16px 44px}
+.ab header>div>a:first-child{grid-area:logo}
+.ab header nav{grid-area:nav;max-width:100%;overflow-x:auto;gap:20px;padding-bottom:4px;scrollbar-width:thin}
+.ab header>div>a[data-name="partner CTA button"]{grid-area:cta}
+.ab .cross .q{padding:40px 32px 40px 0;grid-template-columns:96px minmax(0,1fr);gap:20px}
+.ab .cross .q:nth-child(even){padding:40px 0 40px 32px}
+.ab .cross .q img{width:96px;height:96px}
+.ab .cert{grid-template-columns:160px 180px minmax(0,1fr);gap:24px;padding:32px}
+.ab .cert .seal{width:144px;height:144px}
+.ab .cert .seal img{width:112px;height:112px}
+.ab .spec .hd,.ab .spec .row{grid-template-columns:minmax(180px,1fr) minmax(0,1fr) minmax(0,1.25fr) 180px;gap:20px}
+.ab .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab .num{font-size:clamp(32px,4vw,40px)}
+.ab .base{display:none}
+.ab .ros{overflow:hidden}
+.ab .spine,.ab .ms,.ab .ab-rig{display:none}
+}
+@media(max-width:900px){
+.ab .wrap{padding-left:32px;padding-right:32px}
+.ab header>div{padding:16px 32px}
+.ab .hero{height:auto!important;min-height:100svh}
+.ab .hero>.wrap{height:auto!important;min-height:calc(100svh - 120px);padding-top:48px;padding-bottom:64px}
+.ab .t-h1{font-size:clamp(52px,7vw,72px)}
+.ab .t-h2{font-size:clamp(38px,5.2vw,54px)}
+.ab .wrap[class*="py-[128px]"]{padding-top:88px;padding-bottom:88px}
+.ab .wrap[class*="pt-[160px]"]{padding-top:112px;padding-bottom:88px}
+.ab .wrap.grid.grid-cols-12,.ab [data-name="section heading grid column"],.ab [data-name="section heading block"],.ab [data-name="section heading grid row"],.ab [data-name="final CTA body grid row"],.ab [data-name="footer main content grid"]{grid-template-columns:minmax(0,1fr)}
+.ab .wrap.grid.grid-cols-12>[class*="col-span-"],.ab [data-name="section heading grid column"]>[class*="col-span-"],.ab [data-name="section heading block"]>[class*="col-span-"],.ab [data-name="section heading grid row"]>[class*="col-span-"],.ab [data-name="final CTA body grid row"]>[class*="col-span-"],.ab [data-name="footer main content grid"]>[class*="col-span-"]{grid-column:1/-1}
+.ab .cross{grid-template-columns:minmax(0,1fr)}
+.ab .cross .q,.ab .cross .q:nth-child(even){grid-template-columns:88px minmax(0,1fr);gap:20px;padding:28px 0}
+.ab .cross .q img{width:88px;height:88px}
+.ab .cross .vl,.ab .cross .hl,.ab .cross .hub{display:none}
+.ab .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ab .st{padding:20px}
+.ab .st:first-child{padding-left:20px}
+.ab .cert{grid-template-columns:128px minmax(0,1fr);gap:20px;padding:28px}
+.ab .cert .seal{width:120px;height:120px}
+.ab .cert .seal img{width:92px;height:92px}
+.ab .cert>[data-name="credential content block"]{grid-column:1/-1}
+.ab .flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ab .oc{height:auto;min-height:220px;padding:22px}
+.ab .oc img{width:80px;height:80px}
+.ab .oc .arr,.ab .drop{display:none}
+.ab .tbar{height:auto;min-height:72px;padding:20px 24px;gap:12px}
+.ab .spec .hd{display:none}
+.ab .spec .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;padding:24px 0}
+.ab .spec .row>[data-name$="row icon and title container"]{grid-column:1/-1}
+.ab .spec .row img{width:72px;height:72px}
+.ab .ros a{grid-template-columns:64px minmax(0,1fr) 40px;gap:14px;min-height:96px;height:auto;padding:12px}
+.ab .ros img{width:60px;height:60px}
+.ab .ros .go{width:40px;height:40px}
+.ab [data-name="footer legal bar"]{align-items:flex-start;flex-direction:column;gap:20px}
+}
+@media(max-width:600px){
+.ab .wrap{padding-left:20px;padding-right:20px}
+.ab header>div{padding:14px 20px}
+.ab header nav{gap:18px;font-size:14px}
+.ab header>div>a:first-child img{width:148px!important;height:auto!important}
+.ab header>div>a[data-name="partner CTA button"]{height:42px!important;padding:0 12px!important;font-size:13px!important}
+.ab .hero>.wrap{min-height:calc(100svh - 120px);padding-top:36px;padding-bottom:48px}
+.ab .t-h1{font-size:clamp(38px,10vw,52px);line-height:1.08}
+.ab .t-h2{font-size:clamp(34px,8vw,42px);line-height:1.1}
+.ab .t-lead{font-size:20px}
+.ab .t-body{font-size:16px;line-height:1.65}
+.ab .wrap[class*="py-[128px]"]{padding-top:64px;padding-bottom:64px}
+.ab .wrap[class*="pt-[160px]"]{padding-top:88px;padding-bottom:64px}
+.ab .cross .q,.ab .cross .q:nth-child(even){grid-template-columns:64px minmax(0,1fr);gap:16px;padding:24px 0}
+.ab .cross .q img{width:64px;height:64px}
+.ab .num{font-size:clamp(32px,5vw,40px)}
+.ab .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ab .st{padding:16px 10px}
+.ab .st:first-child{padding-left:10px}
+.ab .st+.st{box-shadow:none}
+.ab .st:nth-child(even){border-left:1px solid rgba(12,27,46,.1)}
+.ab .st:nth-child(n+3){border-top:1px solid rgba(12,27,46,.1)}
+.ab .st img{width:64px;height:64px}
+.ab .num{font-size:clamp(24px,6.5vw,36px)}
+.ab .num .u{font-size:16px;min-height:0}
+.ab .base,.ab .base .tick{display:none}
+.ab .cert{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px}
+.ab .cert .seal{width:112px;height:112px}
+.ab .cert .seal img{width:84px;height:84px}
+.ab .cert>[data-name="credential content block"]{grid-column:auto}
+.ab .cert [data-name="credential card title"],.ab .cert [data-name="credential card title text"]{font-size:clamp(30px,8vw,40px)!important}
+.ab .cert .btn{white-space:normal;text-align:center}
+.ab .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ab .oc{min-height:190px;padding:18px}
+.ab .oc img{width:68px;height:68px}
+.ab .tbar{align-items:flex-start;flex-direction:column;padding:18px}
+.ab .spec .row{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 0}
+.ab .spec .row>[data-name$="row icon and title container"]{grid-column:auto}
+.ab .spec .row .btn{justify-self:stretch;width:100%;white-space:normal;text-align:center}
+.ab .ros a{grid-template-columns:52px minmax(0,1fr) 36px;gap:12px;min-height:80px;padding:10px}
+.ab .ros img{width:48px;height:48px}
+.ab .ros .go{width:36px;height:36px}
+.ab [data-name="final CTA action buttons container"]{flex-direction:column;align-items:stretch}
+.ab [data-name="final CTA action buttons container"] .btn,.ab [data-name="hero primary CTA button"],.ab [data-name="ecosystem explore action button"]{width:100%;white-space:normal;text-align:center}
+.ab [data-name="footer legal bar"]>[data-name="legal info left group container"],.ab [data-name="footer legal bar"]>[data-name="legal info right group container"]{flex-wrap:wrap;gap:12px 20px}
+.ab [data-name="footer email contact link with envelope icon"]{font-size:22px}
+.ab [data-name="newsletter email input container"] button{padding-left:14px;padding-right:14px}
+}
+@media(max-width:380px){
+.ab .wrap{padding-left:16px;padding-right:16px}
+.ab header>div{padding-right:16px;padding-left:16px}
+.ab header>div>a:first-child img{width:128px!important}
+.ab header>div>a[data-name="partner CTA button"]{font-size:12px!important}
+.ab .flow{grid-template-columns:minmax(0,1fr)}
+.ab .ros a .t-h3{font-size:22px;min-width:0;overflow-wrap:anywhere}
+}
+</style>
+<div class="ab relative overflow-hidden" data-kid="1" data-name="page layout container">
+<!-- 01 HERO -->
+<section aria-labelledby="wm-h1" class="hero relative h-[800px] overflow-hidden bg-navy text-white" data-kid="1-1" data-name="hero section">
+<img alt="Technicians inspecting an end-of-life sedan on a lift at an authorised dismantling facility" class="hero-img absolute inset-0 h-[115%] w-full object-cover" data-kid="1-1-1" data-name="hero background photograph" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/79aa994f897e4be7b4cf7b96f9874ddd.jpg" style="object-position:center 45%"/>
+<div aria-hidden="true" class="absolute inset-0" data-kid="1-1-2" data-name="hero darkening gradient overlay" style="background:linear-gradient(90deg,rgba(12,27,46,.95) 0%,rgba(12,27,46,.78) 48%,rgba(12,27,46,.2) 100%)"></div>
+<header class="relative z-[45] border-b border-white/15" data-kid="1-1-3" data-name="main navigation header">
+<div class="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-[160px] pr-16" data-kid="1-1-3-1" data-name="header inner bar wrapper">
+<a aria-label="MMCM home" data-kid="1-1-3-1-1" data-name="brand logo link" href="Homepage.html"><img alt="MMCM, Meta Materials Circular Markets" data-kid="1-1-3-1-1-1" data-name="MMCM brand logo image" decoding="async" loading="lazy" src="assets/why-mmcm/mmcm-logo.svg" style="width:178px;height:48px"/></a>
+<nav aria-label="Primary" class="flex items-center gap-9 text-[16px] font-medium text-white/85" data-kid="1-1-3-1-2" data-name="primary navigation menu"><a class="mmcm-home-nav" href="Homepage.html">Home</a><details class="mmcm-page-group mmcm-about-group mmcm-current"><summary>About MMCM</summary><div class="mmcm-page-menu"><a href="About%20Us.html">About MMCM</a><a href="Our%20Story.html">Our Story</a><a href="Vision%20%26%20Purpose.html">Vision & Purpose</a><a href="Leadership.html">Leadership</a><a href="Governance.html">Governance</a><a href="Why%20MMCM.html" aria-current="page">Why MMCM</a></div></details><details class="mmcm-page-group mmcm-build-group"><summary>What We Build</summary><div class="mmcm-page-menu"><a href="What%20We%20Build.html">What We Build</a><details class="mmcm-subgroup"><summary>Market Infrastructure</summary><div class="mmcm-submenu"><a href="Market%20Infrastructure.html">Market Infrastructure overview</a><a href="DigiELV.html">DigiELV</a><span class="mmcm-link-pending">Mottoflip</span><span class="mmcm-link-pending">EPR Marketplace</span><span class="mmcm-link-pending">CAFÉ</span><span class="mmcm-link-pending">Components</span></div></details><details class="mmcm-subgroup"><summary>Standards & Methodologies</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">Carbon Methodology</span><span class="mmcm-link-pending">E-waste Methodology</span><span class="mmcm-link-pending">Component Reuse Standards</span></div></details><details class="mmcm-subgroup"><summary>Digital Trust Infrastructure</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">AutoLoop</span><span class="mmcm-link-pending">ERP</span><span class="mmcm-link-pending">DMRV & Components</span></div></details><span class="mmcm-link-pending">ELV Carbon Projects</span></div></details><span class="mmcm-nav-pending">Ecosystem</span><details class="mmcm-page-group mmcm-insights-group"><summary>Insights</summary><div class="mmcm-page-menu"><span class="mmcm-link-pending">Insights</span><span class="mmcm-link-pending">Blogs</span><span class="mmcm-link-pending">Media & Announcements</span></div></details><span class="mmcm-nav-pending">Careers</span><span class="mmcm-nav-pending">Contact</span></nav>
+<a class="btn b-blue" data-kid="1-1-3-1-3" data-name="partner CTA button" href="/partner" style="height:48px;padding:0 22px;font-size:16px">Partner with MMCM <i class="ph-bold ph-arrow-up-right" data-kid="1-1-3-1-3-1" data-name="up-right arrow icon"></i></a>
+</div>
+</header>
+<div class="wrap relative flex h-[712px] flex-col justify-center pb-10" data-kid="1-1-4" data-name="hero content container">
+<nav aria-label="Breadcrumb" class="hc t-cap flex items-center gap-2 text-white/70" data-kid="1-1-4-1" data-name="breadcrumb navigation"><a class="hover:text-white" data-kid="1-1-4-1-1" data-name="breadcrumb home link" href="Homepage.html">Home</a><i class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-4-1-2" data-name="breadcrumb caret icon"></i><span class="text-white" data-kid="1-1-4-1-3" data-name="active breadcrumb label">Why MMCM</span></nav>
+<h1 class="hc t-h1 gt g-l mt-6 max-w-[900px] pb-2" data-kid="1-1-4-2" data-name="hero headline text" id="wm-h1">Why MMCM</h1>
+<p class="hc t-lead mt-6 max-w-[680px] text-white" data-kid="1-1-4-3" data-name="hero lead subheadline">Circularity Designed for the Real World</p>
+<p class="hc t-body mt-6 max-w-[640px] text-white/80" data-kid="1-1-4-4" data-name="hero description paragraph">MMCM brings together market infrastructure, digital systems, standards and on-ground automotive circularity expertise to help circular markets work at scale.</p>
+<div class="hc mt-10" data-kid="1-1-4-5" data-name="hero call-to-action button container"><a class="btn b-blue" data-kid="1-1-4-5-1" data-name="hero primary CTA button" href="What%20We%20Build.html">Explore What We Build <i class="ph-bold ph-arrow-right" data-kid="1-1-4-5-1-1" data-name="right arrow icon"></i></a></div>
+</div>
+</section>
+<!-- 02 APPROACH -->
+<section aria-labelledby="wm-h2" class="relative bg-white" data-kid="1-2" data-name="approach section">
+<div class="wrap py-[128px]" data-kid="1-2-1" data-name="approach section content wrapper">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-2-1-1" data-name="section heading grid column">
+<div class="col-span-7" data-kid="1-2-1-1-1" data-name="section heading block"><h2 class="rise t-h2 gt g-d" data-kid="1-2-1-1-1-1" data-name="section headline text" id="wm-h2">What Makes Our Approach Different</h2><p class="t-lead mt-6" data-kid="1-2-1-1-1-2" data-name="section lead subtitle">Connecting the physical and digital sides of circularity.</p></div>
+<p class="t-body col-span-5 pb-1 text-[var(--m)]" data-kid="1-2-1-1-2" data-name="section supporting description">Most circular-economy challenges move across physical recovery, data, compliance, markets and environmental value. MMCM works across these layers and builds the infrastructure that connects them.</p>
+</div>
+<div class="cross mt-16" data-kid="1-2-1-2" data-name="approach quadrant grid">
+<span aria-hidden="true" class="vl" data-kid="1-2-1-2-1" data-name="approach vertical divider line"></span><span aria-hidden="true" class="hl" data-kid="1-2-1-2-2" data-name="approach horizontal divider line"></span>
+<article class="q" data-kid="1-2-1-2-3" data-name="approach quadrant card"><img alt="" class="ic" data-kid="1-2-1-2-3-1" data-name="quadrant illustration icon" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/40a0eb6c3aa843ba9b1ea0385ad583ac.png"/><div data-kid="1-2-1-2-3-2" data-name="quadrant text content"><h3 class="t-h3" data-kid="1-2-1-2-3-2-1" data-name="quadrant card title">Physical + Digital</h3><p class="t-h4 mt-3 text-[var(--b)]" data-kid="1-2-1-2-3-2-2" data-name="quadrant card tagline">Built around the ground reality.</p><p class="t-body mt-3 text-[var(--m)]" data-kid="1-2-1-2-3-2-3" data-name="quadrant card description">We combine operational understanding of materials and vehicle recovery with digital systems that capture, structure and connect the data behind it.</p></div></article>
+<article class="q" data-kid="1-2-1-2-4" data-name="approach quadrant card"><img alt="" class="ic" data-kid="1-2-1-2-4-1" data-name="quadrant illustration icon" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/2fb65fb930ca4a9883c0e4e694cc98f4.png"/><div data-kid="1-2-1-2-4-2" data-name="quadrant text content wrapper"><h3 class="t-h3" data-kid="1-2-1-2-4-2-1" data-name="quadrant card title text">Evidence by Design</h3><p class="t-h4 mt-3 text-[var(--b)]" data-kid="1-2-1-2-4-2-2" data-name="quadrant card tagline text">Trust starts with the record.</p><p class="t-body mt-3 text-[var(--m)]" data-kid="1-2-1-2-4-2-3" data-name="quadrant card description text">We build traceability into the activity itself, so claims can be supported by evidence rather than reconstructed later.</p></div></article>
+<article class="q" data-kid="1-2-1-2-5" data-name="approach quadrant card"><img alt="" class="ic" data-kid="1-2-1-2-5-1" data-name="quadrant illustration icon" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/650fe42f5b8c42878d26e9a210806206.png"/><div data-kid="1-2-1-2-5-2" data-name="quadrant text content container"><h3 class="t-h3" data-kid="1-2-1-2-5-2-1" data-name="quadrant card title">Enabling, Not Competing</h3><p class="t-h4 mt-3 text-[var(--b)]" data-kid="1-2-1-2-5-2-2" data-name="quadrant card tagline">Infrastructure others can build on.</p><p class="t-body mt-3 text-[var(--m)]" data-kid="1-2-1-2-5-2-3" data-name="quadrant card description">MMCM creates common systems, standards and linkages while participants retain their own inventory, customers and commercial models.</p></div></article>
+<article class="q" data-kid="1-2-1-2-6" data-name="approach quadrant card"><img alt="" class="ic" data-kid="1-2-1-2-6-1" data-name="quadrant illustration icon" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/1e3c168e96994ee5a399cc45d321fc8e.png"/><div data-kid="1-2-1-2-6-2" data-name="quadrant text content container"><h3 class="t-h3" data-kid="1-2-1-2-6-2-1" data-name="quadrant card title">Multiple Value Pathways</h3><p class="t-h4 mt-3 text-[var(--b)]" data-kid="1-2-1-2-6-2-2" data-name="quadrant card tagline">More value from the same circular activity.</p><p class="t-body mt-3 text-[var(--m)]" data-kid="1-2-1-2-6-2-3" data-name="quadrant card description">The same underlying circular activity can support recovery value, Certificate of Deposit value, EPR participation, reusable components and carbon opportunities — with traceability connecting them.</p></div></article>
+<div aria-hidden="true" class="hub" data-kid="1-2-1-2-7" data-name="approach grid center hub badge"><img alt="" data-kid="1-2-1-2-7-1" data-name="hub badge logo icon" decoding="async" loading="lazy" src="assets/why-mmcm/mmcm-logo-navy.svg" style="width:148px;height:40px"/></div>
+</div>
+</div>
+</section>
+<!-- 03 PROVEN SCALE -->
+<section aria-labelledby="wm-h3" class="relative bg-wash" data-kid="1-3" data-name="proven scale section">
+<div class="wrap py-[128px]" data-kid="1-3-1" data-name="proven scale section content">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-3-1-1" data-name="section heading block">
+<div class="col-span-8" data-kid="1-3-1-1-1" data-name="section heading container"><h2 class="rise t-h2 gt g-d" data-kid="1-3-1-1-1-1" data-name="section heading text" id="wm-h3">Proven Scale. Real-World Participation.</h2><p class="t-lead mt-6" data-kid="1-3-1-1-1-2" data-name="section lead subtitle">Infrastructure matters when people actually use it.</p></div>
+</div>
+<div class="stats mt-20" data-kid="1-3-1-2" data-name="stats grid row container">
+<div class="st" data-kid="1-3-1-2-1" data-name="stat figure card"><img alt="" class="ic" data-kid="1-3-1-2-1-1" data-name="stat icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/d0328606b40447239d46074fe25a25ad.png"/><p class="num mt-8" data-kid="1-3-1-2-1-2" data-name="stat figure number display"><span class="cnt" data-dynamic="true" data-kid="1-3-1-2-1-2-1" data-loc="en-IN" data-name="stat animated count value" data-reason="number text counted up from 0 to 200000 by GSAP on scroll" data-to="200000">2,00,000</span>+<span class="u" data-kid="1-3-1-2-1-2-2" data-name="stat figure unit text"> </span></p></div>
+<div class="st" data-kid="1-3-1-2-2" data-name="stat figure card"><img alt="" class="ic" data-kid="1-3-1-2-2-1" data-name="stat icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/5ee9ac61fbf741579bb32503b5e0d75c.png"/><p class="num mt-8" data-kid="1-3-1-2-2-2" data-name="stat figure number display"><span class="cnt" data-dynamic="true" data-kid="1-3-1-2-2-2-1" data-name="stat animated count value" data-reason="number text counted up from 0 to 35 by GSAP on scroll" data-to="35">35</span><span class="u" data-kid="1-3-1-2-2-2-2" data-name="stat figure unit label">States</span></p></div>
+<div class="st" data-kid="1-3-1-2-3" data-name="stat figure card"><img alt="" class="ic" data-kid="1-3-1-2-3-1" data-name="stat icon image" decoding="async" loading="lazy" src="assets/why-mmcm/v6/rvsfs.png"/><p class="num mt-8" data-kid="1-3-1-2-3-2" data-name="stat figure number display"><span class="cnt" data-dynamic="true" data-kid="1-3-1-2-3-2-1" data-name="stat animated count value" data-reason="number text counted up from 0 to 110 by GSAP on scroll" data-to="110">110</span>+<span class="u" data-kid="1-3-1-2-3-2-2" data-name="stat figure unit label">RVSFs*</span></p></div>
+<div class="st" data-kid="1-3-1-2-4" data-name="stat figure card"><img alt="" class="ic" data-kid="1-3-1-2-4-1" data-name="stat icon image" decoding="async" loading="lazy" src="assets/why-mmcm/v6/dealers.png"/><p class="num mt-8" data-kid="1-3-1-2-4-2" data-name="stat figure number display"><span class="cnt" data-dynamic="true" data-kid="1-3-1-2-4-2-1" data-name="stat animated count value" data-reason="number text counted up from 0 to 280 by GSAP on scroll" data-to="280">280</span>+<span class="u" data-kid="1-3-1-2-4-2-2" data-name="stat figure unit label">Dealers*</span></p></div>
+<div class="st" data-kid="1-3-1-2-5" data-name="stat figure card"><img alt="" class="ic" data-kid="1-3-1-2-5-1" data-name="stat icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/125b69bc5c2846b6b762891a464901f5.png"/><p class="num mt-8" data-kid="1-3-1-2-5-2" data-name="stat figure number display"><span class="cnt" data-dynamic="true" data-kid="1-3-1-2-5-2-1" data-loc="en-US" data-name="stat animated count value" data-reason="number text counted up from 0 to 100000 by GSAP on scroll" data-to="100000">100,000</span>+<span class="u" data-kid="1-3-1-2-5-2-2" data-name="stat figure unit label">Vehicles*</span></p></div>
+</div>
+<div class="base mt-10" data-kid="1-3-1-3" data-name="stat baseline track bar"><span data-kid="1-3-1-3-1" data-name="stat baseline fill line animation"></span><i class="tick" data-kid="1-3-1-3-2" data-name="baseline tick marker dot" style="left:0"></i><i class="tick" data-kid="1-3-1-3-3" data-name="baseline tick marker dot" style="left:20%"></i><i class="tick" data-kid="1-3-1-3-4" data-name="baseline tick marker dot" style="left:40%"></i><i class="tick" data-kid="1-3-1-3-5" data-name="baseline tick marker dot" style="left:60%"></i><i class="tick" data-kid="1-3-1-3-6" data-name="baseline tick marker dot" style="left:80%"></i></div>
+<div class="stats mt-8" data-kid="1-3-1-4" data-name="stat label row">
+<p class="st t-h4 font-medium" data-kid="1-3-1-4-1" data-name="stat label for vehicles retired">DigiELV trades over the last two years</p>
+<p class="st t-h4 font-medium" data-kid="1-3-1-4-2" data-name="stat label for market participation">Market participation across India</p>
+<p class="st t-h4 font-medium" data-kid="1-3-1-4-3" data-name="stat label for ecosystem connection">Connected to MMCM’s wider ecosystem</p>
+<p class="st t-h4 font-medium" data-kid="1-3-1-4-4" data-name="stat label for retail ecosystem">Connected across the automotive retail ecosystem</p>
+<p class="st t-h4 font-medium" data-kid="1-3-1-4-5" data-name="stat label for traceability coverage">Under traceability coverage</p>
+</div>
+</div>
+</section>
+<!-- 04 CREDIBLE FOUNDATIONS -->
+<section aria-labelledby="wm-h4" class="relative bg-white" data-kid="1-4" data-name="credible foundations section">
+<div class="wrap py-[128px]" data-kid="1-4-1" data-name="credible foundations content wrapper">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-4-1-1" data-name="section heading grid row">
+<div class="col-span-7" data-kid="1-4-1-1-1" data-name="section heading block"><h2 class="rise t-h2 gt g-d" data-kid="1-4-1-1-1-1" data-name="section heading text" id="wm-h4">Built on Credible Foundations</h2><p class="t-lead mt-6" data-kid="1-4-1-1-1-2" data-name="section lead subtitle">Third-party recognition and infrastructure that can be checked.</p></div>
+<p class="t-body col-span-5 pb-1 text-[var(--m)]" data-kid="1-4-1-1-2" data-name="section supporting description">MMCM’s work is underpinned by regulatory authorisation, independently certified methodologies, and operational systems built to ensure traceability and verification.</p>
+</div>
+<div class="mt-16 space-y-6" data-kid="1-4-1-2" data-name="credentials card stack">
+<article class="cert bg-white" data-kid="1-4-1-2-1" data-name="MoRTH authorization credential card" style="box-shadow:0 0 0 1px rgba(68,121,245,.3)">
+<div aria-hidden="true" class="guil" data-kid="1-4-1-2-1-1" data-name="decorative guilloche background"></div>
+<div class="seal" data-kid="1-4-1-2-1-2" data-name="credential seal with border"><img alt="" class="ic relative" data-kid="1-4-1-2-1-2-1" data-name="MoRTH seal icon" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/fa6e60b8fab74217b2a90183f5ca7f37.png"/></div>
+<dl class="fld relative" data-kid="1-4-1-2-1-3" data-name="credential details list">
+<div data-kid="1-4-1-2-1-3-1" data-name="credential detail row wrapper"><dt data-kid="1-4-1-2-1-3-1-1" data-name="credential detail label">Authorised by</dt><dd data-kid="1-4-1-2-1-3-1-2" data-name="credential detail value">Ministry of Road Transport and Highways</dd></div>
+<div data-kid="1-4-1-2-1-3-2" data-name="credential detail row wrapper"><dt data-kid="1-4-1-2-1-3-2-1" data-name="credential detail label">Platform</dt><dd data-kid="1-4-1-2-1-3-2-2" data-name="credential detail value">DigiELV</dd></div>
+</dl>
+<div class="relative" data-kid="1-4-1-2-1-4" data-name="credential content block">
+<h3 class="t-h2" data-kid="1-4-1-2-1-4-1" data-name="credential card title" style="font-size:44px">MoRTH-Authorised</h3>
+<p class="t-h4 mt-3 text-[var(--b)]" data-kid="1-4-1-2-1-4-2" data-name="credential card tagline">Digital marketplace for Certificates of Deposit.</p>
+<p class="t-body mt-3 max-w-[560px] text-[var(--m)]" data-kid="1-4-1-2-1-4-3" data-name="credential card description">DigiELV is authorised by the Ministry of Road Transport and Highways for Certificate of Deposit transfers and utilisation.</p>
+<a class="btn b-soft mt-6" data-kid="1-4-1-2-1-4-4" data-name="credential explore button" href="DigiELV.html">Explore DigiELV <i class="ph-bold ph-arrow-right" data-kid="1-4-1-2-1-4-4-1" data-name="right arrow icon"></i></a>
+</div>
+</article>
+<article class="cert bg-navy text-white" data-kid="1-4-1-2-2" data-name="world-first carbon methodology card">
+<div aria-hidden="true" class="grid-w absolute inset-0" data-kid="1-4-1-2-2-1" data-name="decorative grid background"></div><div aria-hidden="true" class="sheen" data-kid="1-4-1-2-2-2" data-name="decorative sheen overlay"></div>
+<div class="seal" data-kid="1-4-1-2-2-3" data-name="credential seal with border container"><img alt="" class="ic relative" data-kid="1-4-1-2-2-3-1" data-name="cercarbono seal icon" decoding="async" loading="lazy" src="assets/why-mmcm/v6/carbon.png"/></div>
+<dl class="fld relative" data-kid="1-4-1-2-2-4" data-name="credential details list">
+<div data-kid="1-4-1-2-2-4-1" data-name="credential detail row wrapper"><dt data-kid="1-4-1-2-2-4-1-1" data-name="credential detail label">Methodology</dt><dd class="mono text-[#A9C2FB]" data-kid="1-4-1-2-2-4-1-2" data-name="credential detail value">CM-WM-ELV-01</dd></div>
+<div data-kid="1-4-1-2-2-4-2" data-name="credential detail row wrapper"><dt data-kid="1-4-1-2-2-4-2-1" data-name="credential detail label">Certified by</dt><dd data-kid="1-4-1-2-2-4-2-2" data-name="credential detail value">Cercarbono</dd></div>
+</dl>
+<div class="relative" data-kid="1-4-1-2-2-5" data-name="credential content block">
+<h3 class="t-h2 gt g-l" data-kid="1-4-1-2-2-5-1" data-name="credential card title text" style="font-size:44px">World’s First ELV Carbon Methodology</h3>
+<p class="t-body mt-4 max-w-[600px] text-white/80" data-kid="1-4-1-2-2-5-2" data-name="credential card description text">MMCM’s dMRV infrastructure executes CM-WM-ELV-01, described in MMCM’s source material as the world’s first Cercarbono-certified methodology for End-of-Life Vehicle material recovery.</p>
+<a class="btn b-white mt-6" data-kid="1-4-1-2-2-5-3" data-name="credential explore CTA button" href="/what-we-build/carbon-methodology" style="height:48px;padding:0 20px;font-size:16px">Explore Carbon Methodology <i class="ph-bold ph-arrow-right" data-kid="1-4-1-2-2-5-3-1" data-name="right arrow icon"></i></a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 05 ONE ACTIVITY -->
+<section aria-labelledby="wm-h5" class="relative bg-wash" data-kid="1-5" data-name="one activity section">
+<div class="wrap py-[128px]" data-kid="1-5-1" data-name="one activity section content">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-5-1-1" data-name="section heading grid row">
+<div class="col-span-7" data-kid="1-5-1-1-1" data-name="section heading block"><h2 class="rise t-h2 gt g-d" data-kid="1-5-1-1-1-1" data-name="section heading text" id="wm-h5">One Activity. Multiple Outcomes.</h2><p class="t-lead mt-6" data-kid="1-5-1-1-1-2" data-name="section lead subtitle">A common traceability layer connects the circular value chain.</p></div>
+<div class="col-span-5 pb-1" data-kid="1-5-1-1-2" data-name="section right column content"><p class="t-body text-[var(--m)]" data-kid="1-5-1-1-2-1" data-name="section supporting description text">A vehicle is retired once. From that activity can come verified material recovery, reusable components, compliance records and environmental outcomes. MMCM builds the infrastructure that keeps these outputs connected to the same underlying evidence.</p><a class="lnk mt-5" data-kid="1-5-1-1-2-2" data-name="section secondary link to digital trust infrastructure" href="/what-we-build/digital-trust-infrastructure">Explore Digital Trust Infrastructure <i class="ph-bold ph-arrow-right" data-kid="1-5-1-1-2-2-1" data-name="right arrow icon"></i></a></div>
+</div>
+<div class="fl mt-16" data-kid="1-5-1-2" data-name="outcomes flow diagram container">
+<div class="flow" data-kid="1-5-1-2-1" data-name="outcomes flow column grid">
+<div class="oc bg-navy text-white" data-kid="1-5-1-2-1-1" data-name="outcome pipeline card vehicle retired" style="box-shadow:none"><img alt="" class="ic" data-kid="1-5-1-2-1-1-1" data-name="outcome card icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/01073273e4c04db4b72b77ad86266c2e.png"/><p class="t-h4 mt-auto" data-kid="1-5-1-2-1-1-2" data-name="outcome card text label">Vehicle retired once</p><span aria-hidden="true" class="arr" data-kid="1-5-1-2-1-1-3" data-name="outcome card arrow indicator"></span></div>
+<div class="oc" data-kid="1-5-1-2-1-2" data-name="outcome pipeline card materials recovery"><img alt="" class="ic" data-kid="1-5-1-2-1-2-1" data-name="outcome card icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/412d194599a049b3bc77f851a2800745.png"/><p class="t-h4 mt-auto" data-kid="1-5-1-2-1-2-2" data-name="outcome card text label">Verified material recovery</p></div>
+<div class="oc" data-kid="1-5-1-2-1-3" data-name="outcome pipeline card reusable components"><img alt="" class="ic" data-kid="1-5-1-2-1-3-1" data-name="outcome card icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/dd04d93ccffd45eb9696288bd91ee966.png"/><p class="t-h4 mt-auto" data-kid="1-5-1-2-1-3-2" data-name="outcome card text label">Reusable components</p></div>
+<div class="oc" data-kid="1-5-1-2-1-4" data-name="outcome pipeline card compliance records"><img alt="" class="ic" data-kid="1-5-1-2-1-4-1" data-name="outcome card icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/fdeeffc6a79d4aa5a95f72cc8145f7df.png"/><p class="t-h4 mt-auto" data-kid="1-5-1-2-1-4-2" data-name="outcome card text label">Compliance records</p></div>
+<div class="oc" data-kid="1-5-1-2-1-5" data-name="outcome pipeline card environmental outcomes"><img alt="" class="ic" data-kid="1-5-1-2-1-5-1" data-name="outcome card icon image" decoding="async" loading="lazy" src="assets/why-mmcm/v6/env.png"/><p class="t-h4 mt-auto" data-kid="1-5-1-2-1-5-2" data-name="outcome card text label">Environmental outcomes</p></div>
+</div>
+<div aria-hidden="true" class="drop" data-kid="1-5-1-2-2" data-name="connector drop lines row container"><span data-kid="1-5-1-2-2-1" data-name="connector vertical drop line"></span><span data-kid="1-5-1-2-2-2" data-name="connector vertical drop line"></span><span data-kid="1-5-1-2-2-3" data-name="connector vertical drop line"></span><span data-kid="1-5-1-2-2-4" data-name="connector vertical drop line"></span><span data-kid="1-5-1-2-2-5" data-name="connector vertical drop line"></span></div>
+<div class="tbar" data-kid="1-5-1-2-3" data-name="common traceability layer banner"><div aria-hidden="true" class="pat" data-kid="1-5-1-2-3-1" data-name="decorative stripe pattern overlay"></div><p class="relative flex items-center gap-3 t-h4" data-kid="1-5-1-2-3-2" data-name="traceability banner headline with link icon"><i class="ph-bold ph-link-simple text-[22px]" data-kid="1-5-1-2-3-2-1" data-name="link icon in traceability banner"></i>Common traceability layer</p><p class="relative t-cap font-semibold text-white/90" data-kid="1-5-1-2-3-3" data-name="traceability banner sublabel">Same underlying evidence</p></div>
+</div>
+</div>
+</section>
+<!-- 07 PRODUCTS -->
+<section aria-labelledby="wm-h7" class="relative bg-white" data-kid="1-6" data-name="products section">
+<div class="wrap py-[128px]" data-kid="1-6-1" data-name="products section content">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-6-1-1" data-name="section heading grid row">
+<div class="col-span-8" data-kid="1-6-1-1-1" data-name="section heading block"><h2 class="rise t-h2 gt g-d" data-kid="1-6-1-1-1-1" data-name="section heading text" id="wm-h7">Build With MMCM</h2><p class="t-lead mt-6" data-kid="1-6-1-1-1-2" data-name="section lead subtitle">With MMCM, you can be a part of the circular economy more effectively.</p></div>
+</div>
+<div class="spec mt-16" data-kid="1-6-1-2" data-name="products specification table container">
+<div class="hd" data-kid="1-6-1-2-1" data-name="products table header row"><span data-kid="1-6-1-2-1-1" data-name="table column header product">Product</span><span data-kid="1-6-1-2-1-2" data-name="table column header purpose">Purpose</span><span data-kid="1-6-1-2-1-3" data-name="table column header scope">Scope</span><span data-kid="1-6-1-2-1-4" data-name="table column header action"></span></div>
+<div class="row" data-kid="1-6-1-2-2" data-name="AutoLoop product row"><div class="flex items-center gap-5" data-kid="1-6-1-2-2-1" data-name="AutoLoop row icon and title container"><img alt="" class="ic" data-kid="1-6-1-2-2-1-1" data-name="AutoLoop product icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/a55134d3513c4c739fcfd51bd571187f.png"/><h3 class="t-h3" data-kid="1-6-1-2-2-1-2" data-name="AutoLoop product title text">AutoLoop</h3></div><p class="t-h4 text-[var(--b)]" data-kid="1-6-1-2-2-2" data-name="AutoLoop product purpose description">Digital infrastructure for RVSF operations.</p><p class="t-sm text-[var(--m)]" data-kid="1-6-1-2-2-3" data-name="AutoLoop scope detail text">Supports authorised scrapping facilities across vehicle intake, dismantling, inventory, compliance and material recovery while creating structured operational records.</p><a class="btn b-soft justify-self-end" data-kid="1-6-1-2-2-4" data-name="AutoLoop explore button" href="/what-we-build/autoloop">Explore AutoLoop <i class="ph-bold ph-arrow-right" data-kid="1-6-1-2-2-4-1" data-name="right arrow icon"></i></a></div>
+<div class="row" data-kid="1-6-1-2-3" data-name="dMRV product row"><div class="flex items-center gap-5" data-kid="1-6-1-2-3-1" data-name="dMRV row icon and title container"><img alt="" class="ic" data-kid="1-6-1-2-3-1-1" data-name="dMRV product icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/cc558a83032a4ee4b788267a97cf28a5.png"/><h3 class="t-h3" data-kid="1-6-1-2-3-1-2" data-name="dMRV product title text">dMRV</h3></div><p class="t-h4 text-[var(--b)]" data-kid="1-6-1-2-3-2" data-name="dMRV product purpose description">Evidence, traceability and verification at source.</p><p class="t-sm text-[var(--m)]" data-kid="1-6-1-2-3-3" data-name="dMRV scope detail text">Connects activity at the dismantling facility with digital measurement, reporting and verification records that can support compliance and environmental claims.</p><a class="btn b-soft justify-self-end" data-kid="1-6-1-2-3-4" data-name="dMRV explore button" href="/what-we-build/dmrv">Explore dMRV <i class="ph-bold ph-arrow-right" data-kid="1-6-1-2-3-4-1" data-name="right arrow icon"></i></a></div>
+<div class="row" data-kid="1-6-1-2-4" data-name="Components product row"><div class="flex items-center gap-5" data-kid="1-6-1-2-4-1" data-name="Components row icon and title container"><img alt="" class="ic" data-kid="1-6-1-2-4-1-1" data-name="Components product icon image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/a368972f56fc4e4e94cc9a6adf14ece3.png"/><h3 class="t-h3" data-kid="1-6-1-2-4-1-2" data-name="Components product title text">Components</h3></div><p class="t-h4 text-[var(--b)]" data-kid="1-6-1-2-4-2" data-name="Components product purpose description">Traceability for reusable automotive components.</p><p class="t-sm text-[var(--m)]" data-kid="1-6-1-2-4-3" data-name="Components scope detail text">Connects recovered components with records that support component provenance, condition and reuse.</p><a class="btn b-soft justify-self-end" data-kid="1-6-1-2-4-4" data-name="Components explore button" href="/what-we-build/components">Explore Components <i class="ph-bold ph-arrow-right" data-kid="1-6-1-2-4-4-1" data-name="right arrow icon"></i></a></div>
+</div>
+</div>
+</section>
+<!-- 08 ECOSYSTEM -->
+<section aria-labelledby="wm-h8" class="relative bg-wash" data-kid="1-7" data-name="ecosystem section" id="ecosystem">
+<div class="wrap grid grid-cols-12 gap-12 py-[128px]" data-kid="1-7-1" data-name="ecosystem section content wrapper">
+<div class="col-span-5" data-kid="1-7-1-1" data-name="ecosystem section text block">
+<h2 class="rise t-h2 gt g-d" data-kid="1-7-1-1-1" data-name="ecosystem section heading text" id="wm-h8">Built Around the Ecosystem</h2>
+<p class="t-lead mt-6" data-kid="1-7-1-1-2" data-name="ecosystem section lead subtitle">Infrastructure works when every participant can use it.</p>
+<p class="t-body mt-6 text-[var(--m)]" data-kid="1-7-1-1-3" data-name="ecosystem section description text">MMCM’s systems are designed to connect OEMs, dealers, RVSFs, customers, government and other market participants without replacing the roles they already play.</p>
+<a class="btn b-blue mt-10" data-kid="1-7-1-1-4" data-name="ecosystem explore action button" href="Why%20MMCM.html#ecosystem">Explore Our Ecosystem <i class="ph-bold ph-arrow-right" data-kid="1-7-1-1-4-1" data-name="right arrow icon"></i></a>
+</div>
+<nav aria-label="Ecosystem participants" class="ros col-span-7" data-kid="1-7-1-2" data-name="ecosystem participant navigation list">
+<a data-kid="1-7-1-2-1" data-name="OEM participant link row" id="oems" href="Why%20MMCM.html#oems"><img alt="" class="ic" data-kid="1-7-1-2-1-1" data-name="OEM participant icon image" decoding="async" loading="lazy" src="assets/why-mmcm/v6/oems.png"/><span class="t-h3" data-kid="1-7-1-2-1-2" data-name="OEM participant name text">OEMs</span><span class="go" data-kid="1-7-1-2-1-3" data-name="OEM participant navigation arrow container"><i class="ph-bold ph-arrow-right" data-kid="1-7-1-2-1-3-1" data-name="right arrow navigation icon"></i></span></a>
+<a data-kid="1-7-1-2-2" data-name="Dealers participant link row" id="dealers" href="Why%20MMCM.html#dealers"><img alt="" class="ic" data-kid="1-7-1-2-2-1" data-name="Dealers participant icon image" decoding="async" loading="lazy" src="assets/why-mmcm/v6/dealers.png"/><span class="t-h3" data-kid="1-7-1-2-2-2" data-name="Dealers participant name text">Dealers</span><span class="go" data-kid="1-7-1-2-2-3" data-name="Dealers participant navigation arrow container"><i class="ph-bold ph-arrow-right" data-kid="1-7-1-2-2-3-1" data-name="right arrow navigation icon"></i></span></a>
+<a data-kid="1-7-1-2-3" data-name="RVSFs participant link row" id="rvsfs" href="Why%20MMCM.html#rvsfs"><img alt="" class="ic" data-kid="1-7-1-2-3-1" data-name="RVSFs participant icon image" decoding="async" loading="lazy" src="assets/why-mmcm/v6/rvsfs.png"/><span class="t-h3" data-kid="1-7-1-2-3-2" data-name="RVSFs participant name text">RVSFs</span><span class="go" data-kid="1-7-1-2-3-3" data-name="RVSFs participant navigation arrow container"><i class="ph-bold ph-arrow-right" data-kid="1-7-1-2-3-3-1" data-name="right arrow navigation icon"></i></span></a>
+<a data-kid="1-7-1-2-4" data-name="Customers participant link row" id="customers" href="Why%20MMCM.html#customers"><img alt="" class="ic" data-kid="1-7-1-2-4-1" data-name="Customers participant icon image" decoding="async" loading="lazy" src="assets/why-mmcm/v6/customers.png"/><span class="t-h3" data-kid="1-7-1-2-4-2" data-name="Customers participant name text">Customers</span><span class="go" data-kid="1-7-1-2-4-3" data-name="Customers participant navigation arrow container"><i class="ph-bold ph-arrow-right" data-kid="1-7-1-2-4-3-1" data-name="right arrow navigation icon"></i></span></a>
+<a data-kid="1-7-1-2-5" data-name="Government participant link row" id="government" href="Why%20MMCM.html#government"><img alt="" class="ic" data-kid="1-7-1-2-5-1" data-name="Government participant icon image" decoding="async" loading="lazy" src="assets/why-mmcm/v6/government.png"/><span class="t-h3" data-kid="1-7-1-2-5-2" data-name="Government participant name text">Government</span><span class="go" data-kid="1-7-1-2-5-3" data-name="Government participant navigation arrow container"><i class="ph-bold ph-arrow-right" data-kid="1-7-1-2-5-3-1" data-name="right arrow navigation icon"></i></span></a>
+</nav>
+</div>
+</section>
+<!-- 09 BUILD WITH MMCM + FOOTER -->
+<section aria-labelledby="wm-h9" class="relative overflow-hidden bg-navy text-white" data-kid="1-8" data-name="partner-with-MMCM call to action section with footer">
+<img alt="Workers loading sorted bales of recovered metal at a materials recovery yard at dusk" class="absolute inset-x-0 top-0 h-[640px] w-full object-cover" data-kid="1-8-1" data-name="footer background materials recovery image" decoding="async" loading="lazy" src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/c5ac9d29e15240ea96e939bd90b6908d.jpg" style="object-position:center 50%"/>
+<div aria-hidden="true" class="absolute inset-x-0 top-0 h-[640px]" data-kid="1-8-2" data-name="footer background gradient overlay" style="background:linear-gradient(180deg,rgba(12,27,46,.55) 0%,rgba(12,27,46,.72) 50%,#0C1B2E 100%)"></div>
+<div class="wrap relative pt-[160px] pb-[120px]" data-kid="1-8-3" data-name="call-to-action content wrapper">
+<h2 class="rise t-h1 gt g-l max-w-[900px] pb-2" data-kid="1-8-3-1" data-name="final CTA headline text" id="wm-h9">Build With MMCM</h2>
+<div class="mt-8 grid grid-cols-12 items-end gap-10" data-kid="1-8-3-2" data-name="final CTA body grid row">
+<div class="col-span-7" data-kid="1-8-3-2-1" data-name="final CTA body text block"><p class="t-lead text-white" data-kid="1-8-3-2-1-1" data-name="final CTA lead subtitle text">Circular markets need infrastructure that participants can trust and build on.</p><p class="t-body mt-6 text-white/80" data-kid="1-8-3-2-1-2" data-name="final CTA description body text">Whether you operate supply, demand, technology, compliance or market infrastructure, MMCM is building the systems that help the ecosystem work together more effectively.</p></div>
+<div class="col-span-5 flex justify-end gap-4" data-kid="1-8-3-2-2" data-name="final CTA action buttons container"><a class="btn b-blue" data-kid="1-8-3-2-2-1" data-name="final CTA partner with MMCM button" href="/partner">Partner with MMCM <i class="ph-bold ph-arrow-up-right" data-kid="1-8-3-2-2-1-1" data-name="up-right arrow icon in CTA button"></i></a><a class="btn b-line" data-kid="1-8-3-2-2-2" data-name="final CTA get in touch button" href="/contact">Get in Touch</a></div>
+</div>
+</div>
+<footer class="wrap relative w-full" data-kid="1-8-4" data-name="site footer">
+<div class="grid grid-cols-12 gap-10 border-t pb-12 pt-12" data-kid="1-8-4-1" data-name="footer main content grid" style="border-color:rgba(255,255,255,.12)">
+<div class="col-span-4" data-kid="1-8-4-1-1" data-name="footer brand column">
+<img alt="MMCM, Meta Materials Circular Markets" data-kid="1-8-4-1-1-1" data-name="footer brand logo image" decoding="async" loading="lazy" src="assets/why-mmcm/mmcm-logo.svg" style="width:200px;height:54px"/>
+<div class="mt-8 flex gap-3" data-kid="1-8-4-1-1-2" data-name="footer social media icons container">
+<a aria-label="LinkedIn" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-8-4-1-1-2-1" data-name="LinkedIn social media link button" href="https://www.linkedin.com/"><i class="ph-fill ph-linkedin-logo" data-kid="1-8-4-1-1-2-1-1" data-name="LinkedIn glyph icon"></i></a>
+<a aria-label="Facebook" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-8-4-1-1-2-2" data-name="Facebook social media link button" href="https://www.facebook.com/"><i class="ph-fill ph-facebook-logo" data-kid="1-8-4-1-1-2-2-1" data-name="Facebook glyph icon"></i></a>
+<a aria-label="Instagram" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-8-4-1-1-2-3" data-name="Instagram social media link button" href="https://www.instagram.com/"><i class="ph-fill ph-instagram-logo" data-kid="1-8-4-1-1-2-3-1" data-name="Instagram glyph icon"></i></a>
+<a aria-label="YouTube" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-8-4-1-1-2-4" data-name="YouTube social media link button" href="https://www.youtube.com/"><i class="ph-fill ph-youtube-logo" data-kid="1-8-4-1-1-2-4-1" data-name="YouTube glyph icon"></i></a>
+</div>
+</div>
+<nav aria-label="Footer" class="col-span-3" data-kid="1-8-4-1-2" data-name="footer navigation column">
+<p class="t-cap font-semibold" data-kid="1-8-4-1-2-1" data-name="footer navigation heading">Navigation</p>
+<div class="t-sm mt-4 grid grid-cols-2 gap-x-6 text-white/70" data-kid="1-8-4-1-2-2" data-name="footer navigation link list container">
+<a class="flex h-9 items-center hover:text-white" data-kid="1-8-4-1-2-2-1" data-name="footer nav link to About Us" href="About%20Us.html">About Us</a><a class="flex h-9 items-center hover:text-white" data-kid="1-8-4-1-2-2-2" data-name="footer nav link to What We Build" href="What%20We%20Build.html">What We Build</a><a class="flex h-9 items-center hover:text-white" data-kid="1-8-4-1-2-2-3" data-name="footer nav link to Ecosystem" href="Why%20MMCM.html#ecosystem">Ecosystem</a><a class="flex h-9 items-center text-white" data-kid="1-8-4-1-2-2-4" data-name="footer nav active link to Why MMCM" href="Why%20MMCM.html">Why MMCM</a><a class="flex h-9 items-center hover:text-white" data-kid="1-8-4-1-2-2-5" data-name="footer nav link to Insights" href="/insights">Insights</a><a class="flex h-9 items-center hover:text-white" data-kid="1-8-4-1-2-2-6" data-name="footer nav link to Careers" href="/careers">Careers</a><a class="flex h-9 items-center hover:text-white" data-kid="1-8-4-1-2-2-7" data-name="footer nav link to Contact" href="/contact">Contact</a>
+</div>
+</nav>
+<div class="col-span-5" data-kid="1-8-4-1-3" data-name="footer contact &amp; newsletter column">
+<p class="t-cap font-semibold" data-kid="1-8-4-1-3-1" data-name="footer contact heading">Contact and newsletter</p>
+<a class="mt-3 inline-flex items-center gap-3 text-[28px] font-semibold tracking-[-.02em] hover:text-[var(--b)]" data-kid="1-8-4-1-3-2" data-name="footer email contact link with envelope icon" href="mailto:info@mmcm.in"><i class="ph-bold ph-envelope-simple text-[24px] text-[var(--b)]" data-kid="1-8-4-1-3-2-1" data-name="envelope mail icon"></i>info@mmcm.in</a>
+<form class="mt-5" data-kid="1-8-4-1-3-3" data-name="newsletter signup form" onsubmit="return false">
+<label class="sr-only" data-kid="1-8-4-1-3-3-1" data-name="newsletter email address label (visually hidden)" for="wm-news">Email address</label>
+<div class="flex h-[56px] items-center gap-2 rounded-[var(--r)] p-1.5 focus-within:ring-2 focus-within:ring-[var(--b)]" data-kid="1-8-4-1-3-3-2" data-name="newsletter email input container" style="background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12)">
+<input class="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] text-white outline-none placeholder:text-white/55" data-kid="1-8-4-1-3-3-2-1" data-name="newsletter email input field" id="wm-news" placeholder="name@company.com" type="email"/>
+<button class="h-full rounded-[var(--ri)] bg-[var(--b)] px-6 text-[15px] font-semibold text-white hover:bg-[var(--bl)]" data-kid="1-8-4-1-3-3-2-2" data-name="newsletter subscribe button" type="submit">Subscribe</button>
+</div>
+</form>
+</div>
+</div>
+<div class="t-cap flex items-center justify-between border-t py-7 text-white/60" data-kid="1-8-4-2" data-name="footer legal bar" style="border-color:rgba(255,255,255,.12)">
+<div class="flex items-center gap-8" data-kid="1-8-4-2-1" data-name="legal info left group container"><p data-kid="1-8-4-2-1-1" data-name="copyright notice text">© 2026 Meta Materials Circular Markets</p><nav aria-label="Legal" class="flex gap-6" data-kid="1-8-4-2-1-2" data-name="legal links navigation container"><a class="hover:text-white" data-kid="1-8-4-2-1-2-1" data-name="legal link to privacy policy" href="/privacy">Privacy</a><a class="hover:text-white" data-kid="1-8-4-2-1-2-2" data-name="legal link to terms" href="/terms">Terms</a></nav></div>
+<div class="flex items-center gap-8" data-kid="1-8-4-2-2" data-name="legal info right group container"><p data-kid="1-8-4-2-2-1" data-name="site powered by agency credit text">Powered by <a class="font-semibold text-white hover:text-[var(--b)]" data-kid="1-8-4-2-2-1-1" data-name="site agency credit link" href="https://pulseplaydigital.com/">PulsePlay Digital</a></p>
+<a class="inline-flex h-10 items-center gap-2 rounded-[var(--ri)] px-4 text-white hover:bg-white/10" data-kid="1-8-4-2-2-2" data-name="back to top button link" href="#wm-h1" style="box-shadow:0 0 0 1px rgba(255,255,255,.25)">Back to top <i class="ph-bold ph-arrow-up" data-kid="1-8-4-2-2-2-1" data-name="up arrow-back-to-top icon"></i></a></div>
+</div>
+</footer>
+</section>
+<div aria-hidden="true" class="spine" data-kid="1-9" data-name="sticky section progress spine background"></div>
+<div aria-hidden="true" class="ab-rig" data-kid="1-10" data-name="sticky section rig indicator widget">
+<div class="tag inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#0C1B2E] px-3 text-white" data-kid="1-10-1" data-name="section rig indicator tag" style="box-shadow:0 6px 16px rgba(12,27,46,.25)"><span class="rig-num mono text-[11px] font-semibold text-[#4479F5]" data-dynamic="true" data-kid="1-10-1-1" data-name="section rig indicator section number" data-reason="number text reinitialized from section name array by scroll park script">01</span><span class="rig-name text-[13px] font-semibold" data-dynamic="true" data-kid="1-10-1-2" data-name="section rig indicator section name" data-reason="text reinitialized from section names array by scroll park script">Why MMCM</span></div>
+<div class="turn" data-kid="1-10-2" data-name="rig car turn container with light beams">
+<span class="beam" data-kid="1-10-2-1" data-name="rig left light beam element" style="left:4px"></span><span class="beam" data-kid="1-10-2-2" data-name="rig right light beam element" style="left:60px"></span>
+<img alt="" class="car" data-kid="1-10-2-3" data-name="rig 3D car illustration image" decoding="async" loading="lazy" src="assets/why-mmcm/car-3d.png"/>
+<span class="tl" data-kid="1-10-2-4" data-name="rig left tail light glow element" style="left:26px"></span><span class="tl" data-kid="1-10-2-5" data-name="rig right tail light glow element" style="left:70px"></span>
+</div>
+</div>
+</div>
+<script>
+(() => {
+  const root = document.querySelector('.ab');
+  const secs = [...root.querySelectorAll(':scope > section')];
+  const spine = root.querySelector('.spine'), rig = root.querySelector('.ab-rig');
+  const num = rig.querySelector('.rig-num'), nm = rig.querySelector('.rig-name');
+  const names = ['Why MMCM','Our Approach','Proven Scale','Credible Foundations','One Activity','Products','Ecosystem','Build With MMCM'];
+  const rel = el => el.getBoundingClientRect().top - root.getBoundingClientRect().top;
+  let top0, bot, ms = [];
+  const build = () => {
+    top0 = 120; bot = root.offsetHeight - 60;
+    spine.style.top = top0 + 'px'; spine.style.height = (bot - top0) + 'px';
+    ms.forEach(m => m.remove()); ms = [];
+    secs.forEach((s, i) => { if (i === 0) return; const m = document.createElement('div'); m.className = 'ms'; m.style.top = (rel(s) + 64) + 'px';
+      m.innerHTML = '<div class="stone"><span class="cap"></span><span class="no mono">' + String(i + 1).padStart(2, '0') + '</span></div>'; root.appendChild(m); ms.push(m); });
+  };
+  let y = 0;
+  const place = () => {
+    const v = scrollY + innerHeight * .5 - (root.getBoundingClientRect().top + scrollY);
+    y = Math.min(bot - 160, Math.max(top0 + 10, v - 77));
+    rig.style.transform = `translate(0, ${y}px)`;
+  };
+  const park = () => { const cy = y + 77; let i = secs.findIndex(s => cy >= rel(s) && cy < rel(s) + s.offsetHeight); if (i < 0) i = 0;
+    num.textContent = String(i + 1).padStart(2, '0'); nm.textContent = names[i]; rig.classList.add('park'); };
+  let last = scrollY, idle;
+  addEventListener('scroll', () => requestAnimationFrame(() => { place(); const d = scrollY - last; last = scrollY;
+    if (d) { rig.classList.remove('park'); rig.classList.toggle('up', d < 0); clearTimeout(idle); idle = setTimeout(park, 600); } }), { passive: true });
+  const init = () => { build(); place(); };
+  init(); addEventListener('load', init); addEventListener('resize', init); setTimeout(() => { init(); park(); }, 900);
+})();
+</script>
+<link data-kid="2" data-name="lenis smooth scroll stylesheet link" href="https://unpkg.com/lenis@1/dist/lenis.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger);</script>
+<script type="module">
+import Lenis from "https://esm.sh/lenis@1";
+const lenis = new Lenis({ duration: 1.15 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+const root = document.querySelector('.ab'), ease = 'power3.out', $ = s => root.querySelectorAll(s);
+const st = el => ({ trigger: el, start: 'top 85%' });
+gsap.from('.ab .hc', { y: 40, opacity: 0, duration: 1.1, ease, stagger: .1, delay: .2 });
+gsap.to('.ab .hero-img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.ab .hero', start: 'top top', end: 'bottom top', scrub: true } });
+$('.rise').forEach(h => gsap.from(h, { y: 50, opacity: 0, duration: 1.1, ease, scrollTrigger: st(h) }));
+/* cross */
+const cr = { trigger: '.ab .cross', start: 'top 75%' };
+gsap.from('.ab .cross .vl', { scaleY: 0, duration: 1.2, ease: 'power2.inOut', scrollTrigger: cr });
+gsap.from('.ab .cross .hl', { scaleX: 0, duration: 1.2, ease: 'power2.inOut', scrollTrigger: cr });
+gsap.from('.ab .cross .hub', { scale: 0, duration: .8, ease: 'back.out(1.6)', delay: .8, scrollTrigger: cr });
+gsap.from($('.cross .q'), { y: 40, opacity: 0, duration: 1, ease, stagger: .12, delay: .3, scrollTrigger: cr });
+/* stats */
+const sr = { trigger: '.ab .stats', start: 'top 80%' };
+gsap.from($('.st img'), { y: 30, opacity: 0, duration: .9, ease, stagger: .1, scrollTrigger: sr });
+gsap.to('.ab .base span', { scaleX: 1, duration: 1.6, ease: 'power2.inOut', scrollTrigger: sr });
+$('.cnt').forEach(c => { const to = +c.dataset.to, loc = c.dataset.loc || 'en-US', o = { v: 0 };
+  gsap.to(o, { v: to, duration: 1.8, ease: 'power2.out', scrollTrigger: sr, onUpdate: () => c.textContent = Math.round(o.v).toLocaleString(loc) }); });
+/* certs */
+$('.cert').forEach(c => gsap.from(c.children, { y: 40, opacity: 0, duration: 1, ease, stagger: .08, scrollTrigger: st(c) }));
+/* flow */
+const fr = { trigger: '.ab .fl', start: 'top 70%' };
+const tl = gsap.timeline({ scrollTrigger: fr });
+tl.from($('.oc'), { y: 40, opacity: 0, duration: .8, ease, stagger: .12 })
+  .from($('.drop span'), { scaleY: 0, duration: .5, ease: 'power2.out', stagger: .08 })
+  .from('.ab .tbar', { scaleX: 0, duration: .9, ease: 'power3.inOut' }, '-=.2');
+gsap.from($('.spec .row'), { y: 40, opacity: 0, duration: .9, ease, stagger: .12, scrollTrigger: st(root.querySelector('.spec')) });
+gsap.from($('.ros a'), { x: 60, opacity: 0, duration: .9, ease, stagger: .08, scrollTrigger: st(root.querySelector('.ros')) });
+</script></div>
+<style id="working-page-navigation">
+nav[aria-label="Primary"]{gap:clamp(12px,1.3vw,20px)!important}
+.mmcm-page-group{position:relative;display:block;flex:0 0 auto}
+.mmcm-page-group>summary,.mmcm-subgroup>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;white-space:nowrap;color:inherit}
+.mmcm-page-group>summary::-webkit-details-marker,.mmcm-subgroup>summary::-webkit-details-marker{display:none}
+.mmcm-page-group>summary::after,.mmcm-subgroup>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;flex:0 0 auto}
+.mmcm-page-group[open]>summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.mmcm-subgroup>summary::after{transform:rotate(-45deg)}
+.mmcm-subgroup[open]>summary::after{transform:rotate(45deg)}
+.mmcm-page-group.mmcm-current>summary{box-shadow:inset 0 -2px 0 #4479F5;padding-bottom:6px}
+.mmcm-page-menu,.mmcm-submenu{position:absolute;top:calc(100% + 10px);left:0;z-index:100;display:none;min-width:248px;max-height:min(70vh,560px);overflow-y:auto;padding:8px;border:1px solid rgba(12,27,46,.1);border-radius:12px;background:#fff;color:#0C1B2E;box-shadow:0 14px 36px rgba(12,27,46,.18)}
+.mmcm-build-group>.mmcm-page-menu{right:0;left:auto;min-width:280px}
+.mmcm-page-group[open]>.mmcm-page-menu,.mmcm-subgroup[open]>.mmcm-submenu{display:grid;gap:2px}
+.mmcm-page-menu a,.mmcm-submenu a{display:block;padding:10px 12px;border-radius:8px;color:#0C1B2E;text-decoration:none;white-space:nowrap;font-size:14px;line-height:1.35}
+.mmcm-page-menu a:hover,.mmcm-page-menu a:focus-visible,.mmcm-page-menu a[aria-current="page"],.mmcm-submenu a:hover,.mmcm-submenu a:focus-visible{background:#F3F6FC;color:#2F5FD0}
+.mmcm-subgroup{position:relative;display:block}
+.mmcm-subgroup>summary{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;color:#0C1B2E;font-size:14px;line-height:1.35}
+.mmcm-subgroup>summary:hover,.mmcm-subgroup[open]>summary{background:#F3F6FC;color:#2F5FD0}
+.mmcm-submenu{top:-8px;left:calc(100% + 6px);min-width:230px}
+.mmcm-link-pending{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;color:rgba(12,27,46,.6);font-size:14px;line-height:1.35}
+.mmcm-nav-pending{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.55);font:inherit;white-space:nowrap}
+.mmcm-home-nav{color:inherit;text-decoration:none;white-space:nowrap}
+.mmcm-page-group>summary:focus-visible,.mmcm-subgroup>summary:focus-visible,.mmcm-home-nav:focus-visible{outline:2px solid #4479F5;outline-offset:4px}
+.v6 .mobile-menu nav .mmcm-page-group{width:100%}
+.v6 .mobile-menu nav .mmcm-page-group>summary,.v6 .mobile-menu nav .mmcm-subgroup>summary{display:flex;min-height:2.75rem;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav .mmcm-page-menu,.v6 .mobile-menu nav .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 .4rem;padding:4px;border:0;border-radius:.5rem;box-shadow:none}
+.v6 .mobile-menu nav .mmcm-subgroup{width:100%}
+.v6 .mobile-menu nav .mmcm-link-pending{padding:.5rem .75rem}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group{width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group>summary,.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup>summary{display:flex;width:100%;padding:12px 0;color:#fff}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-menu,.ab [data-name="primary navigation menu"].is-open .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 8px;padding:4px;border:0;border-radius:8px;box-shadow:none}
+.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup{width:100%}
+.ab [data-name="primary navigation menu"].is-open .mmcm-link-pending{color:rgba(255,255,255,.68)}
+@media(max-width:900px){.mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 6px 12px;box-shadow:none}.mmcm-subgroup>summary{white-space:normal}.mmcm-page-menu,.mmcm-submenu{min-width:min(280px,calc(100vw - 32px))}}
+@media(max-width:600px){.mmcm-build-group>.mmcm-page-menu{right:auto;left:0;min-width:min(280px,calc(100vw - 140px))}.mmcm-page-menu a,.mmcm-submenu a,.mmcm-link-pending{white-space:normal}}
+
+@media(min-width:960px) and (max-width:1199px){
+.v6 header .desktop-nav,.v6 header .desktop-cta{display:none!important}
+.v6 .mobile-menu{position:relative;display:block}
+.v6 header>div>a:first-child img{width:8.75rem!important;height:auto!important}
+.v6 .mobile-menu summary{display:flex;width:2.75rem;height:2.75rem;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:var(--ri);color:#fff;cursor:pointer;list-style:none}
+.v6 .mobile-menu summary::-webkit-details-marker{display:none}
+.v6 .mobile-menu summary i{font-size:1.5rem}
+.v6 .mobile-menu nav{position:absolute;top:calc(100% + .5rem);right:0;z-index:55;display:flex;width:min(17rem,calc(100vw - 2rem));max-height:70vh;flex-direction:column;gap:.25rem;overflow-y:auto;padding:.75rem;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);background:#0C1B2E;box-shadow:0 1rem 2rem rgba(0,0,0,.28)}
+.v6 .mobile-menu nav a{display:flex;min-height:2.75rem;align-items:center;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.v6 .mobile-menu nav .mobile-partner-link{justify-content:center;margin-top:.25rem;background:var(--b);color:#fff;font-weight:600}
+}
+</style>
+<link rel="stylesheet" href="navigation.css">
+<script src="navigation.js" defer></script>
+</body></html>

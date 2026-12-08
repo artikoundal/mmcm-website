@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="kombai-design-canvas" content="true">
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, sans-serif;
+    }
+
+    #root {
+      display: contents;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap');
+      @import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css');
+      @import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css');
+
+      .ab {
+        --b: #4479F5;
+        --bl: #2F5FD0;
+        --wash: #F3F6FC;
+        --n: #0C1B2E;
+        --m: rgba(12, 27, 46, .7);
+        --k: rgba(12, 27, 46, .1);
+        --r: 16px;
+        --ri: 12px;
+        font-family: Inter, sans-serif;
+        background: #fff;
+        color: var(--n)
+      }
+
+      .ab .mono {
+        font-family: 'Source Code Pro', monospace;
+        font-variant-numeric: tabular-nums
+      }
+
+      .ab .t-h1 {
+        font-size: 84px;
+        font-weight: 600;
+        letter-spacing: -.035em;
+        line-height: 1.03
+      }
+
+      .ab .t-h2 {
+        font-size: 64px;
+        font-weight: 600;
+        letter-spacing: -.035em;
+        line-height: 1.05;
+        padding-bottom: 6px
+      }
+
+      .ab .t-lead {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 1.35
+      }
+
+      .ab .t-body {
+        font-size: 18px;
+        line-height: 1.7
+      }
+
+      .ab .t-h3 {
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: -.025em;
+        line-height: 1.12
+      }
+
+      .ab .t-h4 {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -.015em;
+        line-height: 1.3
+      }
+
+      .ab .t-sm {
+        font-size: 16px;
+        line-height: 1.55
+      }
+
+      .ab .t-cap {
+        font-size: 15px;
+        line-height: 1.5
+      }
+
+      .ab .gt {
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent
+      }
+
+      .ab .g-d {
+        background-image: linear-gradient(100deg, #0C1B2E 6.17%, #1E3F8F 54.38%, #4479F5 93.83%)
+      }
+
+      .ab .g-l {
+        background-image: linear-gradient(100deg, #FFFFFF 6.17%, #FFFFFF 45.62%, #A9C2FB 93.83%)
+      }
+
+      .ab .wrap {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding-left: 160px;
+        padding-right: 64px
+      }
+
+      .ab .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        height: 56px;
+        padding: 0 28px;
+        border-radius: var(--r);
+        font-size: 17px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color .2s, color .2s
+      }
+
+      .ab .btn i {
+        transition: transform .2s
+      }
+
+      .ab .btn:hover i {
+        transform: translateX(4px)
+      }
+
+      .ab .b-blue {
+        background: var(--b);
+        color: #fff;
+        box-shadow: 0 10px 24px -10px rgba(68, 121, 245, .7)
+      }
+
+      .ab .b-blue:hover {
+        background: var(--bl)
+      }
+
+      .ab .b-line {
+        color: #fff;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45)
+      }
+
+      .ab .b-line:hover {
+        background: rgba(255, 255, 255, .1)
+      }
+
+      .ab a:focus-visible,
+      .ab button:focus-visible {
+        outline: 2px solid var(--b);
+        outline-offset: 3px
+      }
+
+      .ab .bg-navy {
+        background: #0C1B2E !important
+      }
+
+      .ab .bg-wash {
+        background: #F3F6FC !important
+      }
+
+      /* claim strip */
+      .ab .claim {
+        display: inline-flex;
+        align-items: stretch;
+        border-radius: var(--r);
+        background: rgba(12, 27, 46, .55);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2)
+      }
+
+      .ab .claim>div {
+        padding: 14px 24px
+      }
+
+      .ab .claim>div+div {
+        border-left: 1px solid rgba(255, 255, 255, .16)
+      }
+
+      .ab .claim dt {
+        font-size: 13px;
+        color: rgba(255, 255, 255, .7)
+      }
+
+      .ab .claim dd {
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 2px
+      }
+
+      /* plate */
+      .ab .plate {
+        position: relative;
+        border-radius: var(--r);
+        background: #fff;
+        box-shadow: 0 0 0 1px var(--k);
+        overflow: hidden
+      }
+
+      .ab .perf {
+        background-image: radial-gradient(circle, rgba(68, 121, 245, .45) 1.6px, transparent 2px);
+        background-size: 14px 14px;
+        background-position: center
+      }
+
+      .ab .ledger>div {
+        padding: 28px 32px
+      }
+
+      .ab .ledger>div+div {
+        border-left: 1px solid var(--k)
+      }
+
+      /* ruler */
+      .ab .ruler {
+        position: relative;
+        height: 56px
+      }
+
+      .ab .tk {
+        position: absolute;
+        bottom: 20px;
+        width: 1px;
+        background: rgba(12, 27, 46, .25)
+      }
+
+      /* schematic */
+      .ab .node {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 340px;
+        min-height: 88px;
+        padding: 16px 20px;
+        border-radius: var(--r);
+        background: #fff;
+        box-shadow: 0 0 0 1px var(--k);
+        transition: box-shadow .3s, transform .3s
+      }
+
+      .ab .node:hover {
+        box-shadow: 0 0 0 1.5px rgba(68, 121, 245, .6), 0 16px 30px -20px rgba(12, 27, 46, .3);
+        transform: translateY(-2px)
+      }
+
+      .ab .node .ic {
+        flex: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: var(--ri);
+        background: #EAF0FE;
+        color: var(--bl);
+        font-size: 24px
+      }
+
+      .ab .wire {
+        fill: none;
+        stroke: #4479F5;
+        stroke-width: 1.5
+      }
+
+      /* building */
+      .ab .floor {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 72px;
+        padding: 0 24px;
+        border-top: 1px solid rgba(255, 255, 255, .16);
+        transition: background-color .2s
+      }
+
+      .ab .floor:hover {
+        background: rgba(68, 121, 245, .16)
+      }
+
+      .ab .floor i {
+        font-size: 22px;
+        color: #8FB0FA
+      }
+
+      /* spine + rig */
+      .ab .spine {
+        position: absolute;
+        left: 20px;
+        width: 88px;
+        z-index: 30;
+        pointer-events: none;
+        border-radius: 44px;
+        background: rgba(214, 226, 253, .34);
+        backdrop-filter: blur(14px) saturate(1.6);
+        -webkit-backdrop-filter: blur(14px) saturate(1.6);
+        box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .85), 0 10px 30px -10px rgba(12, 27, 46, .18)
+      }
+
+      .ab .spine::after {
+        content: "";
+        position: absolute;
+        left: 43px;
+        top: 30px;
+        bottom: 30px;
+        width: 2.5px;
+        background: repeating-linear-gradient(180deg, rgba(68, 121, 245, .8) 0 14px, transparent 14px 32px)
+      }
+
+      .ab .ms {
+        position: absolute;
+        left: 116px;
+        z-index: 29;
+        pointer-events: none
+      }
+
+      .ab .stone {
+        position: relative;
+        width: 30px;
+        height: 40px;
+        border-radius: 15px 15px 4px 4px;
+        background: #fff;
+        box-shadow: 0 0 0 1px rgba(12, 27, 46, .14), 0 6px 10px -4px rgba(12, 27, 46, .3);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center
+      }
+
+      .ab .stone .cap {
+        width: 100%;
+        height: 15px;
+        background: var(--b)
+      }
+
+      .ab .stone .no {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--n)
+      }
+
+      .ab-rig {
+        position: absolute;
+        left: 6px;
+        top: 0;
+        z-index: 40;
+        width: 116px;
+        height: 155px;
+        pointer-events: none;
+        will-change: transform
+      }
+
+      .ab-rig .turn {
+        width: 116px;
+        height: 155px;
+        scale: .73;
+        transform-origin: 58px 77px;
+        transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+        position: relative
+      }
+
+      .ab-rig.up .turn {
+        transform: rotate(180deg)
+      }
+
+      .ab-rig .car {
+        position: relative;
+        z-index: 2;
+        width: 116px;
+        height: 155px;
+        filter: drop-shadow(0 10px 12px rgba(12, 27, 46, .35))
+      }
+
+      .ab-rig .beam {
+        position: absolute;
+        z-index: 1;
+        top: 128px;
+        width: 52px;
+        height: 120px;
+        background: linear-gradient(180deg, rgba(255, 250, 225, .95), rgba(190, 215, 255, .35) 55%, rgba(190, 215, 255, 0));
+        clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+        filter: blur(2px);
+        opacity: .85
+      }
+
+      .ab-rig .tl {
+        position: absolute;
+        z-index: 3;
+        top: 16px;
+        width: 20px;
+        height: 12px;
+        border-radius: 50%;
+        background: radial-gradient(#FF3B3B, rgba(255, 59, 59, 0) 70%);
+        opacity: .45;
+        transition: opacity .3s
+      }
+
+      .ab-rig.park .beam {
+        animation: abk 1.2s steps(1, end) 2 forwards
+      }
+
+      .ab-rig.park .tl {
+        opacity: 1
+      }
+
+      @keyframes abk {
+        0% {
+          opacity: 1
+        }
+
+        25% {
+          opacity: .1
+        }
+
+        50% {
+          opacity: 1
+        }
+
+        75% {
+          opacity: .1
+        }
+
+        100% {
+          opacity: .9
+        }
+      }
+
+      .ab-rig .tag {
+        position: absolute;
+        z-index: 4;
+        left: 96px;
+        top: 58px;
+        opacity: 0;
+        transform: translateX(-6px);
+        transition: opacity .3s, transform .3s;
+        white-space: nowrap
+      }
+
+      .ab-rig.park .tag {
+        opacity: 1;
+        transform: none
+      }
+
+      @media (max-width: 1199px) {
+        .ab .wrap {
+          padding-left: 44px;
+          padding-right: 44px
+        }
+
+        .ab header>div {
+          padding-left: 44px;
+          padding-right: 44px
+        }
+
+        .ab header nav {
+          gap: 20px
+        }
+
+        .ab [data-name="ISMS layered diagram SVG"] {
+          width: 100%;
+          max-width: 560px;
+          height: auto
+        }
+
+        .ab .schem {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+          height: auto !important
+        }
+
+        .ab .schem>svg {
+          display: none
+        }
+
+        .ab .schem>[data-name="central ISMS node"] {
+          position: relative;
+          inset: auto;
+          grid-column: 1 / -1;
+          width: auto;
+          height: auto;
+          min-height: 210px;
+          margin-bottom: 4px
+        }
+
+        .ab .schem>.node {
+          position: relative;
+          inset: auto;
+          width: auto;
+          min-width: 0
+        }
+
+        .ab [data-name="organisation diagram container"] {
+          width: 100%;
+          max-width: 500px
+        }
+
+        .ab .spine,
+        .ab .ms,
+        .ab .ab-rig {
+          display: none
+        }
+      }
+
+      @media (max-width: 900px) {
+        .ab .wrap {
+          padding-left: 32px;
+          padding-right: 32px
+        }
+
+        .ab header>div {
+          display: grid;
+          grid-template-areas: "logo cta" "nav nav";
+          grid-template-columns: minmax(0, 1fr) auto;
+          height: auto;
+          gap: 12px 24px;
+          padding: 16px 32px
+        }
+
+        .ab header>div>a:first-child {
+          grid-area: logo
+        }
+
+        .ab header nav {
+          grid-area: nav;
+          max-width: 100%;
+          overflow-x: auto;
+          padding-bottom: 4px;
+          scrollbar-width: thin
+        }
+
+        .ab header>div>a[data-name="call-to-action partner button"] {
+          grid-area: cta
+        }
+
+        .ab .hero {
+          height: auto !important;
+          min-height: 100svh
+        }
+
+        .ab .hero>.wrap {
+          height: auto !important;
+          min-height: calc(100svh - 120px);
+          padding-top: 48px;
+          padding-bottom: 64px
+        }
+
+        .ab .t-h1 {
+          font-size: clamp(52px, 7vw, 72px)
+        }
+
+        .ab .t-h2 {
+          font-size: clamp(38px, 5.2vw, 54px)
+        }
+
+        .ab .wrap[class*="py-[128px]"] {
+          padding-top: 88px;
+          padding-bottom: 88px
+        }
+
+        .ab .wrap[class*="pt-[160px]"] {
+          padding-top: 112px;
+          padding-bottom: 88px
+        }
+
+        .ab .wrap.grid.grid-cols-12 {
+          grid-template-columns: minmax(0, 1fr)
+        }
+
+        .ab .wrap.grid.grid-cols-12>[class*="col-span-"] {
+          grid-column: 1 / -1
+        }
+
+        .ab [data-name="ISO section header grid"] {
+          grid-template-columns: minmax(0, 1fr)
+        }
+
+        .ab [data-name="ISO section header grid"]>[class*="col-span-"] {
+          grid-column: 1 / -1
+        }
+
+        .ab [data-name="closing content grid"],
+        .ab [data-name="footer top grid"] {
+          grid-template-columns: minmax(0, 1fr)
+        }
+
+        .ab [data-name="closing content grid"]>[class*="col-span-"],
+        .ab [data-name="footer top grid"]>[class*="col-span-"] {
+          grid-column: 1 / -1
+        }
+
+        .ab [data-name="certificate plate grid"] {
+          grid-template-columns: minmax(0, 1fr)
+        }
+
+        .ab [data-name="certificate image panel"] {
+          border-right: 0;
+          border-bottom: 1px solid var(--k)
+        }
+
+        .ab .ledger {
+          grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .ab .claim {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          width: 100%
+        }
+
+        .ab .claim>div {
+          padding: 14px 18px
+        }
+
+        .ab .claim>div+div {
+          border-left: 0
+        }
+
+        .ab .claim>div:nth-child(even) {
+          border-left: 1px solid rgba(255, 255, 255, .16)
+        }
+
+        .ab .claim>div:nth-child(n+3) {
+          border-top: 1px solid rgba(255, 255, 255, .16)
+        }
+
+        .ab [data-name="footer bottom bar"] {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 20px
+        }
+      }
+
+      @media (max-width: 600px) {
+        .ab .wrap {
+          padding-left: 20px;
+          padding-right: 20px
+        }
+
+        .ab header>div {
+          padding: 14px 20px
+        }
+
+        .ab header nav {
+          gap: 18px;
+          font-size: 14px
+        }
+
+        .ab header>div>a:first-child img {
+          width: 148px !important;
+          height: auto !important
+        }
+
+        .ab header>div>a[data-name="call-to-action partner button"] {
+          height: 42px !important;
+          padding: 0 12px !important;
+          font-size: 13px !important
+        }
+
+        .ab .hero>.wrap {
+          min-height: calc(100svh - 120px);
+          padding-top: 36px;
+          padding-bottom: 48px
+        }
+
+        .ab .t-h1 {
+          font-size: clamp(38px, 10vw, 52px);
+          line-height: 1.08
+        }
+
+        .ab .t-h2 {
+          font-size: clamp(34px, 8vw, 42px);
+          line-height: 1.1
+        }
+
+        .ab .t-lead {
+          font-size: 20px
+        }
+
+        .ab .t-body {
+          font-size: 16px;
+          line-height: 1.65
+        }
+
+        .ab .wrap[class*="py-[128px]"] {
+          padding-top: 64px;
+          padding-bottom: 64px
+        }
+
+        .ab .wrap[class*="pt-[160px]"] {
+          padding-top: 88px;
+          padding-bottom: 64px
+        }
+
+        .ab .ledger {
+          grid-template-columns: minmax(0, 1fr)
+        }
+
+        .ab .ledger>div {
+          padding: 22px 20px
+        }
+
+        .ab .ledger>div+div {
+          border-top: 1px solid var(--k);
+          border-left: 0
+        }
+
+        .ab [data-name="certificate validity timeline row"] {
+          padding: 20px
+        }
+
+        .ab .schem {
+          grid-template-columns: minmax(0, 1fr)
+        }
+
+        .ab .schem>[data-name="central ISMS node"] {
+          grid-column: auto
+        }
+
+        .ab .claim>div {
+          padding: 12px
+        }
+
+        .ab [data-name="SoA document callout card"] {
+          align-items: flex-start
+        }
+
+        .ab [data-name="SoA metadata list"] {
+          flex-wrap: wrap;
+          gap: 16px 24px
+        }
+
+        .ab [data-name="closing action buttons row"] {
+          flex-direction: column;
+          align-items: stretch
+        }
+
+        .ab [data-name="closing action buttons row"] .btn,
+        .ab [data-name="call-to-action explore button"] {
+          width: 100%;
+          white-space: normal;
+          text-align: center
+        }
+
+        .ab [data-name="footer bottom bar"]>[data-name="footer legal info row"],
+        .ab [data-name="footer bottom bar"]>[data-name="footer credits row"] {
+          flex-wrap: wrap;
+          gap: 12px 20px
+        }
+
+        .ab [data-name="email contact link"] {
+          font-size: 22px
+        }
+
+        .ab [data-name="newsletter input group"] button {
+          padding-left: 14px;
+          padding-right: 14px
+        }
+      }
+
+      @media (max-width: 380px) {
+        .ab .wrap {
+          padding-left: 16px;
+          padding-right: 16px
+        }
+
+        .ab header>div {
+          padding-right: 16px;
+          padding-left: 16px
+        }
+
+        .ab header>div>a:first-child img {
+          width: 128px !important
+        }
+
+        .ab header>div>a[data-name="call-to-action partner button"] {
+          font-size: 12px !important
+        }
+
+        .ab [data-name="validity metadata row"] {
+          flex-wrap: wrap;
+          gap: 8px 14px
+        }
+      }
+    </style>
+    <div class="ab relative overflow-hidden" data-kid="1" data-name="page layout container">
+      <!-- 01 HERO -->
+      <section aria-labelledby="gv-h1" class="hero relative h-[820px] overflow-hidden bg-navy text-white" data-kid="1-1"
+        data-name="hero section over data centre photo">
+        <img alt="Long data centre aisle lined with server racks and blue status lights"
+          class="hero-img absolute inset-0 h-[115%] w-full object-cover" data-kid="1-1-1"
+          data-name="hero background photo" decoding="async" loading="lazy"
+          src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/eb7aeb0d9cca4cfeaa8c8b8a3117700d.jpg?w=1600"
+          style="object-position:center 50%" />
+        <div aria-hidden="true" class="absolute inset-0" data-kid="1-1-2" data-name="hero gradient overlay"
+          style="background:linear-gradient(90deg,rgba(12,27,46,.96) 0%,rgba(12,27,46,.82) 46%,rgba(12,27,46,.3) 100%)">
+        </div>
+        <header class="relative z-[45] border-b border-white/15" data-kid="1-1-3" data-name="site header bar">
+          <div class="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-[160px] pr-16"
+            data-kid="1-1-3-1" data-name="header content row">
+            <a aria-label="MMCM home" data-kid="1-1-3-1-1" data-name="MMCM logo link" href="Homepage.html"><img
+                alt="MMCM, Meta Materials Circular Markets" data-kid="1-1-3-1-1-1" data-name="MMCM logo image"
+                decoding="async" loading="lazy" src="assets/governance/mmcm-logo.svg"
+                style="width:178px;height:48px" /></a>
+            <nav aria-label="Primary" class="flex items-center gap-9 text-[16px] font-medium text-white/85"
+              data-kid="1-1-3-1-2" data-name="primary navigation menu"><a class="mmcm-home-nav" href="Homepage.html">Home</a><details class="mmcm-page-group mmcm-about-group mmcm-current"><summary>About MMCM</summary><div class="mmcm-page-menu"><a href="About%20Us.html">About MMCM</a><a href="Our%20Story.html">Our Story</a><a href="Vision%20%26%20Purpose.html">Vision & Purpose</a><a href="Leadership.html">Leadership</a><a href="Governance.html" aria-current="page">Governance</a><a href="Why%20MMCM.html">Why MMCM</a></div></details><details class="mmcm-page-group mmcm-build-group"><summary>What We Build</summary><div class="mmcm-page-menu"><a href="What%20We%20Build.html">What We Build</a><details class="mmcm-subgroup"><summary>Market Infrastructure</summary><div class="mmcm-submenu"><a href="Market%20Infrastructure.html">Market Infrastructure overview</a><a href="DigiELV.html">DigiELV</a><span class="mmcm-link-pending">Mottoflip</span><span class="mmcm-link-pending">EPR Marketplace</span><span class="mmcm-link-pending">CAFÉ</span><span class="mmcm-link-pending">Components</span></div></details><details class="mmcm-subgroup"><summary>Standards & Methodologies</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">Carbon Methodology</span><span class="mmcm-link-pending">E-waste Methodology</span><span class="mmcm-link-pending">Component Reuse Standards</span></div></details><details class="mmcm-subgroup"><summary>Digital Trust Infrastructure</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">AutoLoop</span><span class="mmcm-link-pending">ERP</span><span class="mmcm-link-pending">DMRV & Components</span></div></details><span class="mmcm-link-pending">ELV Carbon Projects</span></div></details><span class="mmcm-nav-pending">Ecosystem</span><details class="mmcm-page-group mmcm-insights-group"><summary>Insights</summary><div class="mmcm-page-menu"><span class="mmcm-link-pending">Insights</span><span class="mmcm-link-pending">Blogs</span><span class="mmcm-link-pending">Media & Announcements</span></div></details><span class="mmcm-nav-pending">Careers</span><span class="mmcm-nav-pending">Contact</span></nav>
+            <a class="btn b-blue" data-kid="1-1-3-1-3" data-name="call-to-action partner button" href="/partner"
+              style="height:48px;padding:0 22px;font-size:16px">Partner with MMCM <i class="ph-bold ph-arrow-up-right"
+                data-kid="1-1-3-1-3-1" data-name="arrow up-right icon"></i></a>
+          </div>
+        </header>
+        <div class="wrap relative flex h-[732px] flex-col justify-center pb-6" data-kid="1-1-4"
+          data-name="hero content column">
+          <nav aria-label="Breadcrumb" class="hc t-cap flex items-center gap-2 text-white/70" data-kid="1-1-4-1"
+            data-name="breadcrumb navigation"><a class="hover:text-white" data-kid="1-1-4-1-1"
+              data-name="breadcrumb link - Home" href="Homepage.html">Home</a><i class="ph-bold ph-caret-right text-[12px]"
+              data-kid="1-1-4-1-2" data-name="breadcrumb caret icon"></i><a class="hover:text-white"
+              data-kid="1-1-4-1-3" data-name="breadcrumb link - About Us" href="About%20Us.html">About Us</a><i
+              class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-4-1-4"
+              data-name="breadcrumb caret icon"></i><span class="text-white" data-kid="1-1-4-1-5"
+              data-name="breadcrumb current page label">Governance</span></nav>
+          <h1 class="hc t-h1 gt g-l mt-6 max-w-[860px] pb-2" data-kid="1-1-4-2" data-name="hero headline" id="gv-h1">
+            Governance Built on Trust</h1>
+          <p class="hc t-lead mt-6 max-w-[700px] text-white" data-kid="1-1-4-3" data-name="hero lead text">Creating the
+            foundations for secure, responsible and credible circular-market infrastructure.</p>
+          <p class="hc t-body mt-5 max-w-[660px] text-white/80" data-kid="1-1-4-4" data-name="hero body description">As
+            MMCM builds digital infrastructure for circular markets, governance begins with protecting the information,
+            systems and processes that participants rely on. Our approach places information security and accountable
+            operating practices at the foundation of how our infrastructure is managed.</p>
+          <dl class="hc claim mt-10 self-start" data-kid="1-1-4-5" data-name="certification claim strip">
+            <div data-kid="1-1-4-5-1" data-name="claim item - standard">
+              <dt data-kid="1-1-4-5-1-1" data-name="claim label - Standard">Standard</dt>
+              <dd data-kid="1-1-4-5-1-2" data-name="claim value - ISO standard">ISO/IEC 27001:2022</dd>
+            </div>
+            <div data-kid="1-1-4-5-2" data-name="claim item - certificate">
+              <dt data-kid="1-1-4-5-2-1" data-name="claim label - Certificate">Certificate</dt>
+              <dd class="mono" data-kid="1-1-4-5-2-2" data-name="claim value - certificate number">C818625</dd>
+            </div>
+            <div data-kid="1-1-4-5-3" data-name="claim item - certified by">
+              <dt data-kid="1-1-4-5-3-1" data-name="claim label - Certified by">Certified by</dt>
+              <dd data-kid="1-1-4-5-3-2" data-name="claim value - certification body">DNV Business Assurance</dd>
+            </div>
+            <div data-kid="1-1-4-5-4" data-name="claim item - valid until">
+              <dt data-kid="1-1-4-5-4-1" data-name="claim label - Valid until">Valid until</dt>
+              <dd data-kid="1-1-4-5-4-2" data-name="claim value - expiry date">10 March 2029</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <!-- 02 TRUST -->
+      <section aria-labelledby="gv-h2" class="relative bg-white" data-kid="1-2" data-name="trust section">
+        <div class="wrap grid grid-cols-12 items-center gap-10 py-[128px]" data-kid="1-2-1"
+          data-name="trust section content grid">
+          <div class="col-span-6" data-kid="1-2-1-1" data-name="trust section text column">
+            <h2 class="rise t-h2 gt g-d" data-kid="1-2-1-1-1" data-name="trust section headline" id="gv-h2">Trust Needs
+              More Than Technology</h2>
+            <p class="rise t-lead mt-6" data-kid="1-2-1-1-2" data-name="trust section lead text">The systems behind
+              circular markets need to be secure, consistent and dependable.</p>
+            <p class="rise t-body mt-5 text-[var(--m)]" data-kid="1-2-1-1-3" data-name="trust section body text">
+              Circular-market infrastructure connects participants, transactions and information across multiple parts
+              of the value chain. Building confidence in these systems requires clear controls around how information is
+              managed and how critical business processes are supported. MMCM’s Information Security Management System
+              provides a structured foundation for this approach.</p>
+          </div>
+          <figure aria-label="Diagram: ISMS controls layered over participants, transactions and information"
+            class="col-span-6 flex justify-end" data-kid="1-2-1-2" data-name="ISMS layered diagram figure">
+            <svg data-kid="1-2-1-2-1" data-name="ISMS layered diagram SVG" height="470" role="img" viewbox="0 0 560 470"
+              width="560">
+              <defs>
+                <pattern height="14" id="gvGrid" patterntransform="matrix(1 .286 -1 .286 0 0)"
+                  patternunits="userSpaceOnUse" width="14">
+                  <path d="M0 0H14" stroke="#fff" stroke-opacity=".55" stroke-width="1"></path>
+                </pattern>
+              </defs>
+              <g fill="#0C1B2E" font-family="Inter" font-size="16" font-weight="600">
+                <g>
+                  <polygon fill="#E3EBFD" points="20,370 200,320 380,370 200,420" stroke="#4479F5" stroke-opacity=".35">
+                  </polygon>
+                  <line stroke="#4479F5" stroke-opacity=".5" x1="380" x2="410" y1="370" y2="370"></line>
+                  <circle cx="410" cy="370" fill="#4479F5" r="3"></circle><text x="422" y="375">Information</text>
+                </g>
+                <g>
+                  <polygon fill="#C9D8FC" points="20,280 200,230 380,280 200,330" stroke="#4479F5" stroke-opacity=".45">
+                  </polygon>
+                  <line stroke="#4479F5" stroke-opacity=".5" x1="380" x2="410" y1="280" y2="280"></line>
+                  <circle cx="410" cy="280" fill="#4479F5" r="3"></circle><text x="422" y="285">Transactions</text>
+                </g>
+                <g>
+                  <polygon fill="#A9C2FB" points="20,190 200,140 380,190 200,240" stroke="#4479F5" stroke-opacity=".55">
+                  </polygon>
+                  <line stroke="#4479F5" stroke-opacity=".5" x1="380" x2="410" y1="190" y2="190"></line>
+                  <circle cx="410" cy="190" fill="#4479F5" r="3"></circle><text x="422" y="195">Participants</text>
+                </g>
+                <g id="gvCtl">
+                  <polygon fill="#4479F5" points="20,90 200,40 380,90 200,140"></polygon>
+                  <polygon fill="url(#gvGrid)" points="20,90 200,40 380,90 200,140"></polygon>
+                  <polygon fill="#2F5FD0" points="20,90 200,140 200,150 20,100"></polygon>
+                  <polygon fill="#1E3F8F" points="380,90 200,140 200,150 380,100"></polygon>
+                  <line stroke="#0C1B2E" stroke-opacity=".6" x1="380" x2="410" y1="90" y2="90"></line>
+                  <circle cx="410" cy="90" fill="#0C1B2E" r="3"></circle><text x="422" y="86">ISMS controls</text><text
+                    fill="#2F5FD0" font-size="13" font-weight="500" x="422" y="106">ISO/IEC 27001:2022</text>
+                </g>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </section>
+      <!-- 03 ISO -->
+      <section aria-labelledby="gv-h3" class="relative bg-wash" data-kid="1-3" data-name="ISO certification section">
+        <div class="wrap py-[128px]" data-kid="1-3-1" data-name="ISO section content wrapper">
+          <div class="grid grid-cols-12 items-end gap-10" data-kid="1-3-1-1" data-name="ISO section header grid">
+            <div class="col-span-7" data-kid="1-3-1-1-1" data-name="ISO headline column">
+              <h2 class="rise t-h2 gt g-d" data-kid="1-3-1-1-1-1" data-name="ISO section headline" id="gv-h3">ISO/IEC
+                27001:2022 Certified</h2>
+              <p class="rise t-lead mt-6" data-kid="1-3-1-1-1-2" data-name="ISO section lead text">Independent
+                validation of MMCM’s Information Security Management System.</p>
+            </div>
+            <p class="rise col-span-5 t-body text-[var(--m)]" data-kid="1-3-1-1-2" data-name="ISO section body text">
+              MMCM’s Information Security Management System has been certified by DNV Business Assurance as conforming
+              to ISO/IEC 27001:2022, an internationally recognised standard for information security management systems.
+              Certificate C818625 was initially issued on 11 March 2026 and is valid until 10 March 2029.</p>
+          </div>
+          <article class="rise plate mt-16" data-kid="1-3-1-2" data-name="certificate plate article">
+            <div class="grid grid-cols-[300px_1fr]" data-kid="1-3-1-2-1" data-name="certificate plate grid">
+              <div class="relative flex flex-col items-center justify-center gap-5 border-r border-[var(--k)] p-10"
+                data-kid="1-3-1-2-1-1" data-name="certificate image panel">
+                <canvas aria-hidden="true" class="guil absolute inset-0 h-full w-full" data-dynamic="true"
+                  data-kid="1-3-1-2-1-1-1" data-name="guilloche engraving canvas"
+                  data-reason="canvas content drawn procedurally by script"></canvas>
+                <img alt="Certificate with seal" class="relative" data-kid="1-3-1-2-1-1-2"
+                  data-name="certificate seal image" decoding="async" loading="lazy"
+                  src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/8029d9d9b4964f25bfaf80658bb5f735.png?w=400"
+                  style="width:168px;height:168px;object-fit:contain" />
+                <div class="relative text-center" data-kid="1-3-1-2-1-1-3" data-name="certificate number block">
+                  <p class="t-cap text-[var(--m)]" data-kid="1-3-1-2-1-1-3-1" data-name="certificate number label">
+                    Certificate no.</p>
+                  <p class="mono mt-1 inline-flex h-11 items-center rounded-[var(--ri)] px-4 text-[20px] font-bold tracking-[.06em] text-[var(--bl)]"
+                    data-kid="1-3-1-2-1-1-3-2" data-name="certificate number value"
+                    style="box-shadow:inset 0 0 0 1.5px #4479F5">C818625</p>
+                </div>
+              </div>
+              <div class="flex flex-col" data-kid="1-3-1-2-1-2" data-name="certificate details column">
+                <div class="ledger grid grid-cols-3 border-b border-[var(--k)]" data-kid="1-3-1-2-1-2-1"
+                  data-name="certificate detail ledger">
+                  <div data-kid="1-3-1-2-1-2-1-1" data-name="certification detail card">
+                    <p class="mono text-[13px] font-semibold text-[var(--bl)]" data-kid="1-3-1-2-1-2-1-1-1"
+                      data-name="detail card section number">03A</p>
+                    <h3 class="t-h3 mt-3" data-kid="1-3-1-2-1-2-1-1-2" data-name="detail card title - standard">ISO/IEC
+                      27001:2022</h3>
+                    <p class="t-sm mt-1 font-semibold" data-kid="1-3-1-2-1-2-1-1-3" data-name="detail card subtitle">
+                      Information Security Management System</p>
+                    <p class="t-sm mt-4 text-[var(--m)]" data-kid="1-3-1-2-1-2-1-1-4"
+                      data-name="detail card description">Certification provides independent assurance that MMCM’s
+                      management system has been assessed against the requirements of the ISO/IEC 27001:2022 standard.
+                    </p>
+                  </div>
+                  <div data-kid="1-3-1-2-1-2-1-2" data-name="certification body detail card">
+                    <p class="mono text-[13px] font-semibold text-[var(--bl)]" data-kid="1-3-1-2-1-2-1-2-1"
+                      data-name="detail card section number">03B</p>
+                    <h3 class="t-h3 mt-3" data-kid="1-3-1-2-1-2-1-2-2" data-name="detail card title - DNV">DNV Business
+                      Assurance</h3>
+                    <p class="t-sm mt-1 font-semibold" data-kid="1-3-1-2-1-2-1-2-3" data-name="detail card subtitle">
+                      Independent certification body</p>
+                    <p class="t-sm mt-4 text-[var(--m)]" data-kid="1-3-1-2-1-2-1-2-4"
+                      data-name="detail card description">MMCM’s certification has been issued through DNV Business
+                      Assurance, providing independent third-party assessment of the certified management system.</p>
+                  </div>
+                  <div data-kid="1-3-1-2-1-2-1-3" data-name="validity detail card">
+                    <p class="mono text-[13px] font-semibold text-[var(--bl)]" data-kid="1-3-1-2-1-2-1-3-1"
+                      data-name="detail card section number">03C</p>
+                    <div class="mt-3 flex items-center justify-between" data-kid="1-3-1-2-1-2-1-3-2"
+                      data-name="validity header row">
+                      <h3 class="t-h3 mono" data-kid="1-3-1-2-1-2-1-3-2-1" data-name="validity period title"
+                        style="font-family:Inter;font-variant-numeric:tabular-nums">2026–2029</h3><img
+                        alt="Calendar" data-kid="1-3-1-2-1-2-1-3-2-2" data-name="calendar icon image" decoding="async"
+                        loading="lazy"
+                        src="https://kombai-assets.b-cdn.net/generated_assets/a7f30ff7-0fcf-4c21-aac8-815b1a3343ca/c2ca8c6b7abe4abd930b3e50f4fe473d.png?w=200"
+                        style="width:56px;height:56px;object-fit:contain" />
+                    </div>
+                    <p class="t-sm mt-1 font-semibold" data-kid="1-3-1-2-1-2-1-3-3" data-name="validity subtitle">
+                      Certification validity</p>
+                    <p class="t-sm mt-4 text-[var(--m)]" data-kid="1-3-1-2-1-2-1-3-4" data-name="validity description">
+                      Initial certification date: 11 March 2026. Current certificate validity: 11 March 2026 to 10 March
+                      2029.</p>
+                  </div>
+                </div>
+                <div class="px-8 pb-7 pt-6" data-kid="1-3-1-2-1-2-2" data-name="certificate validity timeline row">
+                  <div class="flex items-center justify-between t-cap" data-kid="1-3-1-2-1-2-2-1"
+                    data-name="validity metadata row"><span data-kid="1-3-1-2-1-2-2-1-1"
+                      data-name="issued date group"><b class="font-semibold" data-kid="1-3-1-2-1-2-2-1-1-1"
+                        data-name="issued label">Issued</b> <span class="text-[var(--m)]" data-kid="1-3-1-2-1-2-2-1-1-2"
+                        data-name="issued date value">11 Mar 2026</span></span><span
+                      class="inline-flex items-center gap-2 font-semibold text-[var(--bl)]" data-kid="1-3-1-2-1-2-2-1-2"
+                      data-name="valid status group"><i class="ph-fill ph-circle text-[8px]"
+                        data-kid="1-3-1-2-1-2-2-1-2-1" data-name="status dot icon"></i>Valid</span><span
+                      data-kid="1-3-1-2-1-2-2-1-3" data-name="expiry date group"><b class="font-semibold"
+                        data-kid="1-3-1-2-1-2-2-1-3-1" data-name="expires label">Expires</b> <span
+                        class="text-[var(--m)]" data-kid="1-3-1-2-1-2-2-1-3-2" data-name="expiry date value">10 Mar
+                        2029</span></span></div>
+                  <div aria-label="Certificate validity, 36 months from March 2026 to March 2029" class="ruler mt-2"
+                    data-dynamic="true" data-kid="1-3-1-2-1-2-2-2" data-name="certificate validity timeline ruler"
+                    data-reason="innerHTML replaced with progress bar, ticks and 'Today' readout computed from current date"
+                    id="gvRuler"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- 04 SCOPE -->
+      <section aria-labelledby="gv-h4" class="relative bg-white" data-kid="1-4" data-name="scope section">
+        <div class="wrap py-[128px]" data-kid="1-4-1" data-name="scope section content wrapper">
+          <h2 class="rise t-h2 gt g-d max-w-[900px]" data-kid="1-4-1-1" data-name="scope section headline" id="gv-h4">
+            Governance Across Critical Market Functions</h2>
+          <p class="rise t-lead mt-6 max-w-[820px]" data-kid="1-4-1-2" data-name="scope section lead text">The certified
+            scope extends across the systems and business functions supporting MMCM’s market infrastructure.</p>
+          <p class="rise t-body mt-5 max-w-[820px] text-[var(--m)]" data-kid="1-4-1-3"
+            data-name="scope section body text">MMCM’s ISO/IEC 27001 certification covers its Information Security
+            Management System as applied to Circular Market Services, Digital Asset Trading Infrastructure, marketplace
+            price discovery, registration and membership, customer support, and clearing and settlement for authorised
+            Vehicle Scrapping Certificates of Deposit.</p>
+          <div class="schem relative mt-16 h-[560px] w-full" data-kid="1-4-1-4" data-name="scope schematic diagram">
+            <svg aria-hidden="true" class="absolute inset-0 h-full w-full" data-kid="1-4-1-4-1"
+              data-name="diagram connecting wires SVG" preserveaspectratio="none" viewbox="0 0 1216 560">
+              <path class="wire" d="M340 100 C400 100 400 250 448 250"></path>
+              <path class="wire" d="M340 280 H448"></path>
+              <path class="wire" d="M340 460 C400 460 400 310 448 310"></path>
+              <path class="wire" d="M876 100 C816 100 816 250 768 250"></path>
+              <path class="wire" d="M876 280 H768"></path>
+              <path class="wire" d="M876 460 C816 460 816 310 768 310"></path>
+            </svg>
+            <div
+              class="absolute left-[448px] top-[150px] flex h-[260px] w-[320px] flex-col items-center justify-center rounded-[var(--r)] bg-navy p-8 text-center text-white"
+              data-kid="1-4-1-4-2" data-name="central ISMS node" style="box-shadow:0 24px 48px -24px rgba(12,27,46,.6)">
+              <span class="flex size-16 items-center justify-center rounded-[var(--r)] bg-[var(--b)] text-[32px]"
+                data-kid="1-4-1-4-2-1" data-name="shield check icon badge"><i class="ph-fill ph-shield-check"
+                  data-kid="1-4-1-4-2-1-1" data-name="shield check icon"></i></span>
+              <p class="t-h4 mt-5" data-kid="1-4-1-4-2-2" data-name="ISMS node title">Information Security Management
+                System</p>
+              <p class="mono mt-2 text-[14px] font-semibold text-[#8FB0FA]" data-kid="1-4-1-4-2-3"
+                data-name="ISMS node standard label">ISO/IEC 27001:2022</p>
+            </div>
+            <div class="node left-0 top-[56px]" data-kid="1-4-1-4-3"
+              data-name="function node - Circular Market Services"><span class="ic" data-kid="1-4-1-4-3-1"
+                data-name="node icon badge"><i class="ph-bold ph-recycle" data-kid="1-4-1-4-3-1-1"
+                  data-name="recycle icon"></i></span>
+              <p class="t-h4" data-kid="1-4-1-4-3-2" data-name="function node title" style="font-size:18px">Circular
+                Market Services</p>
+            </div>
+            <div class="node left-0 top-[236px]" data-kid="1-4-1-4-4"
+              data-name="function node - Trading Infrastructure"><span class="ic" data-kid="1-4-1-4-4-1"
+                data-name="node icon badge"><i class="ph-bold ph-chart-line-up" data-kid="1-4-1-4-4-1-1"
+                  data-name="line chart icon"></i></span>
+              <p class="t-h4" data-kid="1-4-1-4-4-2" data-name="function node title" style="font-size:18px">Digital
+                Asset Trading Infrastructure</p>
+            </div>
+            <div class="node left-0 top-[416px]" data-kid="1-4-1-4-5" data-name="function node - Price Discovery"><span
+                class="ic" data-kid="1-4-1-4-5-1" data-name="node icon badge"><i class="ph-bold ph-scales"
+                  data-kid="1-4-1-4-5-1-1" data-name="scales icon"></i></span>
+              <p class="t-h4" data-kid="1-4-1-4-5-2" data-name="function node title" style="font-size:18px">Marketplace
+                price discovery</p>
+            </div>
+            <div class="node right-0 top-[56px]" data-kid="1-4-1-4-6"
+              data-name="function node - Registration and Membership"><span class="ic" data-kid="1-4-1-4-6-1"
+                data-name="node icon badge"><i class="ph-bold ph-identification-card" data-kid="1-4-1-4-6-1-1"
+                  data-name="identification card icon"></i></span>
+              <p class="t-h4" data-kid="1-4-1-4-6-2" data-name="function node title" style="font-size:18px">Registration
+                and membership</p>
+            </div>
+            <div class="node right-0 top-[236px]" data-kid="1-4-1-4-7" data-name="function node - Customer Support">
+              <span class="ic" data-kid="1-4-1-4-7-1" data-name="node icon badge"><i class="ph-bold ph-headset"
+                  data-kid="1-4-1-4-7-1-1" data-name="headset icon"></i></span>
+              <p class="t-h4" data-kid="1-4-1-4-7-2" data-name="function node title" style="font-size:18px">Customer
+                support</p>
+            </div>
+            <div class="node right-0 top-[408px]" data-kid="1-4-1-4-8"
+              data-name="function node - Clearing and Settlement" style="min-height:104px"><span class="ic"
+                data-kid="1-4-1-4-8-1" data-name="node icon badge"><i class="ph-bold ph-arrows-left-right"
+                  data-kid="1-4-1-4-8-1-1" data-name="left-right arrows icon"></i></span>
+              <p class="t-h4" data-kid="1-4-1-4-8-2" data-name="function node title"
+                style="font-size:17px;line-height:1.35">Clearing and settlement for authorised Vehicle Scrapping
+                Certificates of Deposit</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 05 ORGANISATION -->
+      <section aria-labelledby="gv-h5" class="relative bg-wash" data-kid="1-5" data-name="organisation section">
+        <div class="wrap grid grid-cols-12 items-center gap-10 py-[128px]" data-kid="1-5-1"
+          data-name="organisation section content grid">
+          <div class="col-span-6 pr-6" data-kid="1-5-1-1" data-name="organisation text column">
+            <h2 class="rise t-h2 gt g-d" data-kid="1-5-1-1-1" data-name="organisation section headline" id="gv-h5">
+              Supported Across the Organisation</h2>
+            <p class="rise t-lead mt-6" data-kid="1-5-1-1-2" data-name="organisation section lead text">Information
+              security is not limited to the technology function.</p>
+            <p class="rise t-body mt-5 text-[var(--m)]" data-kid="1-5-1-1-3" data-name="organisation section body text">
+              The certified scope is supported across IT, Business Development, Finance, HR and Legal, reflecting the
+              cross-functional nature of managing secure circular-market infrastructure. The certification is aligned
+              with MMCM’s Statement of Applicability, Version 1.0 dated 13 January 2026.</p>
+            <div class="rise mt-10 flex items-center gap-5 rounded-[var(--r)] bg-white p-5" data-kid="1-5-1-1-4"
+              data-name="SoA document callout card" style="box-shadow:0 0 0 1px var(--k)">
+              <span
+                class="flex size-14 flex-none items-center justify-center rounded-[var(--ri)] bg-[#EAF0FE] text-[28px] text-[var(--bl)]"
+                data-kid="1-5-1-1-4-1" data-name="document icon badge"><i class="ph-bold ph-file-text"
+                  data-kid="1-5-1-1-4-1-1" data-name="file text icon"></i></span>
+              <dl class="flex flex-1 gap-8" data-kid="1-5-1-1-4-2" data-name="SoA metadata list">
+                <div data-kid="1-5-1-1-4-2-1" data-name="SoA document name item">
+                  <dt class="t-cap text-[var(--m)]" data-kid="1-5-1-1-4-2-1-1" data-name="SoA label - Document">Document
+                  </dt>
+                  <dd class="text-[17px] font-semibold" data-kid="1-5-1-1-4-2-1-2"
+                    data-name="SoA value - document name">Statement of Applicability</dd>
+                </div>
+                <div data-kid="1-5-1-1-4-2-2" data-name="SoA version item">
+                  <dt class="t-cap text-[var(--m)]" data-kid="1-5-1-1-4-2-2-1" data-name="SoA label - Version">Version
+                  </dt>
+                  <dd class="mono text-[17px] font-semibold" data-kid="1-5-1-1-4-2-2-2" data-name="SoA value - version">
+                    1.0</dd>
+                </div>
+                <div data-kid="1-5-1-1-4-2-3" data-name="SoA date item">
+                  <dt class="t-cap text-[var(--m)]" data-kid="1-5-1-1-4-2-3-1" data-name="SoA label - Dated">Dated</dt>
+                  <dd class="text-[17px] font-semibold" data-kid="1-5-1-1-4-2-3-2" data-name="SoA value - date">13
+                    January 2026</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <figure aria-label="Functions supporting the certified scope" class="rise col-span-6 flex justify-end"
+            data-kid="1-5-1-2" data-name="organisation diagram figure">
+            <div class="w-[500px]" data-kid="1-5-1-2-1" data-name="organisation diagram container">
+              <div class="relative flex h-[120px] items-end justify-center" data-kid="1-5-1-2-1-1"
+                data-name="diagram roof section" style="clip-path:polygon(50% 0,100% 100%,0 100%);background:#0C1B2E">
+                <span class="mb-5 flex items-center gap-2 text-[15px] font-semibold text-white" data-kid="1-5-1-2-1-1-1"
+                  data-name="certified scope roof label"><i class="ph-fill ph-shield-check text-[20px] text-[var(--b)]"
+                    data-kid="1-5-1-2-1-1-1-1" data-name="shield check icon"></i>Certified scope</span>
+              </div>
+              <div class="overflow-hidden rounded-b-[var(--r)] bg-navy text-white" data-kid="1-5-1-2-1-2"
+                data-name="organisation building icon">
+                <div class="floor" data-kid="1-5-1-2-1-2-1" data-name="business floor - IT"><i
+                    class="ph-bold ph-desktop-tower" data-kid="1-5-1-2-1-2-1-1"
+                    data-name="computer tower icon"></i><span class="t-h4" data-kid="1-5-1-2-1-2-1-2"
+                    data-name="floor label - IT">IT</span></div>
+                <div class="floor" data-kid="1-5-1-2-1-2-2" data-name="business floor - Business Development"><i
+                    class="ph-bold ph-handshake" data-kid="1-5-1-2-1-2-2-1" data-name="handshake icon"></i><span
+                    class="t-h4" data-kid="1-5-1-2-1-2-2-2" data-name="floor label - Business Development">Business
+                    Development</span></div>
+                <div class="floor" data-kid="1-5-1-2-1-2-3" data-name="business floor - Finance"><i
+                    class="ph-bold ph-currency-inr" data-kid="1-5-1-2-1-2-3-1" data-name="currency icon"></i><span
+                    class="t-h4" data-kid="1-5-1-2-1-2-3-2" data-name="floor label - Finance">Finance</span></div>
+                <div class="floor" data-kid="1-5-1-2-1-2-4" data-name="business floor - HR"><i
+                    class="ph-bold ph-users-three" data-kid="1-5-1-2-1-2-4-1" data-name="group of people icon"></i><span
+                    class="t-h4" data-kid="1-5-1-2-1-2-4-2" data-name="floor label - HR">HR</span></div>
+                <div class="floor" data-kid="1-5-1-2-1-2-5" data-name="business floor - Legal"><i
+                    class="ph-bold ph-gavel" data-kid="1-5-1-2-1-2-5-1" data-name="gavel icon"></i><span class="t-h4"
+                    data-kid="1-5-1-2-1-2-5-2" data-name="floor label - Legal">Legal</span></div>
+                <div class="h-3 bg-[var(--b)]" data-kid="1-5-1-2-1-2-6" data-name="business building foundation"></div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+      <!-- 06 CONFIDENCE -->
+      <section aria-labelledby="gv-h6" class="relative overflow-hidden bg-white" data-kid="1-6"
+        data-name="confidence section">
+        <canvas aria-hidden="true" class="guil2 absolute right-[-120px] top-1/2 h-[640px] w-[640px] -translate-y-1/2"
+          data-dynamic="true" data-kid="1-6-1" data-name="guilloche decorative canvas"
+          data-reason="canvas content drawn procedurally by script"></canvas>
+        <div class="wrap relative py-[128px]" data-kid="1-6-2" data-name="confidence section content wrapper">
+          <div class="max-w-[760px]" data-kid="1-6-2-1" data-name="confidence content block">
+            <h2 class="rise t-h2 gt g-d" data-kid="1-6-2-1-1" data-name="confidence section headline" id="gv-h6">
+              Building Confidence into Circular Infrastructure</h2>
+            <p class="rise t-lead mt-6" data-kid="1-6-2-1-2" data-name="confidence section lead text">Governance
+              supports the trust required for markets, data and stakeholders to work together.</p>
+            <p class="rise t-body mt-5 text-[var(--m)]" data-kid="1-6-2-1-3" data-name="confidence section body text">
+              MMCM’s wider approach to circular-market infrastructure is built around transparent and traceable systems
+              that connect stakeholders across the value chain. Strong information-security foundations help support the
+              credibility and resilience of that infrastructure as participation grows.</p>
+            <a class="rise btn b-blue mt-10" data-kid="1-6-2-1-4" data-name="call-to-action explore button"
+              href="/digital-trust-infrastructure">Explore Digital Trust Infrastructure <i
+                class="ph-bold ph-arrow-right" data-kid="1-6-2-1-4-1" data-name="arrow right icon"></i></a>
+          </div>
+        </div>
+      </section>
+      <!-- 07 CLOSING + FOOTER -->
+      <section aria-labelledby="gv-h7" class="relative overflow-hidden bg-navy text-white" data-kid="1-7"
+        data-name="closing and footer section">
+        <div aria-hidden="true" class="absolute inset-x-0 top-0 h-[620px]" data-kid="1-7-1"
+          data-name="decorative radial glow overlay"
+          style="background:radial-gradient(60% 70% at 30% 35%,rgba(68,121,245,.32),rgba(12,27,46,0) 70%)"></div>
+        <div aria-hidden="true" class="absolute inset-x-0 top-0 h-[620px] opacity-60" data-kid="1-7-2"
+          data-name="decorative grid background overlay"
+          style="background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 30%,transparent)">
+        </div>
+        <div class="wrap relative pt-[160px] pb-[120px]" data-kid="1-7-3" data-name="closing content wrapper">
+          <h2 class="rise t-h1 gt g-l max-w-[1000px] pb-2" data-kid="1-7-3-1" data-name="closing headline" id="gv-h7">
+            Governance That Evolves with the Infrastructure</h2>
+          <div class="mt-8 grid grid-cols-12 items-end gap-10" data-kid="1-7-3-2" data-name="closing content grid">
+            <div class="col-span-7" data-kid="1-7-3-2-1" data-name="closing text column">
+              <p class="t-lead text-white" data-kid="1-7-3-2-1-1" data-name="closing lead text">As MMCM’s capabilities
+                expand, the governance foundations behind them must remain equally robust.</p>
+              <p class="t-body mt-6 text-white/80" data-kid="1-7-3-2-1-2" data-name="closing body text">MMCM will
+                continue to strengthen the systems and controls that support secure and responsible circular-market
+                infrastructure, while maintaining a clear distinction between what has been independently certified and
+                what continues to evolve.</p>
+            </div>
+            <div class="col-span-5 flex justify-end gap-4" data-kid="1-7-3-2-2" data-name="closing action buttons row">
+              <a class="btn b-blue" data-kid="1-7-3-2-2-1" data-name="call-to-action explore MMCM button"
+                href="Homepage.html">Explore MMCM <i class="ph-bold ph-arrow-right" data-kid="1-7-3-2-2-1-1"
+                  data-name="arrow right icon"></i></a><a class="btn b-line" data-kid="1-7-3-2-2-2"
+                data-name="secondary get in touch button" href="/contact">Get in Touch</a></div>
+          </div>
+        </div>
+        <footer class="wrap relative w-full" data-kid="1-7-4" data-name="site footer">
+          <div class="grid grid-cols-12 gap-10 border-t pb-12 pt-12" data-kid="1-7-4-1" data-name="footer top grid"
+            style="border-color:rgba(255,255,255,.12)">
+            <div class="col-span-4" data-kid="1-7-4-1-1" data-name="footer brand column">
+              <img alt="MMCM, Meta Materials Circular Markets" data-kid="1-7-4-1-1-1" data-name="MMCM logo image"
+                decoding="async" loading="lazy" src="assets/governance/mmcm-logo.svg"
+                style="width:200px;height:54px" />
+              <div class="mt-8 flex gap-3" data-kid="1-7-4-1-1-2" data-name="social links row">
+                <a aria-label="LinkedIn"
+                  class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]"
+                  data-kid="1-7-4-1-1-2-1" data-name="LinkedIn social link" href="https://www.linkedin.com/"><i
+                    class="ph-fill ph-linkedin-logo" data-kid="1-7-4-1-1-2-1-1" data-name="LinkedIn icon"></i></a>
+                <a aria-label="Facebook"
+                  class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]"
+                  data-kid="1-7-4-1-1-2-2" data-name="Facebook social link" href="https://www.facebook.com/"><i
+                    class="ph-fill ph-facebook-logo" data-kid="1-7-4-1-1-2-2-1" data-name="Facebook icon"></i></a>
+                <a aria-label="Instagram"
+                  class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]"
+                  data-kid="1-7-4-1-1-2-3" data-name="Instagram social link" href="https://www.instagram.com/"><i
+                    class="ph-fill ph-instagram-logo" data-kid="1-7-4-1-1-2-3-1" data-name="Instagram icon"></i></a>
+                <a aria-label="YouTube"
+                  class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]"
+                  data-kid="1-7-4-1-1-2-4" data-name="YouTube social link" href="https://www.youtube.com/"><i
+                    class="ph-fill ph-youtube-logo" data-kid="1-7-4-1-1-2-4-1" data-name="YouTube icon"></i></a>
+              </div>
+            </div>
+            <nav aria-label="Footer" class="col-span-3" data-kid="1-7-4-1-2" data-name="footer navigation column">
+              <p class="t-cap font-semibold" data-kid="1-7-4-1-2-1" data-name="footer nav heading">Navigation</p>
+              <div class="t-sm mt-4 grid grid-cols-2 gap-x-6 text-white/70" data-kid="1-7-4-1-2-2"
+                data-name="footer nav link grid">
+                <a class="flex h-9 items-center text-white" data-kid="1-7-4-1-2-2-1"
+                  data-name="footer nav link - About Us" href="About%20Us.html">About Us</a><a
+                  class="flex h-9 items-center hover:text-white" data-kid="1-7-4-1-2-2-2"
+                  data-name="footer nav link - What We Build" href="What%20We%20Build.html">What We Build</a><a
+                  class="flex h-9 items-center hover:text-white" data-kid="1-7-4-1-2-2-3"
+                  data-name="footer nav link - Ecosystem" href="Why%20MMCM.html#ecosystem">Ecosystem</a><a
+                  class="flex h-9 items-center hover:text-white" data-kid="1-7-4-1-2-2-4"
+                  data-name="footer nav link - Why MMCM" href="Why%20MMCM.html">Why MMCM</a><a
+                  class="flex h-9 items-center hover:text-white" data-kid="1-7-4-1-2-2-5"
+                  data-name="footer nav link - Insights" href="/insights">Insights</a><a
+                  class="flex h-9 items-center hover:text-white" data-kid="1-7-4-1-2-2-6"
+                  data-name="footer nav link - Careers" href="/careers">Careers</a><a
+                  class="flex h-9 items-center hover:text-white" data-kid="1-7-4-1-2-2-7"
+                  data-name="footer nav link - Contact" href="/contact">Contact</a>
+              </div>
+            </nav>
+            <div class="col-span-5" data-kid="1-7-4-1-3" data-name="footer contact and newsletter column">
+              <p class="t-cap font-semibold" data-kid="1-7-4-1-3-1" data-name="footer contact heading">Contact and
+                newsletter</p>
+              <a class="mt-3 inline-flex items-center gap-3 text-[28px] font-semibold tracking-[-.02em] hover:text-[var(--b)]"
+                data-kid="1-7-4-1-3-2" data-name="email contact link" href="mailto:info@mmcm.in"><i
+                  class="ph-bold ph-envelope-simple text-[24px] text-[var(--b)]" data-kid="1-7-4-1-3-2-1"
+                  data-name="envelope icon"></i>info@mmcm.in</a>
+              <form class="mt-5" data-kid="1-7-4-1-3-3" data-name="newsletter subscribe form" onsubmit="return false">
+                <label class="sr-only" data-kid="1-7-4-1-3-3-1" data-name="newsletter email label (sr only)"
+                  for="gv-news">Email address</label>
+                <div
+                  class="flex h-[56px] items-center gap-2 rounded-[var(--r)] p-1.5 focus-within:ring-2 focus-within:ring-[var(--b)]"
+                  data-kid="1-7-4-1-3-3-2" data-name="newsletter input group"
+                  style="background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.12)">
+                  <input
+                    class="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] text-white outline-none placeholder:text-white/55"
+                    data-kid="1-7-4-1-3-3-2-1" data-name="newsletter email input field" id="gv-news"
+                    placeholder="name@company.com" type="email" />
+                  <button
+                    class="h-full rounded-[var(--ri)] bg-[var(--b)] px-6 text-[15px] font-semibold text-white hover:bg-[var(--bl)]"
+                    data-kid="1-7-4-1-3-3-2-2" data-name="newsletter subscribe button" type="submit">Subscribe</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="t-cap flex items-center justify-between border-t py-7 text-white/60" data-kid="1-7-4-2"
+            data-name="footer bottom bar" style="border-color:rgba(255,255,255,.12)">
+            <div class="flex items-center gap-8" data-kid="1-7-4-2-1" data-name="footer legal info row">
+              <p data-kid="1-7-4-2-1-1" data-name="footer copyright text">© 2026 Meta Materials Circular Markets</p>
+              <nav aria-label="Legal" class="flex gap-6" data-kid="1-7-4-2-1-2" data-name="legal links nav"><a
+                  class="hover:text-white" data-kid="1-7-4-2-1-2-1" data-name="legal link - Privacy"
+                  href="/privacy">Privacy</a><a class="hover:text-white" data-kid="1-7-4-2-1-2-2"
+                  data-name="legal link - Terms" href="/terms">Terms</a></nav>
+            </div>
+            <div class="flex items-center gap-8" data-kid="1-7-4-2-2" data-name="footer credits row">
+              <p data-kid="1-7-4-2-2-1" data-name="footer credit text">Powered by <a
+                  class="font-semibold text-white hover:text-[var(--b)]" data-kid="1-7-4-2-2-1-1"
+                  data-name="credit link - PulsePlay Digital" href="https://pulseplaydigital.com/">PulsePlay Digital</a>
+              </p>
+              <a class="inline-flex h-10 items-center gap-2 rounded-[var(--ri)] px-4 text-white hover:bg-white/10"
+                data-kid="1-7-4-2-2-2" data-name="back to top button" href="#gv-h1"
+                style="box-shadow:0 0 0 1px rgba(255,255,255,.25)">Back to top <i class="ph-bold ph-arrow-up"
+                  data-kid="1-7-4-2-2-2-1" data-name="arrow up icon"></i></a>
+            </div>
+          </div>
+        </footer>
+      </section>
+      <div aria-hidden="true" class="spine" data-dynamic="true" data-kid="1-8" data-name="page progress spine indicator"
+        data-reason="top and height computed from root offsetHeight on load and resize"></div>
+      <div aria-hidden="true" class="ab-rig" data-dynamic="true" data-kid="1-9" data-name="scrolling navigation car rig"
+        data-reason="position transform and tag label/number driven by scroll position">
+        <div class="tag inline-flex h-9 items-center gap-2 rounded-[8px] bg-[#0C1B2E] px-3 text-white"
+          data-dynamic="true" data-kid="1-9-1" data-name="current section tag badge"
+          data-reason="label and number replaced for each section by the scroll park script"
+          style="box-shadow:0 6px 16px rgba(12,27,46,.25)"><span
+            class="rig-num mono text-[11px] font-semibold text-[#4479F5]" data-dynamic="true" data-kid="1-9-1-1"
+            data-name="section number label"
+            data-reason="replaced for each section by the scroll park script">01</span><span
+            class="rig-name text-[13px] font-semibold" data-dynamic="true" data-kid="1-9-1-2"
+            data-name="section name label"
+            data-reason="replaced for each section by the scroll park script">Governance</span></div>
+        <div class="turn" data-dynamic="true" data-kid="1-9-2" data-name="rotating car rig assembly"
+          data-reason="rotated via 'up'/'park' class toggles and headlight/tail-light states driven by scroll">
+          <span class="beam" data-kid="1-9-2-1" data-name="headlight beam effect span" style="left:4px"></span><span
+            class="beam" data-kid="1-9-2-2" data-name="headlight beam effect span" style="left:60px"></span>
+          <img alt="" class="car" data-kid="1-9-2-3" data-name="3D car image" decoding="async" loading="lazy"
+            src="assets/governance/car-3d.png" />
+          <span class="tl" data-kid="1-9-2-4" data-name="tail light effect span" style="left:26px"></span><span
+            class="tl" data-kid="1-9-2-5" data-name="tail light effect span" style="left:70px"></span>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        // guilloche engraving
+        const guil = (c, col, n) => {
+          const r = c.getBoundingClientRect(), d = 2, x = c.getContext('2d'); c.width = r.width * d; c.height = r.height * d; x.scale(d, d);
+          const cx = r.width / 2, cy = r.height / 2, R = Math.min(cx, cy) * .92; x.strokeStyle = col; x.lineWidth = .7;
+          for (let k = 0; k < n; k++) {
+            x.beginPath(); for (let t = 0; t <= Math.PI * 2 + .01; t += .01) {
+              const rr = R * (.62 + .3 * Math.cos(7 * t + k * .26) * Math.sin(3 * t)); const px = cx + rr * Math.cos(t + k * .05), py = cy + rr * Math.sin(t + k * .05);
+              t ? x.lineTo(px, py) : x.moveTo(px, py);
+            } x.stroke();
+          }
+        };
+        const g1 = document.querySelector('.ab .guil'), g2 = document.querySelector('.ab .guil2');
+        const drawG = () => { guil(g1, 'rgba(68,121,245,.13)', 26); guil(g2, 'rgba(68,121,245,.16)', 34); };
+        drawG();
+        // validity ruler: 36 months Mar 2026 → Mar 2029
+        const ru = document.getElementById('gvRuler'), start = new Date(2026, 2, 11), end = new Date(2029, 2, 10), now = new Date();
+        const p = Math.max(0, Math.min(1, (now - start) / (end - start)));
+        let h = '<div style="position:absolute;left:0;right:0;bottom:20px;height:8px;border-radius:4px;background:#E3EBFD"></div><div style="position:absolute;left:0;bottom:20px;height:8px;border-radius:4px;background:#4479F5;width:' + (p * 100) + '%"></div>';
+        for (let i = 0; i <= 36; i++) {
+          const yr = i % 12 === 0; h += '<span class="tk" style="left:' + (i / 36 * 100) + '%;height:' + (yr ? 22 : 12) + 'px;bottom:' + (yr ? 6 : 28) + 'px"></span>';
+          if (yr) h += '<span class="mono" style="position:absolute;bottom:-14px;left:' + (i / 36 * 100) + '%;transform:translateX(' + (i === 36 ? '-100%' : i ? '-50%' : '0') + ');font-size:12px;font-weight:600;color:rgba(12,27,46,.7)">' + (2026 + i / 12) + '</span>';
+        }
+        const left = Math.max(0, Math.round((end - now) / 2629800000));
+        h += '<span style="position:absolute;left:' + (p * 100) + '%;bottom:14px;width:3px;height:20px;border-radius:2px;background:#0C1B2E;transform:translateX(-50%)"></span><span style="position:absolute;left:' + (p * 100) + '%;top:-6px;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap;color:#0C1B2E">Today · ' + left + ' months remaining</span>';
+        ru.innerHTML = h;
+        // spine + car
+        const root = document.querySelector('.ab');
+        const secs = [...root.querySelectorAll(':scope > section')];
+        const spine = root.querySelector('.spine'), rig = root.querySelector('.ab-rig');
+        const num = rig.querySelector('.rig-num'), nm = rig.querySelector('.rig-name');
+        const names = ['Governance', 'Trust Needs More Than Technology', 'ISO/IEC 27001:2022 Certified', 'Critical Market Functions', 'Across the Organisation', 'Building Confidence', 'Governance That Evolves'];
+        const rel = el => el.getBoundingClientRect().top - root.getBoundingClientRect().top;
+        let top0, bot, ms = [];
+        const build = () => {
+          top0 = 120; bot = root.offsetHeight - 60;
+          spine.style.top = top0 + 'px'; spine.style.height = (bot - top0) + 'px';
+          ms.forEach(m => m.remove()); ms = [];
+          secs.forEach((s, i) => {
+            if (i === 0) return; const m = document.createElement('div'); m.className = 'ms'; m.style.top = (rel(s) + 64) + 'px';
+            m.innerHTML = '<div class="stone"><span class="cap"></span><span class="no mono">' + String(i + 1).padStart(2, '0') + '</span></div>'; root.appendChild(m); ms.push(m);
+          });
+        };
+        let y = 0;
+        const place = () => {
+          const v = scrollY + innerHeight * .5 - (root.getBoundingClientRect().top + scrollY);
+          y = Math.min(bot - 160, Math.max(top0 + 10, v - 77)); rig.style.transform = `translate(0, ${y}px)`;
+        };
+        const park = () => {
+          const cy = y + 77; let i = secs.findIndex(s => cy >= rel(s) && cy < rel(s) + s.offsetHeight); if (i < 0) i = 0;
+          num.textContent = String(i + 1).padStart(2, '0'); nm.textContent = names[i]; rig.classList.add('park');
+        };
+        let last = scrollY, idle;
+        addEventListener('scroll', () => requestAnimationFrame(() => {
+          place(); const d = scrollY - last; last = scrollY;
+          if (d) { rig.classList.remove('park'); rig.classList.toggle('up', d < 0); clearTimeout(idle); idle = setTimeout(park, 600); }
+        }), { passive: true });
+        const init = () => { build(); place(); };
+        init(); addEventListener('load', () => { init(); drawG(); }); addEventListener('resize', init); setTimeout(() => { init(); park(); }, 900);
+      })();
+    </script>
+    <link data-kid="2" data-name="lenis smooth scroll stylesheet link" href="https://unpkg.com/lenis@1/dist/lenis.css"
+      rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script>gsap.registerPlugin(ScrollTrigger);</script>
+    <script type="module">
+      import Lenis from "https://esm.sh/lenis@1";
+      const lenis = new Lenis({ duration: 1.15 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+      const root = document.querySelector('.ab'), ease = 'power3.out';
+      gsap.from('.ab .hc', { y: 40, opacity: 0, duration: 1.1, ease, stagger: .1, delay: .2 });
+      gsap.to('.ab .hero-img', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: '.ab .hero', start: 'top top', end: 'bottom top', scrub: true } });
+      root.querySelectorAll('.rise').forEach(h => gsap.from(h, { y: 50, opacity: 0, duration: 1.1, ease, scrollTrigger: { trigger: h, start: 'top 88%' } }));
+      gsap.from('#gvCtl', { y: -60, opacity: 0, duration: 1.2, ease, scrollTrigger: { trigger: '#gv-h2', start: 'top 75%' } });
+      root.querySelectorAll('.ab .wire').forEach(w => {
+        const L = w.getTotalLength(); gsap.set(w, { strokeDasharray: L, strokeDashoffset: L });
+        gsap.to(w, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.ab .schem', start: 'top 75%' } });
+      });
+      gsap.from('.ab .node', { opacity: 0, y: 20, duration: .8, ease, stagger: .08, delay: .6, scrollTrigger: { trigger: '.ab .schem', start: 'top 75%' } });
+      gsap.from('.ab .floor', { opacity: 0, x: 30, duration: .7, ease, stagger: .1, scrollTrigger: { trigger: '#gv-h5', start: 'top 75%' } });
+    </script>
+  </div>
+<style id="working-page-navigation">
+nav[aria-label="Primary"]{gap:clamp(12px,1.3vw,20px)!important}
+.mmcm-page-group{position:relative;display:block;flex:0 0 auto}
+.mmcm-page-group>summary,.mmcm-subgroup>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;white-space:nowrap;color:inherit}
+.mmcm-page-group>summary::-webkit-details-marker,.mmcm-subgroup>summary::-webkit-details-marker{display:none}
+.mmcm-page-group>summary::after,.mmcm-subgroup>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;flex:0 0 auto}
+.mmcm-page-group[open]>summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.mmcm-subgroup>summary::after{transform:rotate(-45deg)}
+.mmcm-subgroup[open]>summary::after{transform:rotate(45deg)}
+.mmcm-page-group.mmcm-current>summary{box-shadow:inset 0 -2px 0 #4479F5;padding-bottom:6px}
+.mmcm-page-menu,.mmcm-submenu{position:absolute;top:calc(100% + 10px);left:0;z-index:100;display:none;min-width:248px;max-height:min(70vh,560px);overflow-y:auto;padding:8px;border:1px solid rgba(12,27,46,.1);border-radius:12px;background:#fff;color:#0C1B2E;box-shadow:0 14px 36px rgba(12,27,46,.18)}
+.mmcm-build-group>.mmcm-page-menu{right:0;left:auto;min-width:280px}
+.mmcm-page-group[open]>.mmcm-page-menu,.mmcm-subgroup[open]>.mmcm-submenu{display:grid;gap:2px}
+.mmcm-page-menu a,.mmcm-submenu a{display:block;padding:10px 12px;border-radius:8px;color:#0C1B2E;text-decoration:none;white-space:nowrap;font-size:14px;line-height:1.35}
+.mmcm-page-menu a:hover,.mmcm-page-menu a:focus-visible,.mmcm-page-menu a[aria-current="page"],.mmcm-submenu a:hover,.mmcm-submenu a:focus-visible{background:#F3F6FC;color:#2F5FD0}
+.mmcm-subgroup{position:relative;display:block}
+.mmcm-subgroup>summary{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;color:#0C1B2E;font-size:14px;line-height:1.35}
+.mmcm-subgroup>summary:hover,.mmcm-subgroup[open]>summary{background:#F3F6FC;color:#2F5FD0}
+.mmcm-submenu{top:-8px;left:calc(100% + 6px);min-width:230px}
+.mmcm-link-pending{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;color:rgba(12,27,46,.6);font-size:14px;line-height:1.35}
+.mmcm-nav-pending{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.55);font:inherit;white-space:nowrap}
+.mmcm-home-nav{color:inherit;text-decoration:none;white-space:nowrap}
+.mmcm-page-group>summary:focus-visible,.mmcm-subgroup>summary:focus-visible,.mmcm-home-nav:focus-visible{outline:2px solid #4479F5;outline-offset:4px}
+.v6 .mobile-menu nav .mmcm-page-group{width:100%}
+.v6 .mobile-menu nav .mmcm-page-group>summary,.v6 .mobile-menu nav .mmcm-subgroup>summary{display:flex;min-height:2.75rem;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav .mmcm-page-menu,.v6 .mobile-menu nav .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 .4rem;padding:4px;border:0;border-radius:.5rem;box-shadow:none}
+.v6 .mobile-menu nav .mmcm-subgroup{width:100%}
+.v6 .mobile-menu nav .mmcm-link-pending{padding:.5rem .75rem}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group{width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group>summary,.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup>summary{display:flex;width:100%;padding:12px 0;color:#fff}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-menu,.ab [data-name="primary navigation menu"].is-open .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 8px;padding:4px;border:0;border-radius:8px;box-shadow:none}
+.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup{width:100%}
+.ab [data-name="primary navigation menu"].is-open .mmcm-link-pending{color:rgba(255,255,255,.68)}
+@media(max-width:900px){.mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 6px 12px;box-shadow:none}.mmcm-subgroup>summary{white-space:normal}.mmcm-page-menu,.mmcm-submenu{min-width:min(280px,calc(100vw - 32px))}}
+@media(max-width:600px){.mmcm-build-group>.mmcm-page-menu{right:auto;left:0;min-width:min(280px,calc(100vw - 140px))}.mmcm-page-menu a,.mmcm-submenu a,.mmcm-link-pending{white-space:normal}}
+
+@media(min-width:960px) and (max-width:1199px){
+.v6 header .desktop-nav,.v6 header .desktop-cta{display:none!important}
+.v6 .mobile-menu{position:relative;display:block}
+.v6 header>div>a:first-child img{width:8.75rem!important;height:auto!important}
+.v6 .mobile-menu summary{display:flex;width:2.75rem;height:2.75rem;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:var(--ri);color:#fff;cursor:pointer;list-style:none}
+.v6 .mobile-menu summary::-webkit-details-marker{display:none}
+.v6 .mobile-menu summary i{font-size:1.5rem}
+.v6 .mobile-menu nav{position:absolute;top:calc(100% + .5rem);right:0;z-index:55;display:flex;width:min(17rem,calc(100vw - 2rem));max-height:70vh;flex-direction:column;gap:.25rem;overflow-y:auto;padding:.75rem;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);background:#0C1B2E;box-shadow:0 1rem 2rem rgba(0,0,0,.28)}
+.v6 .mobile-menu nav a{display:flex;min-height:2.75rem;align-items:center;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.v6 .mobile-menu nav .mobile-partner-link{justify-content:center;margin-top:.25rem;background:var(--b);color:#fff;font-weight:600}
+}
+</style>
+<link rel="stylesheet" href="navigation.css">
+<script src="navigation.js" defer></script>
+</body>
+
+</html>

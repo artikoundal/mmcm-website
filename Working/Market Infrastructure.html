@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css');
+@import url('https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css');
+.lv{--b:#4479F5;--bl:#2F5FD0;--wash:#F3F6FC;--n:#0C1B2E;--n2:#13263F;--m:rgba(12,27,46,.76);--k:rgba(12,27,46,.12);--wk:rgba(255,255,255,.14);--r:16px;--ri:12px;font-family:'Inter',sans-serif;background:#fff;color:var(--n)}
+.lv .t-h1{font-size:84px;font-weight:600;letter-spacing:-.035em;line-height:1.03}
+.lv .t-h2{font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.lv .t-lead{font-size:24px;font-weight:500;line-height:1.35}
+.lv .t-body{font-size:18px;line-height:30px}
+.lv .t-cap{font-size:15px;line-height:1.5}
+.lv .tab{font-variant-numeric:tabular-nums}
+.lv .wrap{max-width:1440px;margin:0 auto;padding-left:160px;padding-right:64px}
+.lv .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 28px;border-radius:var(--r);font-size:17px;font-weight:600;white-space:nowrap;transition:background-color .2s}
+.lv .btn i{transition:transform .2s}.lv .btn:hover i{transform:translateX(4px)}
+.lv .b-blue{background:var(--b);color:#fff}.lv .b-blue:hover{background:var(--bl)}
+.lv .b-navy{background:var(--n);color:#fff}.lv .b-navy:hover{background:#1A2E4A}
+.lv a:focus-visible,.lv button:focus-visible,.lv input:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.lv .photo{overflow:hidden;border-radius:var(--r);background:var(--wash)}
+.lv .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.lv .mini{object-fit:contain;flex:none}
+.lv .bu-name{font-size:72px;font-weight:600;letter-spacing:-.04em;line-height:1}
+/* S2 pillars + diagram */
+.lv .pill{position:relative;display:flex;align-items:center;gap:12px;height:64px;padding:0 22px;border-radius:var(--ri);font-size:18px;font-weight:600;color:var(--n);overflow:hidden;transition:background-color .3s,color .3s}
+.lv .pill i{font-size:24px;color:var(--b);transition:color .3s}
+.lv .pill:hover{background:rgba(68,121,245,.08)}
+.lv .pill[aria-selected=true]{background:var(--b);color:#fff}
+.lv .pill[aria-selected=true] i{color:#fff}
+.lv .pill .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:rgba(255,255,255,.7)}
+.lv .pill[aria-selected=true] .bar.run{animation:fill 4s linear forwards}
+@keyframes fill{to{width:100%}}
+.lv .cm .ln,.lv .cm .rn{position:absolute;display:flex;align-items:center;gap:14px;padding:0 20px;border-radius:var(--ri);background:#fff;box-shadow:inset 0 0 0 1px var(--k);font-size:17px;font-weight:600;transition:box-shadow .35s,transform .35s,background-color .35s}
+.lv .cm .ln i,.lv .cm .rn i{font-size:22px;color:var(--b)}
+.lv .cm .cn{position:absolute;border-radius:var(--r);background:var(--n);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:background-color .4s,transform .4s}
+.lv .cm .path{fill:none;stroke:rgba(12,27,46,.22);stroke-width:2;transition:stroke .35s}
+.lv .cm .bracket{opacity:0;transition:opacity .35s}
+.lv .cm[data-mode=vis] .ln,.lv .cm[data-mode=vis] .rn{box-shadow:inset 0 0 0 2px var(--b)}
+.lv .cm[data-mode=vis] .path{stroke:var(--n)}
+.lv .cm[data-mode=price] .cn{background:var(--b);transform:scale(1.04)}
+.lv .cm[data-mode=part] .bracket{opacity:1}
+.lv .cm[data-mode=part] .ln{background:#EAF0FE}
+.lv .cm[data-mode=tx] .path{stroke:var(--b);stroke-dasharray:8 8;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+/* DigiELV diagram */
+.lv .dg .nd{position:absolute;display:flex;align-items:center;gap:14px;font-size:19px;font-weight:600;cursor:default}
+.lv .dg .nd .ic{display:flex;width:56px;height:56px;align-items:center;justify-content:center;border-radius:var(--ri);background:#fff;box-shadow:inset 0 0 0 1px var(--k);font-size:24px;color:var(--b);transition:background-color .25s,color .25s}
+.lv .dg .nd:hover .ic{background:var(--b);color:#fff}
+.lv .dg .route{fill:none;stroke:rgba(12,27,46,.28);stroke-width:2;transition:stroke .25s,stroke-width .25s}
+.lv .dg:has(.n1:hover) .r1,.lv .dg:has(.n2:hover) .r2,.lv .dg:has(.n3:hover) .r3,.lv .dg:has(.n4:hover) .r4,.lv .dg:has(.ncd:hover) .route{stroke:var(--b);stroke-width:3}
+/* MottoFlip steps */
+.lv .mf-dot{display:flex;width:56px;height:56px;align-items:center;justify-content:center;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--b);font-size:17px;font-weight:700;color:var(--bl);position:relative;z-index:2}
+/* EPR */
+.lv .ep-side{border-radius:var(--r);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--wk);padding:28px;min-height:244px}
+.lv .flow{stroke:#9DBBFF;stroke-width:2;stroke-dasharray:6 8;animation:dash 1.2s linear infinite;fill:none}
+.lv .flow.rev{animation-direction:reverse}
+/* chain */
+.lv .stop{display:flex;width:64px;height:64px;align-items:center;justify-content:center;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px var(--b);font-size:28px;color:var(--b);position:relative;z-index:2;transition:background-color .25s,color .25s}
+.lv .stage:hover .stop{background:var(--b);color:#fff}
+/* road + car */
+.lv .spine{position:absolute;left:20px;width:88px;z-index:30;pointer-events:none;border-radius:44px;background:rgba(214,226,253,.30);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),0 10px 30px -10px rgba(12,27,46,.18)}
+.lv .spine::after{content:"";position:absolute;left:43px;top:30px;bottom:30px;width:2.5px;background:repeating-linear-gradient(180deg,rgba(68,121,245,.85) 0 14px,transparent 14px 32px)}
+.lv-rig{position:absolute;left:6px;top:0;z-index:40;width:116px;height:155px;pointer-events:none;will-change:transform}
+.lv-rig .turn{width:116px;height:155px;scale:.73;transform-origin:58px 77px;transition:transform .5s cubic-bezier(.22,1,.36,1);position:relative}
+.lv-rig.up .turn{transform:rotate(180deg)}
+.lv-rig .car{position:relative;z-index:2;width:116px;height:155px;filter:drop-shadow(0 10px 12px rgba(12,27,46,.35))}
+.lv-rig .beam{position:absolute;z-index:1;top:128px;width:52px;height:120px;background:linear-gradient(180deg,rgba(255,250,225,.95),rgba(190,215,255,.35) 55%,rgba(190,215,255,0));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(2px);opacity:.8}
+.lv,.lv button,.lv input{font-family:'Inter',sans-serif}
+.lv img{max-width:100%}
+.lv h1,.lv h2{background-image:linear-gradient(100deg,#0C1B2E 6.17%,#1E3F8F 54.38%,#4479F5 93.83%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.lv section.text-white h1,.lv section.text-white h2{background-image:linear-gradient(100deg,#FFFFFF 6.17%,#FFFFFF 45.62%,#A9C2FB 93.83%)}
+@media(max-width:1440px){
+  .lv .cm,.lv .dg{height:auto!important;padding:24px}
+  .lv .cm>[data-name="diagram inner canvas"],.lv .dg>[data-name="diagram inner canvas"]{position:static!important;display:grid;width:auto!important;height:auto!important;gap:12px}
+  .lv .cm>[data-name="diagram inner canvas"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv .dg>[data-name="diagram inner canvas"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv .cm svg,.lv .dg svg{display:none}
+  .lv .cm .ln,.lv .cm .rn,.lv .dg .nd{position:static!important;width:auto!important;height:auto!important;min-height:64px;padding:12px;transform:none!important}
+  .lv .cm .cn{position:static!important;grid-column:1/-1;width:auto!important;height:auto!important;min-height:140px;padding:20px}
+  .lv .dg>[data-name="diagram inner canvas"]>p{display:none}
+  .lv .dg .ncd{grid-column:1/-1;order:0}
+}
+@media(max-width:1100px){
+  .lv .wrap{padding-left:48px;padding-right:48px}
+  .lv [data-name="header layout row"]{padding-left:48px;padding-right:48px}
+  .lv .t-h1{font-size:clamp(56px,8vw,84px)}
+  .lv .t-h2{font-size:clamp(44px,6vw,64px)}
+  .lv .bu-name{font-size:clamp(48px,6vw,64px)}
+  .lv [data-name="stats figures grid"]>div{padding-left:24px;padding-right:24px}
+  .lv [data-name="stats figures grid"] .tab{font-size:clamp(44px,6vw,72px)}
+  .lv [data-name="value chain stages list"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lv [data-name="value chain track line"]{display:none}
+  .lv [data-name="micro participant cards grid"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lv [data-name="MMCM service offerings row"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv-rig,.lv .spine{display:none}
+}
+@media(max-width:1350px){
+  .lv [data-name="stats figures grid"] .tab{font-size:clamp(52px,5.5vw,70px)}
+}
+@media(max-width:900px){
+  .lv [class*="grid-cols-12"]{grid-template-columns:minmax(0,1fr)!important}
+  .lv [class*="grid-cols-12"]>[class*="col-span-"],.lv [class*="grid-cols-12"]>[class*="col-start-"]{grid-column:1/-1!important}
+  .lv [data-name="tab buttons grid"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv [data-name="EPR auction flow diagram"]{grid-template-columns:minmax(0,1fr);gap:12px}
+  .lv [data-name="EPR auction flow diagram"]>[data-name="empty spacer grid cell"]{display:none}
+  .lv [data-name="EPR auction flow diagram"]>div.relative{min-height:42px}
+  .lv [data-name="EPR auction flow diagram"]>div.relative svg{transform:rotate(90deg)}
+  .lv [data-name="MottoFlip journey timeline"]>div:first-child{display:none}
+  .lv [data-name="MottoFlip journey timeline"] ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .lv [data-name="value chain stages list"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+  .lv [data-name="header layout row"]{height:auto;min-height:76px;padding-top:14px;padding-bottom:14px;gap:14px;flex-wrap:wrap}
+  .lv [data-name="header layout row"]>a:first-child img{width:148px!important;height:auto!important}
+  .lv [data-name="main navigation"]{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:8px 0 2px;font-size:14px}
+}
+@media(max-width:760px){
+  .lv .wrap{padding-left:24px;padding-right:24px}
+  .lv [data-name="header layout row"]{padding:14px 24px;gap:12px}
+  .lv [data-name="header layout row"]>.btn{height:42px!important;padding:0 12px!important;font-size:13px!important}
+  .lv [data-name="main navigation"]{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .lv [data-name="main navigation"] a{flex:none;white-space:nowrap}
+  .lv .t-h1{font-size:clamp(44px,12vw,68px);line-height:1.04}
+  .lv .t-h2{font-size:clamp(36px,9vw,52px);line-height:1.08}
+  .lv .bu-name{font-size:clamp(40px,11vw,60px)}
+  .lv .t-lead{font-size:20px;line-height:1.4}
+  .lv .t-body{font-size:16px;line-height:1.7}
+  .lv .wrap.py-28{padding-top:64px;padding-bottom:64px}
+  .lv [class*="grid-cols-12"]{grid-template-columns:minmax(0,1fr)!important}
+  .lv [class*="grid-cols-12"]>[class*="col-span-"],.lv [class*="grid-cols-12"]>[class*="col-start-"]{grid-column:1/-1!important}
+  .lv [data-name="hero content wrapper"]{padding-top:28px;padding-bottom:56px}
+  .lv [data-name="hero headline text"]{margin-top:28px}
+  .lv [data-name="hero subcontent grid"]{grid-template-columns:minmax(0,1fr);gap:28px}
+  .lv [data-name="hero body description paragraph"]{grid-column:1/-1}
+  .lv [data-name="breadcrumb navigation"]{height:auto;flex-wrap:wrap}
+  .lv [data-name="tab buttons grid"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv .pill{height:auto;min-height:58px;padding:10px;font-size:14px;gap:8px}
+  .lv .pill i{font-size:20px}
+  .lv .cm,.lv .dg{padding:14px}
+  .lv .cm>[data-name="diagram inner canvas"],.lv .dg>[data-name="diagram inner canvas"]{grid-template-columns:minmax(0,1fr)}
+  .lv .cm .cn,.lv .dg .ncd{grid-column:1}
+  .lv .dg .nd{font-size:16px}
+  .lv .dg .ncd{min-height:210px}
+  .lv [data-name="DigiELV title and icon column"],.lv [data-name="EPR title and icon column"]{gap:16px}
+  .lv .mini{width:76px!important;height:76px!important}
+  .lv [data-name="CAFE heading row"] .mini,.lv [data-name="MottoFlip heading row"] .mini,.lv [data-name="components heading row"] .mini{width:76px!important;height:76px!important}
+  .lv [data-name="CAFE photo"],.lv [data-name="MottoFlip photo"],.lv [data-name="components banner photo"]{height:300px!important}
+  .lv [data-name="EPR auction flow diagram"]{grid-template-columns:minmax(0,1fr);gap:12px}
+  .lv [data-name="EPR auction flow diagram"]>[data-name="empty spacer grid cell"]{display:none}
+  .lv [data-name="EPR auction flow diagram"]>div.relative{min-height:42px}
+  .lv [data-name="EPR auction flow diagram"]>div.relative svg{transform:rotate(90deg)}
+  .lv .ep-side{min-height:0;padding:22px}
+  .lv [data-name="value chain stages list"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .lv [data-name="value chain footer row"]{grid-template-columns:minmax(0,1fr);gap:24px}
+  .lv [data-name="value chain call-to-action column"]{justify-content:flex-start}
+  .lv [data-name="MottoFlip journey timeline"]>div:first-child{display:none}
+  .lv [data-name="MottoFlip journey timeline"] ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .lv [data-name="micro participant cards grid"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .lv [data-name="MMCM service offerings row"]{grid-template-columns:minmax(0,1fr)}
+  .lv [data-name="MMCM service offerings row"]>div{border-left:0;border-top:1px solid rgba(255,255,255,.25)}
+  .lv [data-name="MMCM service offerings row"]>div:first-child{border-top:0}
+  .lv [data-name="footer content grid"]{grid-template-columns:minmax(0,1fr);gap:32px}
+  .lv [data-name="footer content grid"]>[class*="col-span-"]{grid-column:1/-1}
+  .lv [data-name="footer bottom bar"]{align-items:flex-start;flex-direction:column;gap:20px}
+  .lv [data-name="copyright and legal links row"],.lv [data-name="attributed power-by and back-to-top row"]{flex-wrap:wrap;gap:16px}
+  .lv [data-name="footer email contact link"]{font-size:22px}
+  .lv [data-name="stats figures grid"]{gap:20px}
+  .lv [data-name="stats figures grid"]>div{padding-left:16px;padding-right:16px}
+  .lv [data-name="stats figures grid"] .tab{font-size:clamp(36px,10vw,56px)}
+}
+@media(max-width:480px){
+  .lv [data-name="header layout row"]{justify-content:space-between}
+  .lv [data-name="header layout row"]>a:first-child img{width:124px!important}
+  .lv [data-name="header layout row"]>.btn{font-size:12px!important}
+  .lv [data-name="value chain stages list"]{grid-template-columns:minmax(0,1fr)}
+  .lv [data-name="micro participant cards grid"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv [data-name="stats figures grid"]{grid-template-columns:minmax(0,1fr)}
+  .lv [data-name="stats figures grid"]>div{padding:0 0 18px;border:0}
+  .lv [data-name="stats figures grid"]>div+div{padding:18px 0 0;border-top:1px solid rgba(255,255,255,.15)}
+}
+</style>
+<div class="lv relative overflow-hidden" data-kid="1" data-name="page layout container">
+<!-- HERO (dark photo) -->
+<section aria-labelledby="mi-h1" class="relative bg-[#0C1B2E] text-white" data-kid="1-1" data-name="hero section with dark photo background">
+<div class="absolute inset-0" data-kid="1-1-1" data-name="hero background image wrapper">
+<img alt="End-of-life vehicles at a recycling yard. Photo by Luis Quintero on Pexels" class="h-full w-full object-cover" data-kid="1-1-1-1" data-name="hero background vehicle recycling photo" decoding="async" loading="lazy" src="https://images.pexels.com/photos/2035016/pexels-photo-2035016.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800&amp;q=80" style="object-position:center 60%"/>
+<div class="absolute inset-0" data-kid="1-1-1-2" data-name="hero gradient overlay" style="background:linear-gradient(90deg,rgba(12,27,46,.97) 0%,rgba(12,27,46,.9) 42%,rgba(12,27,46,.62) 72%,rgba(12,27,46,.5) 100%)"></div>
+<div class="absolute inset-x-0 bottom-0 h-40" data-kid="1-1-1-3" data-name="hero bottom gradient fade" style="background:linear-gradient(0deg,rgba(12,27,46,.9),rgba(12,27,46,0))"></div>
+</div>
+<header class="relative z-[45] border-b border-white/10" data-kid="1-1-2" data-name="site header bar">
+<div class="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-[160px] pr-16" data-kid="1-1-2-1" data-name="header layout row">
+<a aria-label="MMCM home" data-kid="1-1-2-1-1" data-name="MMCM logo home link" href="Homepage.html"><img alt="MMCM, Meta Materials Circular Markets" data-kid="1-1-2-1-1-1" data-name="MMCM logo image" decoding="async" loading="lazy" src="assets/market-infrastructure/mmcm-logo.svg" style="width:178px;height:48px"/></a>
+<nav aria-label="Primary" class="flex items-center gap-9 text-[16px] font-medium text-white/80" data-kid="1-1-2-1-2" data-name="main navigation"><a class="mmcm-home-nav" href="Homepage.html">Home</a><details class="mmcm-page-group mmcm-about-group"><summary>About MMCM</summary><div class="mmcm-page-menu"><a href="About%20Us.html">About MMCM</a><a href="Our%20Story.html">Our Story</a><a href="Vision%20%26%20Purpose.html">Vision & Purpose</a><a href="Leadership.html">Leadership</a><a href="Governance.html">Governance</a><a href="Why%20MMCM.html">Why MMCM</a></div></details><details class="mmcm-page-group mmcm-build-group mmcm-current"><summary>What We Build</summary><div class="mmcm-page-menu"><a href="What%20We%20Build.html">What We Build</a><details class="mmcm-subgroup"><summary>Market Infrastructure</summary><div class="mmcm-submenu"><a href="Market%20Infrastructure.html" aria-current="page">Market Infrastructure overview</a><a href="DigiELV.html">DigiELV</a><span class="mmcm-link-pending">Mottoflip</span><span class="mmcm-link-pending">EPR Marketplace</span><span class="mmcm-link-pending">CAFÉ</span><span class="mmcm-link-pending">Components</span></div></details><details class="mmcm-subgroup"><summary>Standards & Methodologies</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">Carbon Methodology</span><span class="mmcm-link-pending">E-waste Methodology</span><span class="mmcm-link-pending">Component Reuse Standards</span></div></details><details class="mmcm-subgroup"><summary>Digital Trust Infrastructure</summary><div class="mmcm-submenu"><span class="mmcm-link-pending">AutoLoop</span><span class="mmcm-link-pending">ERP</span><span class="mmcm-link-pending">DMRV & Components</span></div></details><span class="mmcm-link-pending">ELV Carbon Projects</span></div></details><span class="mmcm-nav-pending">Ecosystem</span><details class="mmcm-page-group mmcm-insights-group"><summary>Insights</summary><div class="mmcm-page-menu"><span class="mmcm-link-pending">Insights</span><span class="mmcm-link-pending">Blogs</span><span class="mmcm-link-pending">Media & Announcements</span></div></details><span class="mmcm-nav-pending">Careers</span><span class="mmcm-nav-pending">Contact</span></nav>
+<a class="btn b-blue" data-kid="1-1-2-1-3" data-name="partner call-to-action button" href="/partner" style="height:48px;padding:0 22px;font-size:16px">Partner with MMCM <i class="ph-bold ph-arrow-up-right" data-kid="1-1-2-1-3-1" data-name="arrow up-right icon"></i></a>
+</div>
+</header>
+<div class="wrap relative pt-10 pb-24" data-kid="1-1-3" data-name="hero content wrapper">
+<nav aria-label="Breadcrumb" class="hc t-cap flex h-6 items-center gap-2 text-white/70" data-kid="1-1-3-1" data-name="breadcrumb navigation"><a class="hover:text-white" data-kid="1-1-3-1-1" data-name="breadcrumb home link" href="Homepage.html">Home</a><i class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-3-1-2" data-name="breadcrumb separator icon"></i><a class="hover:text-white" data-kid="1-1-3-1-3" data-name="breadcrumb What We Build link" href="What%20We%20Build.html">What We Build</a><i class="ph-bold ph-caret-right text-[12px]" data-kid="1-1-3-1-4" data-name="breadcrumb separator icon"></i><span class="font-semibold text-white" data-kid="1-1-3-1-5" data-name="breadcrumb current page label">Market Infrastructure</span></nav>
+<h1 class="hc t-h1 mt-10 max-w-[860px]" data-kid="1-1-3-2" data-name="hero headline text" id="mi-h1">Market Infrastructure for a Circular Economy</h1>
+<div class="mt-10 grid grid-cols-12 items-end gap-10" data-kid="1-1-3-3" data-name="hero subcontent grid">
+<div class="col-span-6" data-kid="1-1-3-3-1" data-name="hero lead column">
+<p class="hc t-lead max-w-[560px]" data-kid="1-1-3-3-1-1" data-name="hero lead paragraph">Building the markets and mechanisms that connect supply, demand and value.</p>
+<a class="hc btn b-blue mt-9" data-kid="1-1-3-3-1-2" data-name="learn more call-to-action button" href="#mi-h2">Learn More <i class="ph-bold ph-arrow-down" data-kid="1-1-3-3-1-2-1" data-name="arrow down icon"></i></a>
+</div>
+<p class="hc t-body col-span-5 col-start-8 text-white/85" data-kid="1-1-3-3-2" data-name="hero body description paragraph">MMCM creates digital marketplaces and market infrastructure that help participants access circular opportunities efficiently. Our platforms connect different stages of the vehicle lifecycle with organised markets and new forms of value.</p>
+</div>
+</div>
+</section>
+<!-- MAKING CIRCULAR MARKETS WORK -->
+<section aria-labelledby="mi-h2" class="bg-white" data-kid="1-2" data-name="market functions section">
+<div class="wrap pt-24 pb-24" data-kid="1-2-1" data-name="market functions section container">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-2-1-1" data-name="section heading grid">
+<h2 class="t-h2 col-span-7 rv" data-kid="1-2-1-1-1" data-name="section heading text" id="mi-h2">Making Circular Markets Work</h2>
+<p class="t-lead col-span-5 rv" data-kid="1-2-1-1-2" data-name="section lead text">Circular value needs a market around it.</p>
+</div>
+<p class="t-body mt-8 max-w-[880px] text-[var(--m)] rv" data-kid="1-2-1-2" data-name="section description paragraph">MMCM builds market infrastructure across the automotive circular economy, connecting vehicle retirement, Certificates of Deposit, EPR credits, reusable components and other emerging circular value streams with organised demand. By enabling visibility, price discovery, structured participation and efficient transactions, MMCM turns circular value into markets that can operate at scale.</p>
+<div aria-label="Market functions" class="mt-14 rounded-[var(--r)] bg-[var(--wash)] p-2 rv" data-kid="1-2-1-3" data-name="market functions tablist" role="tablist">
+<div class="grid grid-cols-4 gap-2" data-kid="1-2-1-3-1" data-name="tab buttons grid">
+<button aria-selected="true" class="pill" data-dynamic="true" data-kid="1-2-1-3-1-1" data-m="vis" data-name="visibility function tab" data-reason="aria-selected attribute rewritten and diagram data-mode switched by autoplay/click script" role="tab"><i class="ph-bold ph-eye" data-kid="1-2-1-3-1-1-1" data-name="eye icon"></i>Visibility<span class="bar" data-dynamic="true" data-kid="1-2-1-3-1-1-2" data-name="tab autoplay progress bar" data-reason="animation run class added/removed by timer script to fill width"></span></button>
+<button aria-selected="false" class="pill" data-dynamic="true" data-kid="1-2-1-3-1-2" data-m="price" data-name="price discovery function tab" data-reason="aria-selected attribute rewritten and diagram data-mode switched by autoplay/click script" role="tab"><i class="ph-bold ph-scales" data-kid="1-2-1-3-1-2-1" data-name="scales icon"></i>Price discovery<span class="bar" data-dynamic="true" data-kid="1-2-1-3-1-2-2" data-name="tab autoplay progress bar" data-reason="animation run class added/removed by timer script to fill width"></span></button>
+<button aria-selected="false" class="pill" data-dynamic="true" data-kid="1-2-1-3-1-3" data-m="part" data-name="structured participation function tab" data-reason="aria-selected attribute rewritten and diagram data-mode switched by autoplay/click script" role="tab"><i class="ph-bold ph-users-three" data-kid="1-2-1-3-1-3-1" data-name="users three icon"></i>Structured participation<span class="bar" data-dynamic="true" data-kid="1-2-1-3-1-3-2" data-name="tab autoplay progress bar" data-reason="animation run class added/removed by timer script to fill width"></span></button>
+<button aria-selected="false" class="pill" data-dynamic="true" data-kid="1-2-1-3-1-4" data-m="tx" data-name="efficient transactions function tab" data-reason="aria-selected attribute rewritten and diagram data-mode switched by autoplay/click script" role="tab"><i class="ph-bold ph-arrows-left-right" data-kid="1-2-1-3-1-4-1" data-name="arrows left-right icon"></i>Efficient transactions<span class="bar" data-dynamic="true" data-kid="1-2-1-3-1-4-2" data-name="tab autoplay progress bar" data-reason="animation run class added/removed by timer script to fill width"></span></button>
+</div>
+</div>
+<div class="cm relative mt-4 rounded-[var(--r)] bg-[var(--wash)] rv" data-dynamic="true" data-kid="1-2-1-4" data-mode="vis" data-name="market functions diagram" data-reason="data-mode attribute rewritten by tab autoplay script" style="height:396px">
+<div class="absolute" data-kid="1-2-1-4-1" data-name="diagram inner canvas" style="left:32px;top:40px;width:1152px;height:316px">
+<svg aria-hidden="true" class="absolute inset-0" data-kid="1-2-1-4-1-1" data-name="diagram connector paths and bracket SVG" height="316" width="1152">
+<rect class="bracket" fill="none" height="344" rx="16" stroke="#4479F5" stroke-dasharray="6 6" stroke-width="2" width="328" x="-14" y="-14"></rect>
+<path class="path" d="M300 28 H363 V158 H426"></path>
+<path class="path" d="M300 116 H363 V158 H426"></path>
+<path class="path" d="M300 200 H363 V158 H426"></path>
+<path class="path" d="M300 288 H363 V158 H426"></path>
+<path class="path" d="M726 158 H852"></path>
+</svg>
+<div class="ln" data-kid="1-2-1-4-1-2" data-name="vehicle retirement node" style="left:0;top:0;width:300px;height:56px"><i class="ph-bold ph-car" data-kid="1-2-1-4-1-2-1" data-name="car icon"></i>Vehicle retirement</div>
+<div class="ln" data-kid="1-2-1-4-1-3" data-name="certificates of deposit node" style="left:0;top:88px;width:300px;height:56px"><i class="ph-bold ph-certificate" data-kid="1-2-1-4-1-3-1" data-name="certificate icon"></i>Certificates of Deposit</div>
+<div class="ln" data-kid="1-2-1-4-1-4" data-name="EPR credits node" style="left:0;top:172px;width:300px;height:56px"><i class="ph-bold ph-leaf" data-kid="1-2-1-4-1-4-1" data-name="leaf icon"></i>EPR credits</div>
+<div class="ln" data-kid="1-2-1-4-1-5" data-name="reusable components node" style="left:0;top:260px;width:300px;height:56px"><i class="ph-bold ph-gear-six" data-kid="1-2-1-4-1-5-1" data-name="gear icon"></i>Reusable components</div>
+<div class="cn" data-kid="1-2-1-4-1-6" data-name="market infrastructure center node" style="left:426px;top:78px;width:300px;height:160px"><img alt="" aria-hidden="true" class="mini" data-kid="1-2-1-4-1-6-1" data-name="market icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/v6/market.png" style="width:72px;height:72px"/><p class="mt-2 text-[19px] font-semibold" data-kid="1-2-1-4-1-6-2" data-name="center node title text">MMCM market infrastructure</p></div>
+<div class="rn" data-kid="1-2-1-4-1-7" data-name="organised demand node" style="left:852px;top:122px;width:300px;height:72px"><i class="ph-bold ph-storefront" data-kid="1-2-1-4-1-7-1" data-name="storefront icon"></i>Organised demand</div>
+</div>
+</div>
+</div>
+</section>
+<!-- DIGIELV -->
+<section aria-labelledby="mi-dig" class="bg-white" data-kid="1-3" data-name="DigiELV section" id="digielv">
+<div class="wrap pb-24" data-kid="1-3-1" data-name="DigiELV section container">
+<div class="grid grid-cols-12 items-end gap-10 border-t border-[var(--k)] pt-20" data-kid="1-3-1-1" data-name="DigiELV heading grid">
+<div class="col-span-7 flex items-end gap-8 rv" data-kid="1-3-1-1-1" data-name="DigiELV title and icon column">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-3-1-1-1-1" data-name="digital certificate of deposit image" decoding="async" loading="lazy" src="assets/market-infrastructure/mi/cd.png" style="width:150px;height:150px"/>
+<div class="pb-2" data-kid="1-3-1-1-1-2" data-name="DigiELV heading wrapper"><h2 class="bu-name" data-kid="1-3-1-1-1-2-1" data-name="DigiELV business name heading" id="mi-dig">DigiELV</h2><p class="t-lead mt-3 text-[var(--bl)]" data-kid="1-3-1-1-1-2-2" data-name="DigiELV tagline text">Powering the market for Certificates of Deposit.</p></div>
+</div>
+<div class="col-span-5 rv" data-kid="1-3-1-1-2" data-name="DigiELV description column">
+<p class="t-body text-[var(--m)]" data-kid="1-3-1-1-2-1" data-name="DigiELV description paragraph">DigiELV is a Ministry of Road Transport and Highways-authorised digital marketplace for Certificates of Deposit (CDs) created through authorised vehicle scrappage. It connects Certificate of Deposit owners, buyers, dealers and the RVSF ecosystem, helping the economic benefits of formal vehicle retirement move more efficiently through the market.</p>
+</div>
+</div>
+<div class="dg relative mt-12 rounded-[var(--r)] bg-[var(--wash)] rv" data-kid="1-3-1-2" data-name="DigiELV flow diagram" style="height:420px">
+<div class="absolute" data-kid="1-3-1-2-1" data-name="diagram inner canvas" style="left:40px;top:40px;width:1136px;height:340px">
+<p class="absolute left-0 top-0 text-[16px] font-semibold text-[var(--bl)]" data-kid="1-3-1-2-1-1" data-name="supply column label">Supply</p>
+<p class="absolute right-0 top-0 text-[16px] font-semibold text-[var(--bl)]" data-kid="1-3-1-2-1-2" data-name="demand column label">Demand</p>
+<svg aria-hidden="true" class="absolute inset-0" data-kid="1-3-1-2-1-3" data-name="DigiELV flow route SVG" height="340" width="1136">
+<defs><marker id="ah" markerheight="10" markerwidth="10" orient="auto" refx="8" refy="5"><path d="M0 0 L10 5 L0 10 z" fill="#4479F5"></path></marker></defs>
+<path class="route r1 draw" d="M250 120 H344 V200 H430" marker-end="url(#ah)" pathlength="1"></path>
+<path class="route r2 draw" d="M250 280 H344 V200 H430" marker-end="url(#ah)" pathlength="1"></path>
+<path class="route r3 draw" d="M706 200 H792 V120 H890" marker-end="url(#ah)" pathlength="1"></path>
+<path class="route r4 draw" d="M706 200 H792 V280 H890" marker-end="url(#ah)" pathlength="1"></path>
+</svg>
+<div class="nd n1" data-kid="1-3-1-2-1-4" data-name="RVSF ecosystem supply node" style="left:0;top:92px"><span class="ic" data-kid="1-3-1-2-1-4-1" data-name="node icon container"><i class="ph-bold ph-warehouse" data-kid="1-3-1-2-1-4-1-1" data-name="warehouse icon"></i></span>RVSF ecosystem</div>
+<div class="nd n2" data-kid="1-3-1-2-1-5" data-name="CD owners supply node" style="left:0;top:252px"><span class="ic" data-kid="1-3-1-2-1-5-1" data-name="node icon container"><i class="ph-bold ph-user" data-kid="1-3-1-2-1-5-1-1" data-name="user icon"></i></span>CD owners</div>
+<div class="nd ncd absolute flex-col justify-center rounded-[var(--r)] bg-[#0C1B2E] text-center text-white" data-kid="1-3-1-2-1-6" data-name="certificate of deposit center node" style="left:440px;top:76px;width:256px;height:248px;gap:0">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-3-1-2-1-6-1" data-name="deposit certificate image" decoding="async" loading="lazy" src="assets/market-infrastructure/mi/cd.png" style="width:96px;height:96px"/>
+<p class="mt-3 text-[22px] font-semibold" data-kid="1-3-1-2-1-6-2" data-name="center node title text">Certificate of Deposit</p>
+<p class="mt-1 text-[15px] font-medium text-white/70" data-kid="1-3-1-2-1-6-3" data-name="center node subtitle text">Traded on DigiELV</p>
+</div>
+<div class="nd n3" data-kid="1-3-1-2-1-7" data-name="buyers demand node" style="left:900px;top:92px"><span class="ic" data-kid="1-3-1-2-1-7-1" data-name="node icon container"><i class="ph-bold ph-handshake" data-kid="1-3-1-2-1-7-1-1" data-name="handshake icon"></i></span>Buyers</div>
+<div class="nd n4" data-kid="1-3-1-2-1-8" data-name="dealers demand node" style="left:900px;top:252px"><span class="ic" data-kid="1-3-1-2-1-8-1" data-name="node icon container"><i class="ph-bold ph-storefront" data-kid="1-3-1-2-1-8-1-1" data-name="storefront icon"></i></span>Dealers</div>
+</div>
+</div>
+<a class="btn b-blue mt-10 rv" data-kid="1-3-1-3" data-name="explore DigiELV call-to-action button" href="DigiELV.html">Explore DigiELV <i class="ph-bold ph-arrow-right" data-kid="1-3-1-3-1" data-name="arrow right icon"></i></a>
+</div>
+</section>
+<!-- PARTICIPATION AT SCALE -->
+<section aria-labelledby="mi-proof" class="bg-[#0C1B2E] text-white" data-kid="1-4" data-name="market participation stats section">
+<div class="wrap py-24" data-kid="1-4-1" data-name="stats section container">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-4-1-1" data-name="stats section grid">
+<div class="col-span-4 rv" data-kid="1-4-1-1-1" data-name="stats heading column">
+<h2 class="text-[44px] font-semibold leading-[1.08] tracking-[-.03em]" data-kid="1-4-1-1-1-1" data-name="stats heading text" id="mi-proof">Market Participation at Scale</h2>
+<p class="t-body mt-6 text-white/80" data-kid="1-4-1-1-1-2" data-name="stats description paragraph">DigiELV demonstrates MMCM’s ability to build and scale digital market infrastructure for automotive circularity. Its growing participation connects Certificate of Deposit owners, buyers and dealers through an organised market mechanism at national scale.</p>
+</div>
+<div class="col-span-8 col-start-5 rv" data-kid="1-4-1-1-2" data-name="stats figures column">
+<div class="grid grid-cols-2" data-kid="1-4-1-1-2-1" data-name="stats figures grid">
+<div class="pr-12" data-kid="1-4-1-1-2-1-1" data-name="trades stat block"><p class="tab text-[88px] font-semibold leading-none tracking-[-.045em]" data-kid="1-4-1-1-2-1-1-1" data-name="trades stat number">320,000<span class="text-[var(--b)]" data-kid="1-4-1-1-2-1-1-1-1" data-name="plus sign accent">+</span></p><p class="mt-4 flex items-center gap-2 text-[20px] font-semibold text-white/90" data-kid="1-4-1-1-2-1-1-2" data-name="trades stat label"><i class="ph-bold ph-arrows-left-right text-[var(--b)]" data-kid="1-4-1-1-2-1-1-2-1" data-name="trades icon"></i>Trades</p></div>
+<div class="border-l border-white/15 pl-12" data-kid="1-4-1-1-2-1-2" data-name="registered users stat block"><p class="tab text-[88px] font-semibold leading-none tracking-[-.045em]" data-kid="1-4-1-1-2-1-2-1" data-name="users stat number">445,000<span class="text-[var(--b)]" data-kid="1-4-1-1-2-1-2-1-1" data-name="plus sign accent">+</span></p><p class="mt-4 flex items-center gap-2 text-[20px] font-semibold text-white/90" data-kid="1-4-1-1-2-1-2-2" data-name="users stat label"><i class="ph-bold ph-users-three text-[var(--b)]" data-kid="1-4-1-1-2-1-2-2-1" data-name="users icon"></i>Registered users</p></div>
+</div>
+<p class="t-cap mt-10 flex items-center gap-2 border-t border-white/15 pt-6 font-medium text-white/75" data-kid="1-4-1-1-2-2" data-name="stats period caption"><i class="ph-bold ph-calendar-blank text-[var(--b)]" data-kid="1-4-1-1-2-2-1" data-name="calendar icon"></i>March 2025 – August 2026</p>
+</div>
+</div>
+</div>
+</section>
+<!-- MOTTOFLIP -->
+<section aria-labelledby="mi-mf" class="bg-white" data-kid="1-5" data-name="MottoFlip section" id="mottoflip">
+<div class="wrap grid grid-cols-12 items-center gap-14 py-28" data-kid="1-5-1" data-name="MottoFlip section container">
+<div class="photo col-span-5 rv" data-kid="1-5-1-1" data-name="MottoFlip photo" style="height:600px"><img alt="Man inspecting a car. Photo by Muhammad Hussain Ali on Unsplash" data-kid="1-5-1-1-1" data-name="car inspection photo image" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1670413326900-061541f0b3ca?auto=format&amp;w=1000&amp;q=80&amp;fit=crop" style="object-position:center"/></div>
+<div class="col-span-7" data-kid="1-5-1-2" data-name="MottoFlip content column">
+<div class="flex items-end gap-6 rv" data-kid="1-5-1-2-1" data-name="MottoFlip heading row">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-5-1-2-1-1" data-name="vehicle retirement icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/mi/retire.png" style="width:132px;height:132px"/>
+<h2 class="bu-name pb-3" data-kid="1-5-1-2-1-2" data-name="MottoFlip business name heading" id="mi-mf">MottoFlip</h2>
+</div>
+<p class="t-lead mt-6 text-[var(--bl)] rv" data-kid="1-5-1-2-2" data-name="MottoFlip tagline text">Making authorised vehicle retirement accessible.</p>
+<p class="t-body mt-5 text-[var(--m)] rv" data-kid="1-5-1-2-3" data-name="MottoFlip description paragraph">MottoFlip is MMCM’s consumer-facing vehicle retirement platform. It connects vehicle owners with authorised scrappage infrastructure and manages the journey from onboarding and valuation to fulfilment and responsible retirement.</p>
+<div class="mf relative mt-12 rv" data-kid="1-5-1-2-4" data-name="MottoFlip journey timeline">
+<div class="absolute" data-kid="1-5-1-2-4-1" data-name="progress track line" style="left:28px;right:calc(25% + 8px);top:27px;height:2px;background:rgba(12,27,46,.14)">
+<div class="mf-fill absolute inset-y-0 left-0 bg-[var(--b)]" data-dynamic="true" data-kid="1-5-1-2-4-1-1" data-name="progress track fill" data-reason="width animated from 0 to 100% by gsap timeline on scroll" style="width:0"></div>
+<i class="mf-car ph-fill ph-car-profile absolute text-[28px] text-[var(--b)]" data-dynamic="true" data-kid="1-5-1-2-4-1-2" data-name="animated car profile icon" data-reason="left position animated from 0% to 100% by gsap timeline on scroll" style="left:0;top:-30px;transform:translateX(-50%)"></i>
+</div>
+<ol class="relative grid grid-cols-4 gap-4" data-kid="1-5-1-2-4-2" data-name="journey steps list">
+<li data-kid="1-5-1-2-4-2-1" data-name="onboarding step"><span class="mf-dot tab" data-kid="1-5-1-2-4-2-1-1" data-name="step number dot">01</span><p class="mt-5 text-[18px] font-semibold" data-kid="1-5-1-2-4-2-1-2" data-name="step title text">Onboarding</p></li>
+<li data-kid="1-5-1-2-4-2-2" data-name="valuation step"><span class="mf-dot tab" data-kid="1-5-1-2-4-2-2-1" data-name="step number dot">02</span><p class="mt-5 text-[18px] font-semibold" data-kid="1-5-1-2-4-2-2-2" data-name="step title text">Valuation</p></li>
+<li data-kid="1-5-1-2-4-2-3" data-name="fulfilment step"><span class="mf-dot tab" data-kid="1-5-1-2-4-2-3-1" data-name="step number dot">03</span><p class="mt-5 text-[18px] font-semibold" data-kid="1-5-1-2-4-2-3-2" data-name="step title text">Fulfilment</p></li>
+<li data-kid="1-5-1-2-4-2-4" data-name="responsible retirement step"><span class="relative z-[2] flex h-14 items-center gap-3 rounded-[var(--r)] bg-[#0C1B2E] px-5 text-white" data-kid="1-5-1-2-4-2-4-1" data-name="step number and recycle icon pill"><span class="tab text-[17px] font-bold text-[#9DBBFF]" data-kid="1-5-1-2-4-2-4-1-1" data-name="step number text">04</span><i class="ph-fill ph-recycle text-[22px] text-[var(--b)]" data-kid="1-5-1-2-4-2-4-1-2" data-name="recycle icon"></i></span><p class="mt-5 text-[18px] font-semibold" data-kid="1-5-1-2-4-2-4-2" data-name="step title text">Responsible retirement</p></li>
+</ol>
+</div>
+<a class="btn b-blue mt-12 rv" data-kid="1-5-1-2-5" data-name="explore MottoFlip call-to-action button" href="/mottoflip">Explore MottoFlip <i class="ph-bold ph-arrow-right" data-kid="1-5-1-2-5-1" data-name="arrow right icon"></i></a>
+</div>
+</div>
+</section>
+<!-- EPR MARKETPLACE -->
+<section aria-labelledby="mi-epr" class="bg-[#0C1B2E] text-white" data-kid="1-6" data-name="EPR marketplace section" id="epr">
+<div class="wrap py-28" data-kid="1-6-1" data-name="EPR section container">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-6-1-1" data-name="EPR heading grid">
+<div class="col-span-7 flex items-end gap-8 rv" data-kid="1-6-1-1-1" data-name="EPR title and icon column">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-6-1-1-1-1" data-name="deposit certificate icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/mi/epr.png" style="width:150px;height:150px"/>
+<div class="pb-2" data-kid="1-6-1-1-1-2" data-name="EPR heading wrapper"><h2 class="bu-name" data-kid="1-6-1-1-1-2-1" data-name="EPR business name heading" id="mi-epr">EPR Marketplace</h2><p class="t-lead mt-4 text-[#9DBBFF]" data-kid="1-6-1-1-1-2-2" data-name="EPR tagline text">Bringing transparent price discovery to ELV EPR credits.</p></div>
+</div>
+<p class="t-body col-span-5 text-white/80 rv" data-kid="1-6-1-1-2" data-name="EPR description paragraph">MMCM’s EPR Marketplace connects Registered Vehicle Scrapping Facilities (RVSFs) with OEMs and producers for ELV EPR credit transactions. A Uniform Price Auction mechanism uses buyer and seller bids to determine a Market Clearing Price, supporting transparent and market-driven price discovery.</p>
+</div>
+<div class="mt-16 grid grid-cols-[1fr_120px_1.25fr_120px_1fr] items-center rv" data-kid="1-6-1-2" data-name="EPR auction flow diagram">
+<div class="ep-side" data-kid="1-6-1-2-1" data-name="EPR sellers side card">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-6-1-2-1-1" data-name="RVSF icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/v6/rvsfs.png" style="width:64px;height:64px"/>
+<p class="mt-5 text-[15px] font-semibold text-[#9DBBFF]" data-kid="1-6-1-2-1-2" data-name="sellers label text">Sellers</p>
+<p class="mt-1 text-[26px] font-semibold tracking-[-.02em]" data-kid="1-6-1-2-1-3" data-name="sellers title text">RVSFs</p>
+<p class="mt-2 text-[16px] text-white/75" data-kid="1-6-1-2-1-4" data-name="sellers description text">Submit sell bids for ELV EPR credits</p>
+</div>
+<div class="relative flex flex-col items-center" data-kid="1-6-1-2-2" data-name="sell bids flow connector"><p class="mb-2 text-[14px] font-semibold text-white/70" data-kid="1-6-1-2-2-1" data-name="sell bids label">Sell bids</p><svg aria-hidden="true" data-kid="1-6-1-2-2-2" data-name="animated sell bids arrow SVG" height="16" width="120"><path class="flow" d="M4 8 H104"></path><path d="M104 2 L116 8 L104 14 z" fill="#9DBBFF"></path></svg></div>
+<div class="rounded-[var(--r)] bg-[var(--b)] px-8 py-10 text-center" data-kid="1-6-1-2-3" data-name="uniform price auction center card">
+<span class="mx-auto flex size-16 items-center justify-center rounded-[var(--r)] bg-white/15 text-[34px]" data-kid="1-6-1-2-3-1" data-name="auction gavel icon container"><i class="ph-fill ph-gavel" data-kid="1-6-1-2-3-1-1" data-name="gavel icon"></i></span>
+<p class="mt-5 text-[28px] font-semibold tracking-[-.02em]" data-kid="1-6-1-2-3-2" data-name="auction title text">Uniform Price Auction</p>
+</div>
+<div class="relative flex flex-col items-center" data-kid="1-6-1-2-4" data-name="buy bids flow connector"><p class="mb-2 text-[14px] font-semibold text-white/70" data-kid="1-6-1-2-4-1" data-name="buy bids label">Buy bids</p><svg aria-hidden="true" data-kid="1-6-1-2-4-2" data-name="animated buy bids arrow SVG" height="16" width="120"><path class="flow rev" d="M16 8 H116"></path><path d="M16 2 L4 8 L16 14 z" fill="#9DBBFF"></path></svg></div>
+<div class="ep-side" data-kid="1-6-1-2-5" data-name="EPR buyers side card">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-6-1-2-5-1" data-name="OEM icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/v6/oems.png" style="width:64px;height:64px"/>
+<p class="mt-5 text-[15px] font-semibold text-[#9DBBFF]" data-kid="1-6-1-2-5-2" data-name="buyers label text">Buyers</p>
+<p class="mt-1 text-[26px] font-semibold tracking-[-.02em]" data-kid="1-6-1-2-5-3" data-name="buyers title text">OEMs and producers</p>
+<p class="mt-2 text-[16px] text-white/75" data-kid="1-6-1-2-5-4" data-name="buyers description text">Submit buy bids for ELV EPR credits</p>
+</div>
+<div data-kid="1-6-1-2-6" data-name="empty spacer grid cell"></div><div data-kid="1-6-1-2-7" data-name="empty spacer grid cell"></div>
+<div class="flex flex-col items-center" data-kid="1-6-1-2-8" data-name="market clearing price result column">
+<svg aria-hidden="true" data-kid="1-6-1-2-8-1" data-name="result flow arrow SVG" height="56" width="16"><path class="flow" d="M8 2 V42"></path><path d="M2 42 L8 54 L14 42 z" fill="#9DBBFF"></path></svg>
+<div class="w-full rounded-[var(--r)] bg-white px-8 py-6 text-center text-[#0C1B2E]" data-kid="1-6-1-2-8-2" data-name="result card">
+<p class="text-[15px] font-semibold text-[var(--bl)]" data-kid="1-6-1-2-8-2-1" data-name="result label text">Result</p>
+<p class="mt-1 flex items-center justify-center gap-3 text-[24px] font-semibold tracking-[-.02em]" data-kid="1-6-1-2-8-2-2" data-name="result title text"><i class="ph-bold ph-chart-line text-[var(--b)]" data-kid="1-6-1-2-8-2-2-1" data-name="chart line icon"></i>Market Clearing Price</p>
+</div>
+</div>
+</div>
+<a class="btn b-blue mt-14 rv" data-kid="1-6-1-3" data-name="explore EPR marketplace call-to-action button" href="/epr-marketplace">Explore EPR Marketplace <i class="ph-bold ph-arrow-right" data-kid="1-6-1-3-1" data-name="arrow right icon"></i></a>
+</div>
+</section>
+<!-- CAFE -->
+<section aria-labelledby="mi-cafe" class="bg-white" data-kid="1-7" data-name="CAFE section" id="cafe">
+<div class="wrap grid grid-cols-12 items-center gap-14 py-28" data-kid="1-7-1" data-name="CAFE section container">
+<div class="col-span-6" data-kid="1-7-1-1" data-name="CAFE content column">
+<div class="flex items-end gap-6 rv" data-kid="1-7-1-1-1" data-name="CAFE heading row">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-7-1-1-1-1" data-name="CAFE product icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/mi/cafe.png" style="width:132px;height:132px"/>
+<div class="pb-3" data-kid="1-7-1-1-1-2" data-name="CAFE heading wrapper"><h2 class="bu-name" data-kid="1-7-1-1-1-2-1" data-name="CAFE business name heading" id="mi-cafe">CAFE</h2><p class="mt-2 text-[16px] font-semibold text-[var(--m)]" data-kid="1-7-1-1-1-2-2" data-name="CAFE subtitle text">TerraNova for CAFE, by MMCM and Climate Decode</p></div>
+</div>
+<p class="t-lead mt-6 text-[var(--bl)] rv" data-kid="1-7-1-1-2" data-name="CAFE tagline text">Helping OEMs plan compliance with a market view.</p>
+<p class="t-body mt-5 text-[var(--m)] rv" data-kid="1-7-1-1-3" data-name="CAFE description paragraph">TerraNova for CAFE, developed jointly by MMCM and Climate Decode, gives OEMs a continuously updated view of fleet position, reporting, forecasting, compliance scenarios and market intelligence. It is designed to help teams move from annual spreadsheet-based compliance towards a more connected planning environment.</p>
+<ul class="mt-7 grid grid-cols-2 gap-x-8 border-t border-[var(--k)] text-[17px] font-semibold rv" data-kid="1-7-1-1-4" data-name="CAFE feature list">
+<li class="flex items-center gap-3 border-b border-[var(--k)] py-3.5" data-kid="1-7-1-1-4-1" data-name="fleet position feature item"><i class="ph-bold ph-car-profile text-[20px] text-[var(--b)]" data-kid="1-7-1-1-4-1-1" data-name="car profile icon"></i>Fleet position</li>
+<li class="flex items-center gap-3 border-b border-[var(--k)] py-3.5" data-kid="1-7-1-1-4-2" data-name="reporting feature item"><i class="ph-bold ph-file-text text-[20px] text-[var(--b)]" data-kid="1-7-1-1-4-2-1" data-name="file text icon"></i>Reporting</li>
+<li class="flex items-center gap-3 border-b border-[var(--k)] py-3.5" data-kid="1-7-1-1-4-3" data-name="forecasting feature item"><i class="ph-bold ph-chart-line-up text-[20px] text-[var(--b)]" data-kid="1-7-1-1-4-3-1" data-name="chart line up icon"></i>Forecasting</li>
+<li class="flex items-center gap-3 border-b border-[var(--k)] py-3.5" data-kid="1-7-1-1-4-4" data-name="compliance scenarios feature item"><i class="ph-bold ph-git-branch text-[20px] text-[var(--b)]" data-kid="1-7-1-1-4-4-1" data-name="git branch icon"></i>Compliance scenarios</li>
+<li class="flex items-center gap-3 py-3.5" data-kid="1-7-1-1-4-5" data-name="market intelligence feature item"><i class="ph-bold ph-globe-hemisphere-east text-[20px] text-[var(--b)]" data-kid="1-7-1-1-4-5-1" data-name="globe hemisphere icon"></i>Market intelligence</li>
+</ul>
+<a class="btn b-blue mt-8 rv" data-kid="1-7-1-1-5" data-name="explore CAFE call-to-action button" href="/cafe">Explore CAFE <i class="ph-bold ph-arrow-right" data-kid="1-7-1-1-5-1" data-name="arrow right icon"></i></a>
+</div>
+<div class="photo col-span-6 rv" data-kid="1-7-1-2" data-name="CAFE photo" style="height:560px"><img alt="Analyst reviewing charts on a laptop. Photo by Yan Krukau on Pexels" data-kid="1-7-1-2-1" data-name="analyst reviewing charts photo image" decoding="async" loading="lazy" src="https://images.pexels.com/photos/7698886/pexels-photo-7698886.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000&amp;q=80" style="object-position:center 40%"/></div>
+</div>
+</section>
+<!-- REUSABLE COMPONENTS -->
+<section aria-labelledby="mi-rc" class="bg-[var(--wash)]" data-kid="1-8" data-name="reusable components section" id="components">
+<div class="wrap py-28" data-kid="1-8-1" data-name="components section container">
+<div class="photo rv" data-kid="1-8-1-1" data-name="components banner photo" style="height:380px"><img alt="Rows of recovered automotive components. Photo by Tahamie Farooqui on Pexels" data-kid="1-8-1-1-1" data-name="recovered components photo image" decoding="async" loading="lazy" src="https://images.pexels.com/photos/28641471/pexels-photo-28641471.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600&amp;q=80" style="object-position:center 50%"/></div>
+<div class="mt-14 grid grid-cols-12 gap-14" data-kid="1-8-1-2" data-name="components content grid">
+<div class="col-span-7" data-kid="1-8-1-2-1" data-name="components content column">
+<div class="flex items-end gap-6 rv" data-kid="1-8-1-2-1-1" data-name="components heading row">
+<img alt="" aria-hidden="true" class="mini" data-kid="1-8-1-2-1-1-1" data-name="parts icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/mi/parts.png" style="width:132px;height:132px"/>
+<h2 class="bu-name pb-3" data-kid="1-8-1-2-1-1-2" data-name="components heading text" id="mi-rc">Reusable Components</h2>
+</div>
+<p class="t-lead mt-6 text-[var(--bl)] rv" data-kid="1-8-1-2-1-2" data-name="components tagline text">Building the infrastructure for a more organised reuse market.</p>
+<p class="t-body mt-5 text-[var(--m)] rv" data-kid="1-8-1-2-1-3" data-name="components description paragraph">MMCM is building the infrastructure to move reusable automotive components from RVSFs into organised commercial channels. Standardised component information, assessment and traceability frameworks, RVSF enablement and integration with buyers, marketplaces and technology platforms create the foundation for a more trusted and scalable reuse market.</p>
+<a class="btn b-blue mt-8 rv" data-kid="1-8-1-2-1-4" data-name="explore components call-to-action button" href="/components">Explore Components <i class="ph-bold ph-arrow-right" data-kid="1-8-1-2-1-4-1" data-name="arrow right icon"></i></a>
+</div>
+<ul class="col-span-5 self-end rv" data-kid="1-8-1-2-2" data-name="components infrastructure features list">
+<li class="flex items-start gap-4 py-5" data-kid="1-8-1-2-2-1" data-name="component information feature item"><i class="ph-bold ph-clipboard-text mt-0.5 text-[24px] text-[var(--b)]" data-kid="1-8-1-2-2-1-1" data-name="clipboard text icon"></i><p class="text-[18px] font-semibold" data-kid="1-8-1-2-2-1-2" data-name="feature item text">Standardised component information</p></li>
+<li class="flex items-start gap-4 border-t border-[var(--k)] py-5" data-kid="1-8-1-2-2-2" data-name="traceability frameworks feature item"><i class="ph-bold ph-magnifying-glass mt-0.5 text-[24px] text-[var(--b)]" data-kid="1-8-1-2-2-2-1" data-name="magnifying glass icon"></i><p class="text-[18px] font-semibold" data-kid="1-8-1-2-2-2-2" data-name="feature item text">Assessment and traceability frameworks</p></li>
+<li class="flex items-start gap-4 border-t border-[var(--k)] py-5" data-kid="1-8-1-2-2-3" data-name="RVSF enablement feature item"><i class="ph-bold ph-warehouse mt-0.5 text-[24px] text-[var(--b)]" data-kid="1-8-1-2-2-3-1" data-name="warehouse icon"></i><p class="text-[18px] font-semibold" data-kid="1-8-1-2-2-3-2" data-name="feature item text">RVSF enablement</p></li>
+<li class="flex items-start gap-4 border-t border-[var(--k)] py-5" data-kid="1-8-1-2-2-4" data-name="integration feature item"><i class="ph-bold ph-plugs-connected mt-0.5 text-[24px] text-[var(--b)]" data-kid="1-8-1-2-2-4-1" data-name="plugs connected icon"></i><p class="text-[18px] font-semibold" data-kid="1-8-1-2-2-4-2" data-name="feature item text">Integration with buyers, marketplaces and technology platforms</p></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- VALUE CHAIN -->
+<section aria-labelledby="mi-chain" class="bg-white" data-kid="1-9" data-name="value chain section">
+<div class="wrap py-28" data-kid="1-9-1" data-name="value chain section container">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-9-1-1" data-name="value chain heading grid">
+<h2 class="t-h2 col-span-7 rv" data-kid="1-9-1-1-1" data-name="value chain heading text" id="mi-chain">Different Markets. One Circular Value Chain.</h2>
+<p class="t-lead col-span-5 rv" data-kid="1-9-1-1-2" data-name="value chain lead text">Each business solves a different market gap across the automotive lifecycle.</p>
+</div>
+<div class="relative mt-16 rv" data-kid="1-9-1-2" data-name="value chain diagram">
+<div class="absolute h-[2px] bg-[var(--b)]" data-kid="1-9-1-2-1" data-name="value chain track line" style="left:32px;right:calc(20% - 32px);top:31px;opacity:.35"></div>
+<ol class="relative grid grid-cols-5 gap-6" data-kid="1-9-1-2-2" data-name="value chain stages list">
+<li class="stage" data-kid="1-9-1-2-2-1" data-name="vehicle retirement stage"><span class="stop" data-kid="1-9-1-2-2-1-1" data-name="stage marker circle"><i class="ph-bold ph-car" data-kid="1-9-1-2-2-1-1-1" data-name="car icon"></i></span><p class="mt-6 text-[20px] font-semibold leading-tight" data-kid="1-9-1-2-2-1-2" data-name="stage title text">Vehicle Retirement</p><p class="mt-2 text-[16px] font-semibold text-[var(--bl)]" data-kid="1-9-1-2-2-1-3" data-name="stage business name text">MottoFlip</p></li>
+<li class="stage" data-kid="1-9-1-2-2-2" data-name="certificate of deposit stage"><span class="stop" data-kid="1-9-1-2-2-2-1" data-name="stage marker circle"><i class="ph-bold ph-certificate" data-kid="1-9-1-2-2-2-1-1" data-name="certificate icon"></i></span><p class="mt-6 text-[20px] font-semibold leading-tight" data-kid="1-9-1-2-2-2-2" data-name="stage title text">Certificate of Deposit</p><p class="mt-2 text-[16px] font-semibold text-[var(--bl)]" data-kid="1-9-1-2-2-2-3" data-name="stage business name text">DigiELV</p></li>
+<li class="stage" data-kid="1-9-1-2-2-3" data-name="resource recovery stage"><span class="stop" data-kid="1-9-1-2-2-3-1" data-name="stage marker circle"><i class="ph-bold ph-recycle" data-kid="1-9-1-2-2-3-1-1" data-name="recycle icon"></i></span><p class="mt-6 text-[20px] font-semibold leading-tight" data-kid="1-9-1-2-2-3-2" data-name="stage title text">Resource &amp; Component Recovery</p><p class="mt-2 text-[16px] font-semibold text-[var(--bl)]" data-kid="1-9-1-2-2-3-3" data-name="stage business name text">Reusable Components</p></li>
+<li class="stage" data-kid="1-9-1-2-2-4" data-name="compliance markets stage"><span class="stop" data-kid="1-9-1-2-2-4-1" data-name="stage marker circle"><i class="ph-bold ph-scales" data-kid="1-9-1-2-2-4-1-1" data-name="scales icon"></i></span><p class="mt-6 text-[20px] font-semibold leading-tight" data-kid="1-9-1-2-2-4-2" data-name="stage title text">Compliance Markets</p><p class="mt-2 text-[16px] font-semibold text-[var(--bl)]" data-kid="1-9-1-2-2-4-3" data-name="stage business name text">EPR Marketplace, CAFE</p></li>
+<li class="stage" data-kid="1-9-1-2-2-5" data-name="new value end stage"><span class="relative z-[2] flex h-16 items-center gap-3 rounded-[var(--r)] bg-[#0C1B2E] px-6 text-white" data-kid="1-9-1-2-2-5-1" data-name="new value terminal node"><i class="ph-fill ph-sparkle text-[26px] text-[var(--b)]" data-kid="1-9-1-2-2-5-1-1" data-name="sparkle icon"></i><span class="text-[18px] font-semibold" data-kid="1-9-1-2-2-5-1-2" data-name="new value label text">New Value</span></span></li>
+</ol>
+</div>
+<div class="mt-16 grid grid-cols-12 items-end gap-10 border-t border-[var(--k)] pt-10" data-kid="1-9-1-3" data-name="value chain footer row">
+<p class="t-body col-span-7 text-[var(--m)] rv" data-kid="1-9-1-3-1" data-name="value chain closing paragraph">Together, MMCM’s market infrastructure helps connect these opportunities across a wider circular automotive ecosystem.</p>
+<div class="col-span-5 flex justify-end rv" data-kid="1-9-1-3-2" data-name="value chain call-to-action column"><a class="btn b-navy" data-kid="1-9-1-3-2-1" data-name="explore ecosystem call-to-action button" href="Why%20MMCM.html#ecosystem">Explore Our Ecosystem <i class="ph-bold ph-arrow-right" data-kid="1-9-1-3-2-1-1" data-name="arrow right icon"></i></a></div>
+</div>
+</div>
+</section>
+<!-- BUILT TO ENABLE -->
+<section aria-labelledby="mi-en" class="bg-[#0C1B2E] text-white" data-kid="1-10" data-name="built to enable section">
+<div class="wrap py-28" data-kid="1-10-1" data-name="enable section container">
+<div class="grid grid-cols-12 gap-10" data-kid="1-10-1-1" data-name="enable heading grid">
+<h2 class="t-h2 col-span-6 rv" data-kid="1-10-1-1-1" data-name="enable heading text" id="mi-en">Built to Enable, Not Replace</h2>
+<div class="col-span-6 rv" data-kid="1-10-1-1-2" data-name="enable text column">
+<p class="t-lead" data-kid="1-10-1-1-2-1" data-name="enable lead paragraph">Infrastructure that strengthens the participants already in the market.</p>
+<p class="t-body mt-4 text-white/80" data-kid="1-10-1-1-2-2" data-name="enable body paragraph">MMCM provides shared digital infrastructure, data linkages and market mechanisms that strengthen existing commercial participants. RVSFs, OEMs, dealers, buyers, marketplaces and technology providers retain their operational responsibilities, customer relationships and commercial models, while MMCM supplies the common infrastructure that enables them to connect and transact more effectively.</p>
+</div>
+</div>
+<div class="mt-16 grid grid-cols-6 gap-4 rv" data-kid="1-10-1-2" data-name="micro participant cards grid">
+<div class="flex flex-col items-center text-center" data-kid="1-10-1-2-1" data-name="RVSF participant card"><img alt="" aria-hidden="true" class="mini" data-kid="1-10-1-2-1-1" data-name="RVSF icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/v6/rvsfs.png" style="width:72px;height:72px"/><p class="mt-4 text-[18px] font-semibold" data-kid="1-10-1-2-1-2" data-name="RVSF participant label">RVSFs</p><span class="mt-5 h-12 w-[2px] bg-[var(--b)]" data-kid="1-10-1-2-1-3" data-name="participant connector line"></span></div>
+<div class="flex flex-col items-center text-center" data-kid="1-10-1-2-2" data-name="OEM participant card"><img alt="" aria-hidden="true" class="mini" data-kid="1-10-1-2-2-1" data-name="OEM icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/v6/oems.png" style="width:72px;height:72px"/><p class="mt-4 text-[18px] font-semibold" data-kid="1-10-1-2-2-2" data-name="OEM participant label">OEMs</p><span class="mt-5 h-12 w-[2px] bg-[var(--b)]" data-kid="1-10-1-2-2-3" data-name="participant connector line"></span></div>
+<div class="flex flex-col items-center text-center" data-kid="1-10-1-2-3" data-name="dealers participant card"><img alt="" aria-hidden="true" class="mini" data-kid="1-10-1-2-3-1" data-name="dealers icon image" decoding="async" loading="lazy" src="assets/market-infrastructure/v6/dealers.png" style="width:72px;height:72px"/><p class="mt-4 text-[18px] font-semibold" data-kid="1-10-1-2-3-2" data-name="dealers participant label">Dealers</p><span class="mt-5 h-12 w-[2px] bg-[var(--b)]" data-kid="1-10-1-2-3-3" data-name="participant connector line"></span></div>
+<div class="flex flex-col items-center text-center" data-kid="1-10-1-2-4" data-name="buyers participant card"><span class="flex size-[72px] items-center justify-center rounded-[var(--r)] bg-white/[.07] text-[32px] text-[var(--b)]" data-kid="1-10-1-2-4-1" data-name="buyers icon container"><i class="ph-bold ph-handshake" data-kid="1-10-1-2-4-1-1" data-name="handshake icon"></i></span><p class="mt-4 text-[18px] font-semibold" data-kid="1-10-1-2-4-2" data-name="buyers participant label">Buyers</p><span class="mt-5 h-12 w-[2px] bg-[var(--b)]" data-kid="1-10-1-2-4-3" data-name="participant connector line"></span></div>
+<div class="flex flex-col items-center text-center" data-kid="1-10-1-2-5" data-name="marketplaces participant card"><span class="flex size-[72px] items-center justify-center rounded-[var(--r)] bg-white/[.07] text-[32px] text-[var(--b)]" data-kid="1-10-1-2-5-1" data-name="marketplaces icon container"><i class="ph-bold ph-storefront" data-kid="1-10-1-2-5-1-1" data-name="storefront icon"></i></span><p class="mt-4 text-[18px] font-semibold" data-kid="1-10-1-2-5-2" data-name="marketplaces participant label">Marketplaces</p><span class="mt-5 h-12 w-[2px] bg-[var(--b)]" data-kid="1-10-1-2-5-3" data-name="participant connector line"></span></div>
+<div class="flex flex-col items-center text-center" data-kid="1-10-1-2-6" data-name="technology providers participant card"><span class="flex size-[72px] items-center justify-center rounded-[var(--r)] bg-white/[.07] text-[32px] text-[var(--b)]" data-kid="1-10-1-2-6-1" data-name="tech providers icon container"><i class="ph-bold ph-cpu" data-kid="1-10-1-2-6-1-1" data-name="cpu icon"></i></span><p class="mt-4 text-[18px] font-semibold" data-kid="1-10-1-2-6-2" data-name="tech providers participant label">Technology providers</p><span class="mt-5 h-12 w-[2px] bg-[var(--b)]" data-kid="1-10-1-2-6-3" data-name="participant connector line"></span></div>
+</div>
+<div class="grid grid-cols-3 overflow-hidden rounded-[var(--r)] bg-[var(--b)] rv" data-kid="1-10-1-3" data-name="MMCM service offerings row">
+<div class="flex items-center gap-4 px-8 py-7" data-kid="1-10-1-3-1" data-name="shared digital infrastructure offering"><i class="ph-bold ph-stack text-[28px]" data-kid="1-10-1-3-1-1" data-name="stack icon"></i><p class="text-[20px] font-semibold" data-kid="1-10-1-3-1-2" data-name="offering label text">Shared digital infrastructure</p></div>
+<div class="flex items-center gap-4 border-l border-white/25 px-8 py-7" data-kid="1-10-1-3-2" data-name="data linkages offering"><i class="ph-bold ph-link-simple text-[28px]" data-kid="1-10-1-3-2-1" data-name="link icon"></i><p class="text-[20px] font-semibold" data-kid="1-10-1-3-2-2" data-name="offering label text">Data linkages</p></div>
+<div class="flex items-center gap-4 border-l border-white/25 px-8 py-7" data-kid="1-10-1-3-3" data-name="market mechanisms offering"><i class="ph-bold ph-scales text-[28px]" data-kid="1-10-1-3-3-1" data-name="scales icon"></i><p class="text-[20px] font-semibold" data-kid="1-10-1-3-3-2" data-name="offering label text">Market mechanisms</p></div>
+</div>
+</div>
+</section>
+<!-- CTA + FOOTER (navy, continuous) -->
+<section aria-labelledby="mi-cta" class="bg-[#0C1B2E] text-white" data-kid="1-11" data-name="CTA section">
+<div class="wrap border-t border-white/10 pt-24 pb-20" data-kid="1-11-1" data-name="CTA section container">
+<div class="grid grid-cols-12 items-end gap-10" data-kid="1-11-1-1" data-name="CTA grid layout">
+<div class="col-span-8" data-kid="1-11-1-1-1" data-name="CTA heading column">
+<h2 class="t-h2 rv" data-kid="1-11-1-1-1-1" data-name="CTA heading text" id="mi-cta">Build Circular Markets With MMCM</h2>
+<p class="t-lead mt-6 rv" data-kid="1-11-1-1-1-2" data-name="CTA lead paragraph">Connect supply, demand and value through infrastructure designed for the circular economy.</p>
+<p class="t-body mt-4 max-w-[720px] text-white/75 rv" data-kid="1-11-1-1-1-3" data-name="CTA body paragraph">MMCM works with participants across the automotive value chain to build markets that are more connected, transparent and scalable.</p>
+</div>
+<div class="col-span-4 flex flex-col items-end gap-4 pb-1 rv" data-kid="1-11-1-1-2" data-name="CTA buttons column">
+<a class="btn b-blue" data-kid="1-11-1-1-2-1" data-name="partner call-to-action button" href="/partner">Partner with MMCM <i class="ph-bold ph-arrow-up-right" data-kid="1-11-1-1-2-1-1" data-name="arrow up-right icon"></i></a>
+<a class="inline-flex h-11 items-center gap-2 text-[17px] font-semibold text-white hover:underline" data-kid="1-11-1-1-2-2" data-name="get in touch link" href="/contact">Get in Touch <i class="ph-bold ph-arrow-right" data-kid="1-11-1-1-2-2-1" data-name="arrow right icon"></i></a>
+</div>
+</div>
+</div>
+</section>
+<footer class="relative bg-[#0C1B2E] text-white" data-kid="1-12" data-name="footer">
+<div class="wrap" data-kid="1-12-1" data-name="footer container">
+<div class="grid grid-cols-12 gap-10 border-t border-white/10 pb-12 pt-16" data-kid="1-12-1-1" data-name="footer content grid">
+<div class="col-span-4" data-kid="1-12-1-1-1" data-name="footer brand column">
+<img alt="MMCM, Meta Materials Circular Markets" data-kid="1-12-1-1-1-1" data-name="footer MMCM logo image" decoding="async" loading="lazy" src="assets/market-infrastructure/mmcm-logo.svg" style="width:200px;height:54px"/>
+<div class="mt-8 flex gap-3" data-kid="1-12-1-1-1-2" data-name="social links row">
+<a aria-label="LinkedIn" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-12-1-1-1-2-1" data-name="LinkedIn social link" href="https://www.linkedin.com/"><i class="ph-fill ph-linkedin-logo" data-kid="1-12-1-1-1-2-1-1" data-name="LinkedIn icon"></i></a>
+<a aria-label="Facebook" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-12-1-1-1-2-2" data-name="Facebook social link" href="https://www.facebook.com/"><i class="ph-fill ph-facebook-logo" data-kid="1-12-1-1-1-2-2-1" data-name="Facebook icon"></i></a>
+<a aria-label="Instagram" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-12-1-1-1-2-3" data-name="Instagram social link" href="https://www.instagram.com/"><i class="ph-fill ph-instagram-logo" data-kid="1-12-1-1-1-2-3-1" data-name="Instagram icon"></i></a>
+<a aria-label="YouTube" class="flex size-11 items-center justify-center rounded-[var(--ri)] bg-white/10 text-[20px] hover:bg-[var(--b)]" data-kid="1-12-1-1-1-2-4" data-name="YouTube social link" href="https://www.youtube.com/"><i class="ph-fill ph-youtube-logo" data-kid="1-12-1-1-1-2-4-1" data-name="YouTube icon"></i></a>
+</div>
+</div>
+<nav aria-label="Footer" class="col-span-3" data-kid="1-12-1-1-2" data-name="footer navigation column">
+<p class="t-cap font-semibold" data-kid="1-12-1-1-2-1" data-name="footer navigation heading">Navigation</p>
+<div class="mt-4 grid grid-cols-2 gap-x-6 text-[16px] text-white/75" data-kid="1-12-1-1-2-2" data-name="footer navigation links grid">
+<a class="flex h-11 items-center hover:text-white" data-kid="1-12-1-1-2-2-1" data-name="footer About Us link" href="About%20Us.html">About Us</a><a class="flex h-11 items-center text-white" data-kid="1-12-1-1-2-2-2" data-name="footer What We Build link" href="What%20We%20Build.html">What We Build</a><a class="flex h-11 items-center hover:text-white" data-kid="1-12-1-1-2-2-3" data-name="footer Ecosystem link" href="Why%20MMCM.html#ecosystem">Ecosystem</a><a class="flex h-11 items-center hover:text-white" data-kid="1-12-1-1-2-2-4" data-name="footer Why MMCM link" href="Why%20MMCM.html">Why MMCM</a><a class="flex h-11 items-center hover:text-white" data-kid="1-12-1-1-2-2-5" data-name="footer Insights link" href="/insights">Insights</a><a class="flex h-11 items-center hover:text-white" data-kid="1-12-1-1-2-2-6" data-name="footer Careers link" href="/careers">Careers</a><a class="flex h-11 items-center hover:text-white" data-kid="1-12-1-1-2-2-7" data-name="footer Contact link" href="/contact">Contact</a>
+</div>
+</nav>
+<div class="col-span-5" data-kid="1-12-1-1-3" data-name="footer contact and newsletter column">
+<p class="t-cap font-semibold" data-kid="1-12-1-1-3-1" data-name="contact and newsletter heading">Contact and newsletter</p>
+<a class="mt-3 inline-flex items-center gap-3 text-[28px] font-semibold tracking-[-.02em] hover:text-[var(--b)]" data-kid="1-12-1-1-3-2" data-name="footer email contact link" href="mailto:info@mmcm.in"><i class="ph-bold ph-envelope-simple text-[24px] text-[var(--b)]" data-kid="1-12-1-1-3-2-1" data-name="envelope icon"></i>info@mmcm.in</a>
+<form class="mt-5" data-kid="1-12-1-1-3-3" data-name="newsletter signup form" onsubmit="return false">
+<label class="sr-only" data-kid="1-12-1-1-3-3-1" data-name="newsletter email input label" for="mi2-news">Email address</label>
+<div class="flex h-[56px] items-center gap-2 rounded-[var(--r)] p-1.5 focus-within:ring-2 focus-within:ring-[var(--b)]" data-kid="1-12-1-1-3-3-2" data-name="newsletter input container" style="background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.14)">
+<input class="h-full min-w-0 flex-1 bg-transparent px-3 text-[16px] text-white outline-none placeholder:text-white/60" data-kid="1-12-1-1-3-3-2-1" data-name="newsletter email input field" id="mi2-news" placeholder="name@company.com" type="email"/>
+<button class="h-full rounded-[var(--ri)] bg-[var(--b)] px-6 text-[15px] font-semibold text-white hover:bg-[var(--bl)]" data-kid="1-12-1-1-3-3-2-2" data-name="newsletter subscribe button" type="submit">Subscribe</button>
+</div>
+</form>
+</div>
+</div>
+<div class="t-cap flex items-center justify-between border-t border-white/10 py-7 text-white/70" data-kid="1-12-1-2" data-name="footer bottom bar">
+<div class="flex items-center gap-8" data-kid="1-12-1-2-1" data-name="copyright and legal links row"><p data-kid="1-12-1-2-1-1" data-name="footer copyright notice">© 2026 Meta Materials Circular Markets</p><nav aria-label="Legal" class="flex gap-6" data-kid="1-12-1-2-1-2" data-name="footer legal links"><a class="hover:text-white" data-kid="1-12-1-2-1-2-1" data-name="footer Privacy link" href="/privacy">Privacy</a><a class="hover:text-white" data-kid="1-12-1-2-1-2-2" data-name="footer Terms link" href="/terms">Terms</a></nav></div>
+<div class="flex items-center gap-8" data-kid="1-12-1-2-2" data-name="attributed power-by and back-to-top row"><p data-kid="1-12-1-2-2-1" data-name="power-by attribution text">Powered by <a class="font-semibold text-white hover:text-[var(--b)]" data-kid="1-12-1-2-2-1-1" data-name="PowerPlay Digital attribution link" href="https://pulseplaydigital.com/">PulsePlay Digital</a></p>
+<a class="inline-flex h-11 items-center gap-2 rounded-[var(--ri)] px-4 text-white hover:bg-white/10" data-kid="1-12-1-2-2-2" data-name="back to top button" href="#mi-h1" style="box-shadow:0 0 0 1px rgba(255,255,255,.25)">Back to top <i class="ph-bold ph-arrow-up" data-kid="1-12-1-2-2-2-1" data-name="arrow up icon"></i></a></div>
+</div>
+</div>
+</footer>
+<div aria-hidden="true" class="spine" data-dynamic="true" data-kid="1-13" data-name="scroll progress spine rail" data-reason="top and height styles set dynamically by JS build function on resize/init"></div>
+<div aria-hidden="true" class="lv-rig" data-dynamic="true" data-kid="1-14" data-name="scrolling car rig widget" data-reason="transform translate rewritten by scroll listener script"><div class="turn" data-dynamic="true" data-kid="1-14-1" data-name="car rig inner rotate container" data-reason="rotate class toggled by scroll direction script"><span class="beam" data-kid="1-14-1-1" data-name="headlight beam left" style="left:4px"></span><span class="beam" data-kid="1-14-1-2" data-name="headlight beam right" style="left:60px"></span><img alt="" class="car" data-kid="1-14-1-3" data-name="car image" decoding="async" loading="lazy" src="assets/market-infrastructure/car-3d.png"/></div></div>
+</div>
+<script>
+(() => {
+  const root = document.querySelector('.lv');
+  const spine = root.querySelector('.spine'), rig = root.querySelector('.lv-rig');
+  let top0, bot, y = 0;
+  const build = () => { top0 = 112; bot = root.offsetHeight - 40; spine.style.top = top0 + 'px'; spine.style.height = (bot - top0) + 'px'; };
+  const place = () => { const v = scrollY + innerHeight * .5 - (root.getBoundingClientRect().top + scrollY);
+    y = Math.min(bot - 160, Math.max(top0 + 10, v - 77)); rig.style.transform = `translate(0, ${y}px)`; };
+  let last = scrollY;
+  addEventListener('scroll', () => requestAnimationFrame(() => { place(); const d = scrollY - last; last = scrollY; if (d) rig.classList.toggle('up', d < 0); }), { passive: true });
+  const init = () => { build(); place(); };
+  init(); addEventListener('load', init); addEventListener('resize', init); setTimeout(init, 900);
+
+  // pillar selector with autoplay
+  const cm = root.querySelector('.cm'), pills = [...root.querySelectorAll('.pill')];
+  let idx = 0, auto = true, timer;
+  const select = (i, user) => {
+    idx = i; cm.dataset.mode = pills[i].dataset.m;
+    pills.forEach((p, j) => { p.setAttribute('aria-selected', j === i); const b = p.querySelector('.bar'); b.classList.remove('run'); void b.offsetWidth; if (j === i && auto) b.classList.add('run'); });
+    if (user) { auto = false; clearInterval(timer); pills.forEach(p => p.querySelector('.bar').classList.remove('run')); }
+  };
+  pills.forEach((p, i) => { p.addEventListener('click', () => select(i, true));
+    p.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (i + (e.key === 'ArrowRight' ? 1 : 3)) % 4; pills[n].focus(); select(n, true); } }); });
+  select(0); timer = setInterval(() => auto && select((idx + 1) % 4), 4000);
+})();
+</script>
+<link data-kid="2" data-name="lenis scroll library stylesheet link" href="https://unpkg.com/lenis@1/dist/lenis.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger);</script>
+<script type="module">
+import Lenis from "https://esm.sh/lenis@1";
+const lenis = new Lenis({ duration: 1.1 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+gsap.from('.lv .hc', { y: 32, opacity: 0, duration: 1, ease: 'power3.out', stagger: .08, delay: .15 });
+gsap.utils.toArray('.lv .rv').forEach(el => gsap.from(el, { y: 28, opacity: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+gsap.set('.lv .draw', { strokeDasharray: 1, strokeDashoffset: 1 });
+gsap.to('.lv .draw', { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut', stagger: .15, scrollTrigger: { trigger: '.lv .dg', start: 'top 75%', once: true } });
+const tl = gsap.timeline({ scrollTrigger: { trigger: '.lv .mf', start: 'top 80%', once: true } });
+tl.to('.lv .mf-fill', { width: '100%', duration: 1.6, ease: 'power1.inOut' }, 0).fromTo('.lv .mf-car', { left: '0%' }, { left: '100%', duration: 1.6, ease: 'power1.inOut' }, 0);
+</script></div>
+<style id="working-page-navigation">
+nav[aria-label="Primary"]{gap:clamp(12px,1.3vw,20px)!important}
+.mmcm-page-group{position:relative;display:block;flex:0 0 auto}
+.mmcm-page-group>summary,.mmcm-subgroup>summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;white-space:nowrap;color:inherit}
+.mmcm-page-group>summary::-webkit-details-marker,.mmcm-subgroup>summary::-webkit-details-marker{display:none}
+.mmcm-page-group>summary::after,.mmcm-subgroup>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;flex:0 0 auto}
+.mmcm-page-group[open]>summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.mmcm-subgroup>summary::after{transform:rotate(-45deg)}
+.mmcm-subgroup[open]>summary::after{transform:rotate(45deg)}
+.mmcm-page-group.mmcm-current>summary{box-shadow:inset 0 -2px 0 #4479F5;padding-bottom:6px}
+.mmcm-page-menu,.mmcm-submenu{position:absolute;top:calc(100% + 10px);left:0;z-index:100;display:none;min-width:248px;max-height:min(70vh,560px);overflow-y:auto;padding:8px;border:1px solid rgba(12,27,46,.1);border-radius:12px;background:#fff;color:#0C1B2E;box-shadow:0 14px 36px rgba(12,27,46,.18)}
+.mmcm-build-group>.mmcm-page-menu{right:0;left:auto;min-width:280px}
+.mmcm-page-group[open]>.mmcm-page-menu,.mmcm-subgroup[open]>.mmcm-submenu{display:grid;gap:2px}
+.mmcm-page-menu a,.mmcm-submenu a{display:block;padding:10px 12px;border-radius:8px;color:#0C1B2E;text-decoration:none;white-space:nowrap;font-size:14px;line-height:1.35}
+.mmcm-page-menu a:hover,.mmcm-page-menu a:focus-visible,.mmcm-page-menu a[aria-current="page"],.mmcm-submenu a:hover,.mmcm-submenu a:focus-visible{background:#F3F6FC;color:#2F5FD0}
+.mmcm-subgroup{position:relative;display:block}
+.mmcm-subgroup>summary{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;color:#0C1B2E;font-size:14px;line-height:1.35}
+.mmcm-subgroup>summary:hover,.mmcm-subgroup[open]>summary{background:#F3F6FC;color:#2F5FD0}
+.mmcm-submenu{top:-8px;left:calc(100% + 6px);min-width:230px}
+.mmcm-link-pending{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;color:rgba(12,27,46,.6);font-size:14px;line-height:1.35}
+.mmcm-nav-pending{display:inline-flex;align-items:center;gap:5px;color:rgba(255,255,255,.55);font:inherit;white-space:nowrap}
+.mmcm-home-nav{color:inherit;text-decoration:none;white-space:nowrap}
+.mmcm-page-group>summary:focus-visible,.mmcm-subgroup>summary:focus-visible,.mmcm-home-nav:focus-visible{outline:2px solid #4479F5;outline-offset:4px}
+.v6 .mobile-menu nav .mmcm-page-group{width:100%}
+.v6 .mobile-menu nav .mmcm-page-group>summary,.v6 .mobile-menu nav .mmcm-subgroup>summary{display:flex;min-height:2.75rem;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav .mmcm-page-menu,.v6 .mobile-menu nav .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 .4rem;padding:4px;border:0;border-radius:.5rem;box-shadow:none}
+.v6 .mobile-menu nav .mmcm-subgroup{width:100%}
+.v6 .mobile-menu nav .mmcm-link-pending{padding:.5rem .75rem}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group{width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-group>summary,.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup>summary{display:flex;width:100%;padding:12px 0;color:#fff}
+.ab [data-name="primary navigation menu"].is-open .mmcm-page-menu,.ab [data-name="primary navigation menu"].is-open .mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 8px;padding:4px;border:0;border-radius:8px;box-shadow:none}
+.ab [data-name="primary navigation menu"].is-open .mmcm-subgroup{width:100%}
+.ab [data-name="primary navigation menu"].is-open .mmcm-link-pending{color:rgba(255,255,255,.68)}
+@media(max-width:900px){.mmcm-submenu{position:static;min-width:0;max-height:none;margin:0 0 6px 12px;box-shadow:none}.mmcm-subgroup>summary{white-space:normal}.mmcm-page-menu,.mmcm-submenu{min-width:min(280px,calc(100vw - 32px))}}
+@media(max-width:600px){.mmcm-build-group>.mmcm-page-menu{right:auto;left:0;min-width:min(280px,calc(100vw - 140px))}.mmcm-page-menu a,.mmcm-submenu a,.mmcm-link-pending{white-space:normal}}
+
+@media(min-width:960px) and (max-width:1199px){
+.v6 header .desktop-nav,.v6 header .desktop-cta{display:none!important}
+.v6 .mobile-menu{position:relative;display:block}
+.v6 header>div>a:first-child img{width:8.75rem!important;height:auto!important}
+.v6 .mobile-menu summary{display:flex;width:2.75rem;height:2.75rem;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:var(--ri);color:#fff;cursor:pointer;list-style:none}
+.v6 .mobile-menu summary::-webkit-details-marker{display:none}
+.v6 .mobile-menu summary i{font-size:1.5rem}
+.v6 .mobile-menu nav{position:absolute;top:calc(100% + .5rem);right:0;z-index:55;display:flex;width:min(17rem,calc(100vw - 2rem));max-height:70vh;flex-direction:column;gap:.25rem;overflow-y:auto;padding:.75rem;border:1px solid rgba(255,255,255,.16);border-radius:var(--r);background:#0C1B2E;box-shadow:0 1rem 2rem rgba(0,0,0,.28)}
+.v6 .mobile-menu nav a{display:flex;min-height:2.75rem;align-items:center;padding:.5rem .75rem;border-radius:.5rem;color:rgba(255,255,255,.9)}
+.v6 .mobile-menu nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.v6 .mobile-menu nav .mobile-partner-link{justify-content:center;margin-top:.25rem;background:var(--b);color:#fff;font-weight:600}
+}
+</style>
+<link rel="stylesheet" href="navigation.css">
+<script src="navigation.js" defer></script>
+</body></html>
